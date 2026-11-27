@@ -9,6 +9,53 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v33 — 2026-11
+
+### Added
+
+- **Artists, listed once.** A root `artists[]`
+  (`src/models/artist.v33.schema.ts`) names who made the document's media
+  files: `{ uid, name, url?, license? }`. `license` is what their files are
+  under unless one says otherwise; absent, the bundle's.
+- **Files credited by reference.** Assets, entities, sheets, widgets, scene
+  maps, scene backgrounds and the cover `image` carry
+  `artistCredit: { artistUid, license? }` (`with-artist-credit.v1`) in place
+  of v13's written-out `credit`. `license` is the file's own when it differs
+  from the artist's.
+
+  Why: a bundle of 120 illustrations by one artist wrote their name, link and
+  licence out 120 times, and a reader could not tell two files by one person
+  from two files by two people of the same name.
+
+### Removed
+
+- The per-file `credit` (v13) from those seven models. The bundle-level
+  `credits[]` (v29) and its `CreditV1` shape are unchanged.
+
+### Migrations
+
+- **v32 → v33**: non-lossy. Every written-out `credit` becomes an artist of
+  `artists[]`, one per name (case and surrounding spaces aside) and link, two
+  missing links being the same; never two people folded into one. An artist
+  takes a licence only when all their files share it; otherwise each file
+  keeps its own in `artistCredit.license`, so a file that had none still means
+  "the bundle's licence".
+- **v33 → v32**: lossy only in form. Each `artistCredit` is written out again
+  as a `credit` (the artist's name and link, the file's licence or else the
+  artist's) and `artists[]` is dropped: who is the same person across files is
+  no longer said, only shown by equal names and links.
+
+### Package
+
+- New frozen entry point `bypp-format/v33`, which also names `Artist` and
+  `ArtistCredit`.
+- The package root's `Asset`, `Entity`, `Sheet`, `Widget`, `WidgetPips`,
+  `SceneMap`, `SceneBackground` and `BundleImage` (and their `Bypp*` names)
+  point at their v33 versions; it names `Artist`, `ArtistCredit`,
+  `ByppArtist` and `ByppArtistCredit` too.
+- `examples/bypp.v33.example.bypp` is the source example;
+  `bypp.v30.example.bypp` leaves the shipped window.
+
 ## Format v32 — 2026-11
 
 ### Added

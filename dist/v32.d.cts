@@ -1,20 +1,23 @@
-export { B as BeyondPaper, a as BeyondPaperSchema, P as PipsLayout, b as PipsLayoutSchema, W as Widget, c as WidgetPips, d as WidgetPipsSchema, e as WidgetSchema } from './widget.v15.schema-DUhB8y5t.cjs';
-export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-Cy0s-K0Y.cjs';
+export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-Ge6NcTXl.cjs';
+export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v32.schema-CMrGzsRb.cjs';
 export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-BH2yCi0G.cjs';
-export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-DKNbTC0_.cjs';
-export { A as Asset, c as AssetSchema, C as Credit, i as CreditSchema, S as SceneBackground, t as SceneBackgroundSchema, h as SceneMap, u as SceneMapSchema, W as WidgetActionRoll, z as WithCreditSchema } from './widget.v9.schema-DggFDpKn.cjs';
+export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-KBytQYJx.cjs';
+export { C as Credit, a as CreditSchema, W as WithCreditSchema } from './with-credit.v1.schema-C6nr9B3h.cjs';
 export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-XGIKtTTi.cjs';
-export { f as EntityType, T as Theme, p as ThemeSchema, q as ThemeStyle, r as ThemeStyleSchema, s as ThemeTagStyle, t as ThemeTagStyleSchema } from './theme.v25.schema-DbJe6gxv.cjs';
-export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as ActionSectionsSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-C20leqlw.cjs';
-export { C as ChoiceOption, e as ChoiceOptionSchema, f as ChoiceVariable, g as ChoiceVariableSchema, b as DataTableColumn, o as DataTableSchema, E as EntityLookupVariable, q as EntityRefVariable, R as RollVariable, v as RollVariableSchema } from './data-table.v4.schema-CIiUlkZF.cjs';
-export { E as EntitySpawnRefVariable, a as EntitySpawnRefVariableSchema } from './variable.v12.schema-zgR_Wssv.cjs';
-export { i as DatasetSchema, E as Entity, a as EntityAction, j as EntityActionSchema, b as EntityMode, m as EntityModeSchema, n as EntitySchema, o as EntityShortcut, c as EntityShortcutRow, p as EntityShortcutRowSchema, q as EntityShortcutSchema, d as EntitySpawn, r as EntitySpawnSchema, I as ItemKind, v as ItemKindSchema, S as Sheet, z as SheetSchema, B as ShortcutActionFrom, F as ShortcutActionFromSchema, H as SpawnOwner, J as SpawnOwnerSchema, e as StackOrderEntry, K as StackOrderEntrySchema, M as SystemVariableUid, O as SystemVariableUidSchema, V as Variable, Q as VariableSchema, W as WidgetEntityGrid } from './widget.v14.schema-B5bLSErT.cjs';
-export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-BuRwGydm.cjs';
-export { a as DialectSchema } from './dialect.v3.schema-BzJaqnT7.cjs';
-export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-D6eTnEft.cjs';
+export { f as EntityType, T as Theme, p as ThemeSchema, q as ThemeStyle, r as ThemeStyleSchema, s as ThemeTagStyle, t as ThemeTagStyleSchema } from './theme.v25.schema-C9wlhcpk.cjs';
+export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as ActionSectionsSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-CJA0GIgY.cjs';
+export { C as ChoiceOption, e as ChoiceOptionSchema, f as ChoiceVariable, g as ChoiceVariableSchema, b as DataTableColumn, o as DataTableSchema, E as EntityLookupVariable, q as EntityRefVariable, R as RollVariable, v as RollVariableSchema } from './data-table.v4.schema-D9_WziNL.cjs';
+export { E as EntitySpawnRefVariable, a as EntitySpawnRefVariableSchema } from './variable.v12.schema-D_R04D80.cjs';
+export { g as DatasetSchema, p as Entity, E as EntityAction, h as EntityActionSchema, a as EntityMode, k as EntityModeSchema, q as EntitySchema, l as EntityShortcut, b as EntityShortcutRow, m as EntityShortcutRowSchema, n as EntityShortcutSchema, c as EntitySpawn, o as EntitySpawnSchema, I as ItemKind, u as ItemKindSchema, y as ShortcutActionFrom, z as ShortcutActionFromSchema, B as SpawnOwner, F as SpawnOwnerSchema, S as StackOrderEntry, H as StackOrderEntrySchema, K as SystemVariableUid, L as SystemVariableUidSchema, V as Variable, M as VariableSchema } from './dataset.v4.schema-BItUYl2P.cjs';
+export { S as Sheet, a as SheetSchema, W as WidgetEntityGrid } from './widget.v14.schema-CHNMkFv7.cjs';
+export { P as PipsLayout, a as PipsLayoutSchema, c as Widget, W as WidgetPips, b as WidgetPipsSchema, d as WidgetSchema } from './widget.v15.schema-BnTz9Jg4.cjs';
+export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-DWvKNsdD.cjs';
+export { a as DialectSchema } from './dialect.v3.schema-CnrqAzJz.cjs';
+export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-CeC3LWAS.cjs';
 export { B as BundleImage, a as BundleImageSchema } from './bundle-image.v14.schema-BtlIaYQx.cjs';
 export { B as BundleCredit, a as BundleCreditSchema } from './bundle-credit.v29.schema-DI9HTgcu.cjs';
-export { E as EntitySubtype, a as EntitySubtypeSchema } from './entity-subtype.v30.schema-B0qxsRxc.cjs';
+export { b as Asset, c as AssetSchema, S as SceneBackground, q as SceneBackgroundSchema, r as SceneMap, s as SceneMapSchema, W as WidgetActionRoll } from './widget.v9.schema-DNy88I0r.cjs';
+export { E as EntitySubtype, a as EntitySubtypeSchema } from './entity-subtype.v30.schema-CyMHpwh_.cjs';
 import 'zod';
 
 /**

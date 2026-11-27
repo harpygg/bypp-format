@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { BeyondPaperSchema, type BeyondPaper } from "./bypp.schema";
+import { BeyondPaperV32Schema } from "./schemas/bypp.v32.schema";
 import { isByppIconName } from "./icons";
 
 describe("BeyondPaperSchema", () => {
   const validMinimal: BeyondPaper = {
-    version: 32,
+    version: 33,
     format: "bypp",
     name: "Test Bundle",
     exportedAt: "2026-03-22T12:00:00.000Z",
@@ -38,7 +39,7 @@ describe("BeyondPaperSchema", () => {
 
   it("parses a bundle that omits every content array", () => {
     const result = BeyondPaperSchema.safeParse({
-      version: 32,
+      version: 33,
       format: "bypp",
       name: "Empty Bundle",
       exportedAt: "2026-03-22T12:00:00.000Z",
@@ -627,10 +628,13 @@ describe("BeyondPaperSchema", () => {
   });
 
   // ─── v13 per-file credit ──────────────────────────────────────────────
+  // Read against the frozen v32 schema: v33 replaced it with `artistCredit`
+  // (see `artists.test.ts`).
 
   it("parses a credit on every media-bearing category (v13)", () => {
-    const result = BeyondPaperSchema.safeParse({
+    const result = BeyondPaperV32Schema.safeParse({
       ...validMinimal,
+      version: 32,
       assets: [
         {
           uid: "a-1",
@@ -752,8 +756,9 @@ describe("BeyondPaperSchema", () => {
   });
 
   it("leaves credit absent when the producer omits it (v13)", () => {
-    const result = BeyondPaperSchema.safeParse({
+    const result = BeyondPaperV32Schema.safeParse({
       ...validMinimal,
+      version: 32,
       assets: [
         {
           uid: "a-1",
@@ -770,8 +775,9 @@ describe("BeyondPaperSchema", () => {
   });
 
   it("rejects a credit with no name (v13)", () => {
-    const result = BeyondPaperSchema.safeParse({
+    const result = BeyondPaperV32Schema.safeParse({
       ...validMinimal,
+      version: 32,
       assets: [
         {
           uid: "a-1",
@@ -786,8 +792,9 @@ describe("BeyondPaperSchema", () => {
   });
 
   it("rejects a credit whose name is the empty string (v13)", () => {
-    const result = BeyondPaperSchema.safeParse({
+    const result = BeyondPaperV32Schema.safeParse({
       ...validMinimal,
+      version: 32,
       assets: [
         {
           uid: "a-1",
@@ -802,8 +809,9 @@ describe("BeyondPaperSchema", () => {
   });
 
   it("rejects a credit with a licence outside the CC enum (v13)", () => {
-    const result = BeyondPaperSchema.safeParse({
+    const result = BeyondPaperV32Schema.safeParse({
       ...validMinimal,
+      version: 32,
       assets: [
         {
           uid: "a-1",
@@ -818,8 +826,9 @@ describe("BeyondPaperSchema", () => {
   });
 
   it("rejects a credit whose url is not a url (v13)", () => {
-    const result = BeyondPaperSchema.safeParse({
+    const result = BeyondPaperV32Schema.safeParse({
       ...validMinimal,
+      version: 32,
       assets: [
         {
           uid: "a-1",

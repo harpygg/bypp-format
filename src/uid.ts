@@ -42,6 +42,7 @@ export type EntityActionUid = Flavor<"EntityActionUid">;
 export type EntitySpawnUid = Flavor<"EntitySpawnUid">;
 export type EntitySubtypeUid = Flavor<"EntitySubtypeUid">;
 export type EntityModeUid = Flavor<"EntityModeUid">;
+export type ArtistUid = Flavor<"ArtistUid">;
 
 // ─── Zod schemas for branded UIDs ───────────────────────────────────
 // At runtime these are just z.string(). The `as` cast gives us the
@@ -88,3 +89,4 @@ export const EntitySubtypeUidSchema =
   z.string() as unknown as z.ZodType<EntitySubtypeUid>;
 export const EntityModeUidSchema =
   z.string() as unknown as z.ZodType<EntityModeUid>;
+export const ArtistUidSchema = z.string() as unknown as z.ZodType<ArtistUid>;

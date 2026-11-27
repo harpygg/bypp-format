@@ -146,6 +146,10 @@ export {
   BeyondPaperV32Schema,
   type BeyondPaperV32,
 } from "./schemas/bypp.v32.schema";
+export {
+  BeyondPaperV33Schema,
+  type BeyondPaperV33,
+} from "./schemas/bypp.v33.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1114,6 +1118,81 @@ export {
   type CustomVideoSceneBackgroundV4,
 } from "./models/scene-background.v4.schema";
 
+// v33: media files credited by reference to an artist, listed once.
+export { ArtistV33Schema, type ArtistV33 } from "./models/artist.v33.schema";
+export {
+  WithArtistCreditV1Schema,
+  ArtistCreditV1Schema,
+  type WithArtistCreditV1,
+  type ArtistCreditV1,
+} from "./mixins/with-artist-credit.v1.schema";
+export {
+  AssetV4Schema,
+  AssetBaseV4Schema,
+  ImageAssetV4Schema,
+  VideoAssetV4Schema,
+  AudioAssetV4Schema,
+  AudioExternalAssetV4Schema,
+  EntityAssetV4Schema,
+  type AssetV4,
+  type AssetBaseV4,
+  type ImageAssetV4,
+  type VideoAssetV4,
+  type AudioAssetV4,
+  type AudioExternalAssetV4,
+  type EntityAssetV4,
+} from "./models/asset.v4.schema";
+export {
+  EntityV9Schema,
+  EntityBaseV9Schema,
+  CharacterEntityV9Schema,
+  CreatureEntityV9Schema,
+  GroupEntityV9Schema,
+  PlaceEntityV9Schema,
+  ItemEntityV9Schema,
+  NoteEntityV9Schema,
+  AbilityEntityV9Schema,
+  StoryEntityV9Schema,
+  EventEntityV9Schema,
+  type EntityV9,
+  type EntityBaseV9,
+  type CharacterEntityV9,
+  type CreatureEntityV9,
+  type GroupEntityV9,
+  type PlaceEntityV9,
+} from "./models/entity.v9.schema";
+export { SheetV9Schema, type SheetV9 } from "./models/sheet.v9.schema";
+export {
+  WidgetV16Schema,
+  WidgetPipsV16Schema,
+  WidgetActionRollV16Schema,
+  WidgetEntityGridV16Schema,
+  type WidgetV16,
+  type WidgetPipsV16,
+  type WidgetActionRollV16,
+  type WidgetEntityGridV16,
+} from "./models/widget.v16.schema";
+export {
+  SceneMapV5Schema,
+  CustomImageSceneMapV5Schema,
+  CustomVideoSceneMapV5Schema,
+  type SceneMapV5,
+  type CustomImageSceneMapV5,
+  type CustomVideoSceneMapV5,
+} from "./models/scene-map.v5.schema";
+export {
+  SceneBackgroundV5Schema,
+  CustomImageSceneBackgroundV5Schema,
+  CustomVideoSceneBackgroundV5Schema,
+  type SceneBackgroundV5,
+  type CustomImageSceneBackgroundV5,
+  type CustomVideoSceneBackgroundV5,
+} from "./models/scene-background.v5.schema";
+export {
+  BundleImageV15Schema,
+  type BundleImageV15,
+} from "./models/bundle-image.v15.schema";
+
 export { SheetV7Schema, type SheetV7 } from "./models/sheet.v7.schema";
 
 export {
@@ -1163,21 +1242,21 @@ export {
 // Current asset aliases point at v3 — v3 adds the per-file `credit` on every
 // variant.
 export {
-  AssetV3Schema as AssetSchema,
-  AssetBaseV3Schema as AssetBaseSchema,
-  ImageAssetV3Schema as ImageAssetSchema,
-  VideoAssetV3Schema as VideoAssetSchema,
-  AudioAssetV3Schema as AudioAssetSchema,
-  AudioExternalAssetV3Schema as AudioExternalAssetSchema,
-  EntityAssetV3Schema as EntityAssetSchema,
-  type AssetV3 as Asset,
-  type AssetBaseV3 as AssetBase,
-  type ImageAssetV3 as ImageAsset,
-  type VideoAssetV3 as VideoAsset,
-  type AudioAssetV3 as AudioAsset,
-  type AudioExternalAssetV3 as AudioExternalAsset,
-  type EntityAssetV3 as EntityAsset,
-} from "./models/asset.v3.schema";
+  AssetV4Schema as AssetSchema,
+  AssetBaseV4Schema as AssetBaseSchema,
+  ImageAssetV4Schema as ImageAssetSchema,
+  VideoAssetV4Schema as VideoAssetSchema,
+  AudioAssetV4Schema as AudioAssetSchema,
+  AudioExternalAssetV4Schema as AudioExternalAssetSchema,
+  EntityAssetV4Schema as EntityAssetSchema,
+  type AssetV4 as Asset,
+  type AssetBaseV4 as AssetBase,
+  type ImageAssetV4 as ImageAsset,
+  type VideoAssetV4 as VideoAsset,
+  type AudioAssetV4 as AudioAsset,
+  type AudioExternalAssetV4 as AudioExternalAsset,
+  type EntityAssetV4 as EntityAsset,
+} from "./models/asset.v4.schema";
 
 export {
   ChunkV12Schema as ChunkSchema,
@@ -1224,28 +1303,30 @@ export {
   type DialectV3 as Dialect,
 } from "./models/dialect.v3.schema";
 
-// Current entity aliases point at v7 — v7 adds `subtypeUid`, the sub-type an
-// entity sits on.
+// Current entity aliases point at v9 — v9 credits an entity's image by
+// reference to an artist (`artistCredit`).
 export {
-  EntityV8Schema as EntitySchema,
-  EntityBaseV8Schema as EntityBaseSchema,
-  CharacterEntityV8Schema as CharacterEntitySchema,
-  CreatureEntityV8Schema as CreatureEntitySchema,
-  GroupEntityV8Schema as GroupEntitySchema,
-  PlaceEntityV8Schema as PlaceEntitySchema,
-  ItemEntityV8Schema as ItemEntitySchema,
-  NoteEntityV8Schema as NoteEntitySchema,
-  AbilityEntityV8Schema as AbilityEntitySchema,
-  StoryEntityV8Schema as StoryEntitySchema,
-  EventEntityV8Schema as EventEntitySchema,
+  EntityV9Schema as EntitySchema,
+  EntityBaseV9Schema as EntityBaseSchema,
+  CharacterEntityV9Schema as CharacterEntitySchema,
+  CreatureEntityV9Schema as CreatureEntitySchema,
+  GroupEntityV9Schema as GroupEntitySchema,
+  PlaceEntityV9Schema as PlaceEntitySchema,
+  ItemEntityV9Schema as ItemEntitySchema,
+  NoteEntityV9Schema as NoteEntitySchema,
+  AbilityEntityV9Schema as AbilityEntitySchema,
+  StoryEntityV9Schema as StoryEntitySchema,
+  EventEntityV9Schema as EventEntitySchema,
+  type EntityV9 as Entity,
+  type EntityBaseV9 as EntityBase,
+  type CharacterEntityV9 as CharacterEntity,
+  type CreatureEntityV9 as CreatureEntity,
+  type GroupEntityV9 as GroupEntity,
+  type PlaceEntityV9 as PlaceEntity,
+} from "./models/entity.v9.schema";
+export {
   ItemKindV31Schema as ItemKindSchema,
   type ItemKindV31 as ItemKind,
-  type EntityV8 as Entity,
-  type EntityBaseV8 as EntityBase,
-  type CharacterEntityV8 as CharacterEntity,
-  type CreatureEntityV8 as CreatureEntity,
-  type GroupEntityV8 as GroupEntity,
-  type PlaceEntityV8 as PlaceEntity,
 } from "./models/entity.v8.schema";
 // The entity types are unchanged since v1.
 export {
@@ -1312,13 +1393,13 @@ export {
 // Current scene-background aliases point at v4 — v4 adds the per-file
 // `credit` on BOTH the image and the video variant.
 export {
-  SceneBackgroundV4Schema as SceneBackgroundSchema,
-  CustomImageSceneBackgroundV4Schema as CustomImageSceneBackgroundSchema,
-  CustomVideoSceneBackgroundV4Schema as CustomVideoSceneBackgroundSchema,
-  type SceneBackgroundV4 as SceneBackground,
-  type CustomImageSceneBackgroundV4 as CustomImageSceneBackground,
-  type CustomVideoSceneBackgroundV4 as CustomVideoSceneBackground,
-} from "./models/scene-background.v4.schema";
+  SceneBackgroundV5Schema as SceneBackgroundSchema,
+  CustomImageSceneBackgroundV5Schema as CustomImageSceneBackgroundSchema,
+  CustomVideoSceneBackgroundV5Schema as CustomVideoSceneBackgroundSchema,
+  type SceneBackgroundV5 as SceneBackground,
+  type CustomImageSceneBackgroundV5 as CustomImageSceneBackground,
+  type CustomVideoSceneBackgroundV5 as CustomVideoSceneBackground,
+} from "./models/scene-background.v5.schema";
 
 // SceneBackground base is unchanged in v3/v4 (both the image mixin and the
 // credit mixin live on the variants, not the base) — alias stays on v2.
@@ -1330,13 +1411,13 @@ export {
 // Current scene-map aliases point at v4 — v4 adds the per-file `credit` on
 // BOTH the image and the video variant.
 export {
-  SceneMapV4Schema as SceneMapSchema,
-  CustomImageSceneMapV4Schema as CustomImageSceneMapSchema,
-  CustomVideoSceneMapV4Schema as CustomVideoSceneMapSchema,
-  type SceneMapV4 as SceneMap,
-  type CustomImageSceneMapV4 as CustomImageSceneMap,
-  type CustomVideoSceneMapV4 as CustomVideoSceneMap,
-} from "./models/scene-map.v4.schema";
+  SceneMapV5Schema as SceneMapSchema,
+  CustomImageSceneMapV5Schema as CustomImageSceneMapSchema,
+  CustomVideoSceneMapV5Schema as CustomVideoSceneMapSchema,
+  type SceneMapV5 as SceneMap,
+  type CustomImageSceneMapV5 as CustomImageSceneMap,
+  type CustomVideoSceneMapV5 as CustomVideoSceneMap,
+} from "./models/scene-map.v5.schema";
 
 // SceneMap base is unchanged in v3/v4 (both the image mixin and the credit
 // mixin live on the variants, not the base) — alias stays on v2.
@@ -1489,13 +1570,16 @@ export {
 // entity grid (v14), action roll (v9) and entity-image (v6) variant aliases
 // stay where they were last forked.
 export {
-  WidgetV15Schema as WidgetSchema,
-  WidgetPipsV15Schema as WidgetPipsSchema,
   PipsLayoutV15Schema as PipsLayoutSchema,
-  type WidgetV15 as Widget,
-  type WidgetPipsV15 as WidgetPips,
   type PipsLayoutV15 as PipsLayout,
 } from "./models/widget.v15.schema";
+// v16 credits every widget by reference to an artist (`artistCredit`).
+export {
+  WidgetV16Schema as WidgetSchema,
+  WidgetPipsV16Schema as WidgetPipsSchema,
+  type WidgetV16 as Widget,
+  type WidgetPipsV16 as WidgetPips,
+} from "./models/widget.v16.schema";
 export {
   WidgetEntityGridV14Schema as WidgetEntityGridSchema,
   type WidgetEntityGridV14 as WidgetEntityGrid,
@@ -1528,9 +1612,9 @@ export { SheetV5Schema, type SheetV5 } from "./models/sheet.v5.schema";
 // (which added the original image's `dimensions`) stays exported above for
 // migration authors.
 export {
-  SheetV8Schema as SheetSchema,
-  type SheetV8 as Sheet,
-} from "./models/sheet.v8.schema";
+  SheetV9Schema as SheetSchema,
+  type SheetV9 as Sheet,
+} from "./models/sheet.v9.schema";
 
 export {
   DataTableV4Schema as DataTableSchema,
@@ -1615,9 +1699,18 @@ export {
   type CreditV1 as Credit,
 } from "./mixins/with-credit.v1.schema";
 export {
-  BundleImageV14Schema as BundleImageSchema,
-  type BundleImageV14 as BundleImage,
-} from "./models/bundle-image.v14.schema";
+  BundleImageV15Schema as BundleImageSchema,
+  type BundleImageV15 as BundleImage,
+} from "./models/bundle-image.v15.schema";
+export {
+  ArtistV33Schema as ArtistSchema,
+  type ArtistV33 as Artist,
+} from "./models/artist.v33.schema";
+export {
+  WithArtistCreditV1Schema as WithArtistCreditSchema,
+  ArtistCreditV1Schema as ArtistCreditSchema,
+  type ArtistCreditV1 as ArtistCredit,
+} from "./mixins/with-artist-credit.v1.schema";
 export {
   BundleCreditV29Schema as BundleCreditSchema,
   type BundleCreditV29 as BundleCredit,
@@ -1638,7 +1731,7 @@ export { WithLocalizedNameV2Schema as WithLocalizedNameSchema } from "./mixins/w
 // For consumers (like Harpy) that have their own types with the same
 // names and want to avoid `import { Entity as ByppEntity }` aliasing.
 
-export type { EntityV8 as ByppEntity } from "./models/entity.v8.schema";
+export type { EntityV9 as ByppEntity } from "./models/entity.v9.schema";
 export type { EntityModeV31 as ByppEntityMode } from "./models/entity-mode.v31.schema";
 export type { StackOrderEntryV31 as ByppStackOrderEntry } from "./models/entity-mode.v31.schema";
 export type { ItemKindV31 as ByppItemKind } from "./models/entity.v8.schema";
@@ -1666,28 +1759,30 @@ export type { ChunkRandomV2 as ByppChunkRandom } from "./models/chunk.v2.schema"
 export type { DatasetV4 as ByppDataset } from "./models/dataset.v4.schema";
 export type { VariableV13 as ByppVariable } from "./models/variable.v13.schema";
 export type { VariableBaseV8 as ByppVariableBase } from "./models/variable.v8.schema";
-export type { WidgetV15 as ByppWidget } from "./models/widget.v15.schema";
+export type { WidgetV16 as ByppWidget } from "./models/widget.v16.schema";
 export type { WidgetBaseV1 as ByppWidgetBase } from "./models/widget.v1.schema";
 export type { RandomTableV7 as ByppRandomTable } from "./models/random-table.v7.schema";
 export type { RandomTableRowV7 as ByppRandomTableRow } from "./models/random-table.v7.schema";
 export type { TagV3 as ByppTag } from "./models/tag.v3.schema";
 export type { TagCategoryV2 as ByppTagCategory } from "./models/tag-category.v2.schema";
 export type { SceneV2 as ByppScene } from "./models/scene.v2.schema";
-export type { SceneMapV4 as ByppSceneMap } from "./models/scene-map.v4.schema";
+export type { SceneMapV5 as ByppSceneMap } from "./models/scene-map.v5.schema";
 export type { SceneMapBaseV2 as ByppSceneMapBase } from "./models/scene-map.v2.schema";
-export type { SceneBackgroundV4 as ByppSceneBackground } from "./models/scene-background.v4.schema";
+export type { SceneBackgroundV5 as ByppSceneBackground } from "./models/scene-background.v5.schema";
 export type { SceneBackgroundBaseV2 as ByppSceneBackgroundBase } from "./models/scene-background.v2.schema";
-export type { AssetV3 as ByppAsset } from "./models/asset.v3.schema";
-export type { AssetBaseV3 as ByppAssetBase } from "./models/asset.v3.schema";
+export type { AssetV4 as ByppAsset } from "./models/asset.v4.schema";
+export type { AssetBaseV4 as ByppAssetBase } from "./models/asset.v4.schema";
 export type { DialectV3 as ByppDialect } from "./models/dialect.v3.schema";
-export type { SheetV8 as ByppSheet } from "./models/sheet.v8.schema";
+export type { SheetV9 as ByppSheet } from "./models/sheet.v9.schema";
 export type { DataTableV4 as ByppDataTable } from "./models/data-table.v4.schema";
 export type { DataTableColumnV4 as ByppDataTableColumn } from "./models/data-table.v4.schema";
 export type { DataTableRowV2 as ByppDataTableRow } from "./models/data-table.v2.schema";
 export type { DataTableRefVariableV11 as ByppDataTableRefVariable } from "./models/variable.v11.schema";
 export type { DataTableLookupVariableV11 as ByppDataTableLookupVariable } from "./models/variable.v11.schema";
 export type { CreditV1 as ByppCredit } from "./mixins/with-credit.v1.schema";
-export type { BundleImageV14 as ByppBundleImage } from "./models/bundle-image.v14.schema";
+export type { BundleImageV15 as ByppBundleImage } from "./models/bundle-image.v15.schema";
+export type { ArtistV33 as ByppArtist } from "./models/artist.v33.schema";
+export type { ArtistCreditV1 as ByppArtistCredit } from "./mixins/with-artist-credit.v1.schema";
 export type { BundleCreditV29 as ByppBundleCredit } from "./models/bundle-credit.v29.schema";
 export type { RequirementV1 as ByppRequirement } from "./models/requirement.v1.schema";
 export type { RequirementSourceV1 as ByppRequirementSource } from "./models/requirement.v1.schema";
