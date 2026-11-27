@@ -9,6 +9,38 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v34 — 2026-11
+
+### Added
+
+- **An entity's own icon and tint.** An entity
+  (`src/models/entity.v10.schema.ts`) may carry `icon`, an icon name
+  (`with-icon.v1`, the same loose `string` as a tag's or a variable's), and
+  `hue`, that icon's tint as an angle on the colour wheel (0..360, the
+  convention of an action's `hue`; `null` or absent, the reader's default
+  colour). A reader draws them for an entity that has no image: the image,
+  when there is one, still comes first.
+
+  Why: an entity without an image could only be drawn with the generic look
+  of its type or shelf, so a preset's dozens of image-less items, spells and
+  conditions all looked alike. Its author can now give the blade of
+  Blinchester an orange lightning without drawing a picture.
+
+### Migrations
+
+- **v33 → v34**: non-lossy. A v33 entity names no icon and keeps none; nothing
+  is synthesized, a type saying nothing of the icon its author would pick.
+- **v34 → v33**: lossy. Every entity loses `icon` and `hue` and is drawn as it
+  was before.
+
+### Package
+
+- New frozen entry point `bypp-format/v34`.
+- The package root's `Entity` and its variants (and `ByppEntity`) point at
+  their v34 versions (`EntityV10`).
+- `examples/bypp.v34.example.bypp` is the source example, its shield with an
+  icon of its own; `bypp.v31.example.bypp` leaves the shipped window.
+
 ## Format v33 — 2026-11
 
 ### Added

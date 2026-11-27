@@ -1,8 +1,8 @@
-import { aJ as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a2 as EntitySubtypeUid, a as DatasetUid, S as SheetUid, P as PageUid, V as VariableUid, b as VariableChoiceUid, aI as EntityActionUid, _ as EntityModeUid, a0 as EntitySpawnUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, h as DataTableUid, i as DataTableColumnUid, j as DataTableRowUid, W as WidgetUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-Ge6NcTXl.js';
+import { aJ as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a2 as EntitySubtypeUid, a as DatasetUid, S as SheetUid, P as PageUid, V as VariableUid, b as VariableChoiceUid, aI as EntityActionUid, _ as EntityModeUid, a0 as EntitySpawnUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, h as DataTableUid, i as DataTableColumnUid, j as DataTableRowUid, W as WidgetUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-Ge6NcTXl.cjs';
 import { z } from 'zod';
 
-declare const BeyondPaperV33Schema: z.ZodObject<{
-    version: z.ZodLiteral<33>;
+declare const BeyondPaperV34Schema: z.ZodObject<{
+    version: z.ZodLiteral<34>;
     format: z.ZodLiteral<"bypp">;
     name: z.ZodString;
     exportedAt: z.ZodString;
@@ -1109,6 +1109,10 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
     } & {
+        icon: z.ZodOptional<z.ZodString>;
+    } & {
+        hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    } & {
         type: z.ZodLiteral<"character">;
     }, "strip", z.ZodTypeAny, {
         type: "character";
@@ -1179,6 +1183,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -1244,6 +1250,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -1774,6 +1782,10 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        icon: z.ZodOptional<z.ZodString>;
+    } & {
+        hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     } & {
         type: z.ZodLiteral<"creature">;
     }, "strip", z.ZodTypeAny, {
@@ -1845,6 +1857,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -1910,6 +1924,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -2440,6 +2456,10 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        icon: z.ZodOptional<z.ZodString>;
+    } & {
+        hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     } & {
         type: z.ZodLiteral<"group">;
         ranks: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -2555,6 +2575,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -2620,6 +2642,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -3161,6 +3185,10 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
     } & {
+        icon: z.ZodOptional<z.ZodString>;
+    } & {
+        hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    } & {
         scenesUids: z.ZodDefault<z.ZodArray<z.ZodType<SceneUid, z.ZodTypeDef, SceneUid>, "many">>;
     } & {
         type: z.ZodLiteral<"place">;
@@ -3234,6 +3262,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -3299,6 +3329,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -3831,6 +3863,10 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
     } & {
+        icon: z.ZodOptional<z.ZodString>;
+    } & {
+        hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    } & {
         type: z.ZodLiteral<"item">;
     }, "strip", z.ZodTypeAny, {
         type: "item";
@@ -3901,6 +3937,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -3966,6 +4004,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -4496,6 +4536,10 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        icon: z.ZodOptional<z.ZodString>;
+    } & {
+        hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     } & {
         type: z.ZodLiteral<"note">;
     }, "strip", z.ZodTypeAny, {
@@ -4567,6 +4611,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -4632,6 +4678,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -5162,6 +5210,10 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        icon: z.ZodOptional<z.ZodString>;
+    } & {
+        hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     } & {
         type: z.ZodLiteral<"ability">;
     }, "strip", z.ZodTypeAny, {
@@ -5233,6 +5285,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -5298,6 +5352,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -5828,6 +5884,10 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        icon: z.ZodOptional<z.ZodString>;
+    } & {
+        hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     } & {
         type: z.ZodLiteral<"story">;
     }, "strip", z.ZodTypeAny, {
@@ -5899,6 +5959,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -5964,6 +6026,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -6495,6 +6559,10 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
     } & {
+        icon: z.ZodOptional<z.ZodString>;
+    } & {
+        hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    } & {
         type: z.ZodLiteral<"event">;
     }, "strip", z.ZodTypeAny, {
         type: "event";
@@ -6565,6 +6633,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -6630,6 +6700,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -13081,7 +13153,7 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
 }, "strip", z.ZodTypeAny, {
     name: string;
     license: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR";
-    version: 33;
+    version: 34;
     format: "bypp";
     exportedAt: string;
     bundleVersion: string;
@@ -13169,6 +13241,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -13288,6 +13362,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -13417,6 +13493,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -13537,6 +13615,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -13656,6 +13736,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -13775,6 +13857,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -13894,6 +13978,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -14013,6 +14099,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -14132,6 +14220,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         item?: {
             kind: "container";
@@ -15772,7 +15862,7 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
 }, {
     name: string;
     license: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR";
-    version: 33;
+    version: 34;
     format: "bypp";
     exportedAt: string;
     bundleVersion: string;
@@ -15829,6 +15919,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -15948,6 +16040,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -16067,6 +16161,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -16196,6 +16292,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -16316,6 +16414,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -16435,6 +16535,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -16554,6 +16656,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -16673,6 +16777,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -16792,6 +16898,8 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
             height: number;
         } | undefined;
         assetUids?: AssetUid[] | undefined;
+        icon?: string | undefined;
+        hue?: number | null | undefined;
         data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
         isArchived?: boolean | undefined;
         pagesOrder?: PageUid[] | undefined;
@@ -18461,954 +18569,9 @@ declare const BeyondPaperV33Schema: z.ZodObject<{
         activeModes?: EntityModeUid[] | undefined;
     }[] | undefined;
 }>;
-type BeyondPaperV33 = z.infer<typeof BeyondPaperV33Schema>;
+type BeyondPaperV34 = z.infer<typeof BeyondPaperV34Schema>;
 
-declare const ArtistV33Schema: z.ZodObject<{
-    uid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-    name: z.ZodString;
-    url: z.ZodOptional<z.ZodString>;
-    license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-}, "strip", z.ZodTypeAny, {
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "ArtistUid" | undefined;
-    };
-    url?: string | undefined;
-    license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-}, {
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "ArtistUid" | undefined;
-    };
-    url?: string | undefined;
-    license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-}>;
-type ArtistV33 = z.infer<typeof ArtistV33Schema>;
-
-/**
- * Who made one media file, by reference to an artist of the document's
- * `artists[]` (see `artist.v33.schema`), as **introduced in bypp format v33**.
- *
- *  - `artistUid` — an entry of `artists[]`. Required whenever the block is
- *    present: a credit without an artist credits nobody.
- *  - `license` — the licence of THIS FILE when it differs from the artist's
- *    own. Absent means "the artist's licence", or, when the artist has none,
- *    the bundle's.
- *
- * Why a reference and not the name written out (the v13 `credit`): a bundle of
- * 120 illustrations by one artist said who they were 120 times, and a reader
- * could not tell two files by the same person from two files by two people of
- * the same name. The artist is written once; each file points at them.
- */
-declare const ArtistCreditV1Schema: z.ZodObject<{
-    artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-    license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-}, "strip", z.ZodTypeAny, {
-    artistUid: string & {
-        readonly __bypp_flavor?: "ArtistUid" | undefined;
-    };
-    license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-}, {
-    artistUid: string & {
-        readonly __bypp_flavor?: "ArtistUid" | undefined;
-    };
-    license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-}>;
-type ArtistCreditV1 = z.infer<typeof ArtistCreditV1Schema>;
-/** Mixin: an optional per-file `artistCredit`. Replaces v13's `credit`. */
-declare const WithArtistCreditV1Schema: z.ZodObject<{
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type WithArtistCreditV1 = z.infer<typeof WithArtistCreditV1Schema>;
-
-declare const AssetBaseV4Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type AssetBaseV4 = z.infer<typeof AssetBaseV4Schema>;
-declare const ImageAssetV4Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    originalUrl: z.ZodOptional<z.ZodString>;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    squareUrl: z.ZodOptional<z.ZodString>;
-    closeupUrl: z.ZodOptional<z.ZodString>;
-} & {
-    type: z.ZodLiteral<"image">;
-    dimensions: z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "image";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    dimensions: {
-        width: number;
-        height: number;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "image";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    dimensions: {
-        width: number;
-        height: number;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type ImageAssetV4 = z.infer<typeof ImageAssetV4Schema>;
-declare const VideoAssetV4Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    videoUrl: z.ZodOptional<z.ZodString>;
-    videoDimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"video">;
-    dimensions: z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "video";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    dimensions: {
-        width: number;
-        height: number;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "video";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    dimensions: {
-        width: number;
-        height: number;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type VideoAssetV4 = z.infer<typeof VideoAssetV4Schema>;
-declare const AudioAssetV4Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    audioUrl: z.ZodOptional<z.ZodString>;
-    audioDurationSeconds: z.ZodOptional<z.ZodNumber>;
-    audioExt: z.ZodOptional<z.ZodString>;
-} & {
-    type: z.ZodLiteral<"audio">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "audio";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    audioUrl?: string | undefined;
-    audioDurationSeconds?: number | undefined;
-    audioExt?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "audio";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    audioUrl?: string | undefined;
-    audioDurationSeconds?: number | undefined;
-    audioExt?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type AudioAssetV4 = z.infer<typeof AudioAssetV4Schema>;
-declare const AudioExternalAssetV4Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    type: z.ZodLiteral<"audio-external">;
-    provider: z.ZodString;
-    externalId: z.ZodString;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    durationSeconds: z.ZodOptional<z.ZodNumber>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "audio-external";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    provider: string;
-    externalId: string;
-    thumbnailUrl?: string | undefined;
-    durationSeconds?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "audio-external";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    provider: string;
-    externalId: string;
-    thumbnailUrl?: string | undefined;
-    durationSeconds?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type AudioExternalAssetV4 = z.infer<typeof AudioExternalAssetV4Schema>;
-declare const EntityAssetV4Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    type: z.ZodLiteral<"entity">;
-    entityUid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "entity";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    entityUid: string & {
-        readonly __bypp_flavor?: "EntityUid" | undefined;
-    };
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "entity";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    entityUid: string & {
-        readonly __bypp_flavor?: "EntityUid" | undefined;
-    };
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type EntityAssetV4 = z.infer<typeof EntityAssetV4Schema>;
-declare const AssetV4Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    originalUrl: z.ZodOptional<z.ZodString>;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    squareUrl: z.ZodOptional<z.ZodString>;
-    closeupUrl: z.ZodOptional<z.ZodString>;
-} & {
-    type: z.ZodLiteral<"image">;
-    dimensions: z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "image";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    dimensions: {
-        width: number;
-        height: number;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "image";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    dimensions: {
-        width: number;
-        height: number;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    videoUrl: z.ZodOptional<z.ZodString>;
-    videoDimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"video">;
-    dimensions: z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "video";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    dimensions: {
-        width: number;
-        height: number;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "video";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    dimensions: {
-        width: number;
-        height: number;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    audioUrl: z.ZodOptional<z.ZodString>;
-    audioDurationSeconds: z.ZodOptional<z.ZodNumber>;
-    audioExt: z.ZodOptional<z.ZodString>;
-} & {
-    type: z.ZodLiteral<"audio">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "audio";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    audioUrl?: string | undefined;
-    audioDurationSeconds?: number | undefined;
-    audioExt?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "audio";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    audioUrl?: string | undefined;
-    audioDurationSeconds?: number | undefined;
-    audioExt?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    type: z.ZodLiteral<"audio-external">;
-    provider: z.ZodString;
-    externalId: z.ZodString;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    durationSeconds: z.ZodOptional<z.ZodNumber>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "audio-external";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    provider: string;
-    externalId: string;
-    thumbnailUrl?: string | undefined;
-    durationSeconds?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "audio-external";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    provider: string;
-    externalId: string;
-    thumbnailUrl?: string | undefined;
-    durationSeconds?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-} & {
-    name: z.ZodString;
-} & {
-    type: z.ZodLiteral<"entity">;
-    entityUid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "entity";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    entityUid: string & {
-        readonly __bypp_flavor?: "EntityUid" | undefined;
-    };
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "entity";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "AssetUid" | undefined;
-    };
-    entityUid: string & {
-        readonly __bypp_flavor?: "EntityUid" | undefined;
-    };
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>]>;
-type AssetV4 = z.infer<typeof AssetV4Schema>;
-
-declare const EntityBaseV9Schema: z.ZodObject<Omit<{
+declare const EntityBaseV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -19834,6 +18997,10 @@ declare const EntityBaseV9Schema: z.ZodObject<Omit<{
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 }, "strip", z.ZodTypeAny, {
     name: string;
     uid: string & {
@@ -19902,6 +19069,8 @@ declare const EntityBaseV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -19966,6 +19135,8 @@ declare const EntityBaseV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -20071,8 +19242,8 @@ declare const EntityBaseV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-type EntityBaseV9 = z.infer<typeof EntityBaseV9Schema>;
-declare const CharacterEntityV9Schema: z.ZodObject<Omit<{
+type EntityBaseV10 = z.infer<typeof EntityBaseV10Schema>;
+declare const CharacterEntityV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -20498,6 +19669,10 @@ declare const CharacterEntityV9Schema: z.ZodObject<Omit<{
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"character">;
 }, "strip", z.ZodTypeAny, {
@@ -20569,6 +19744,8 @@ declare const CharacterEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -20634,6 +19811,8 @@ declare const CharacterEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -20739,8 +19918,8 @@ declare const CharacterEntityV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-type CharacterEntityV9 = z.infer<typeof CharacterEntityV9Schema>;
-declare const CreatureEntityV9Schema: z.ZodObject<Omit<{
+type CharacterEntityV10 = z.infer<typeof CharacterEntityV10Schema>;
+declare const CreatureEntityV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -21166,6 +20345,10 @@ declare const CreatureEntityV9Schema: z.ZodObject<Omit<{
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"creature">;
 }, "strip", z.ZodTypeAny, {
@@ -21237,6 +20420,8 @@ declare const CreatureEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -21302,6 +20487,8 @@ declare const CreatureEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -21407,8 +20594,8 @@ declare const CreatureEntityV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-type CreatureEntityV9 = z.infer<typeof CreatureEntityV9Schema>;
-declare const GroupEntityV9Schema: z.ZodObject<Omit<{
+type CreatureEntityV10 = z.infer<typeof CreatureEntityV10Schema>;
+declare const GroupEntityV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -21834,6 +21021,10 @@ declare const GroupEntityV9Schema: z.ZodObject<Omit<{
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"group">;
     ranks: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -21949,6 +21140,8 @@ declare const GroupEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -22014,6 +21207,8 @@ declare const GroupEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -22129,8 +21324,8 @@ declare const GroupEntityV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-type GroupEntityV9 = z.infer<typeof GroupEntityV9Schema>;
-declare const PlaceEntityV9Schema: z.ZodObject<Omit<{
+type GroupEntityV10 = z.infer<typeof GroupEntityV10Schema>;
+declare const PlaceEntityV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -22557,6 +21752,10 @@ declare const PlaceEntityV9Schema: z.ZodObject<Omit<{
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
 } & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+} & {
     scenesUids: z.ZodDefault<z.ZodArray<z.ZodType<SceneUid, z.ZodTypeDef, SceneUid>, "many">>;
 } & {
     type: z.ZodLiteral<"place">;
@@ -22630,6 +21829,8 @@ declare const PlaceEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -22695,6 +21896,8 @@ declare const PlaceEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -22801,8 +22004,8 @@ declare const PlaceEntityV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-type PlaceEntityV9 = z.infer<typeof PlaceEntityV9Schema>;
-declare const ItemEntityV9Schema: z.ZodObject<Omit<{
+type PlaceEntityV10 = z.infer<typeof PlaceEntityV10Schema>;
+declare const ItemEntityV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -23228,6 +22431,10 @@ declare const ItemEntityV9Schema: z.ZodObject<Omit<{
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"item">;
 }, "strip", z.ZodTypeAny, {
@@ -23299,6 +22506,8 @@ declare const ItemEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -23364,6 +22573,8 @@ declare const ItemEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -23469,7 +22680,7 @@ declare const ItemEntityV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-declare const NoteEntityV9Schema: z.ZodObject<Omit<{
+declare const NoteEntityV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -23895,6 +23106,10 @@ declare const NoteEntityV9Schema: z.ZodObject<Omit<{
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"note">;
 }, "strip", z.ZodTypeAny, {
@@ -23966,6 +23181,8 @@ declare const NoteEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -24031,6 +23248,8 @@ declare const NoteEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -24136,7 +23355,7 @@ declare const NoteEntityV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-declare const AbilityEntityV9Schema: z.ZodObject<Omit<{
+declare const AbilityEntityV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -24562,6 +23781,10 @@ declare const AbilityEntityV9Schema: z.ZodObject<Omit<{
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"ability">;
 }, "strip", z.ZodTypeAny, {
@@ -24633,6 +23856,8 @@ declare const AbilityEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -24698,6 +23923,8 @@ declare const AbilityEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -24803,7 +24030,7 @@ declare const AbilityEntityV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-declare const StoryEntityV9Schema: z.ZodObject<Omit<{
+declare const StoryEntityV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -25229,6 +24456,10 @@ declare const StoryEntityV9Schema: z.ZodObject<Omit<{
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"story">;
 }, "strip", z.ZodTypeAny, {
@@ -25300,6 +24531,8 @@ declare const StoryEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -25365,6 +24598,8 @@ declare const StoryEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -25470,7 +24705,7 @@ declare const StoryEntityV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-declare const EventEntityV9Schema: z.ZodObject<Omit<{
+declare const EventEntityV10Schema: z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -25896,6 +25131,10 @@ declare const EventEntityV9Schema: z.ZodObject<Omit<{
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"event">;
 }, "strip", z.ZodTypeAny, {
@@ -25967,6 +25206,8 @@ declare const EventEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -26032,6 +25273,8 @@ declare const EventEntityV9Schema: z.ZodObject<Omit<{
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -26137,7 +25380,7 @@ declare const EventEntityV9Schema: z.ZodObject<Omit<{
         } | null)[];
     }[] | undefined;
 }>;
-declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<{
+declare const EntityV10Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<{
     uid: z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>;
     displayName: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -26563,6 +25806,10 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"character">;
 }, "strip", z.ZodTypeAny, {
@@ -26634,6 +25881,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -26699,6 +25948,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -27229,6 +26480,10 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"creature">;
 }, "strip", z.ZodTypeAny, {
@@ -27300,6 +26555,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -27365,6 +26622,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -27895,6 +27154,10 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"group">;
     ranks: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -28010,6 +27273,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -28075,6 +27340,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -28616,6 +27883,10 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
 } & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+} & {
     scenesUids: z.ZodDefault<z.ZodArray<z.ZodType<SceneUid, z.ZodTypeDef, SceneUid>, "many">>;
 } & {
     type: z.ZodLiteral<"place">;
@@ -28689,6 +27960,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -28754,6 +28027,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -29286,6 +28561,10 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
 } & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+} & {
     type: z.ZodLiteral<"item">;
 }, "strip", z.ZodTypeAny, {
     type: "item";
@@ -29356,6 +28635,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -29421,6 +28702,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -29951,6 +29234,10 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"note">;
 }, "strip", z.ZodTypeAny, {
@@ -30022,6 +29309,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -30087,6 +29376,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -30617,6 +29908,10 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"ability">;
 }, "strip", z.ZodTypeAny, {
@@ -30688,6 +29983,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -30753,6 +30050,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -31283,6 +30582,10 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         };
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 } & {
     type: z.ZodLiteral<"story">;
 }, "strip", z.ZodTypeAny, {
@@ -31354,6 +30657,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -31419,6 +30724,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -31950,6 +31257,10 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
     }>>;
 } & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+} & {
     type: z.ZodLiteral<"event">;
 }, "strip", z.ZodTypeAny, {
     type: "event";
@@ -32020,6 +31331,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     item?: {
         kind: "container";
@@ -32085,6 +31398,8 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         height: number;
     } | undefined;
     assetUids?: AssetUid[] | undefined;
+    icon?: string | undefined;
+    hue?: number | null | undefined;
     data?: Record<VariableUid, string | number | boolean | VariableChoiceUid[] | null> | undefined;
     isArchived?: boolean | undefined;
     pagesOrder?: PageUid[] | undefined;
@@ -32190,5688 +31505,6 @@ declare const EntityV9Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<
         } | null)[];
     }[] | undefined;
 }>]>;
-type EntityV9 = z.infer<typeof EntityV9Schema>;
+type EntityV10 = z.infer<typeof EntityV10Schema>;
 
-declare const SheetV9Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<SheetUid, z.ZodTypeDef, SheetUid>;
-    name: z.ZodOptional<z.ZodString>;
-    widgetUids: z.ZodDefault<z.ZodArray<z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>, "many">>;
-    compatibleDatasetUid: z.ZodOptional<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>>;
-    styles: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderWidth: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-    } & {
-        rotation: z.ZodOptional<z.ZodNumber>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-    }>>>>>;
-} & {
-    originalUrl: z.ZodOptional<z.ZodString>;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    squareUrl: z.ZodOptional<z.ZodString>;
-    closeupUrl: z.ZodOptional<z.ZodString>;
-    dimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-} & {
-    height: z.ZodOptional<z.ZodNumber>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    uid: string & {
-        readonly __bypp_flavor?: "SheetUid" | undefined;
-    };
-    widgetUids: WidgetUid[];
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    name?: string | undefined;
-    height?: number | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    compatibleDatasetUid?: DatasetUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    styles?: Record<string, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-    } | null | undefined> | undefined;
-}, {
-    uid: string & {
-        readonly __bypp_flavor?: "SheetUid" | undefined;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    name?: string | undefined;
-    height?: number | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    widgetUids?: WidgetUid[] | undefined;
-    compatibleDatasetUid?: DatasetUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    styles?: Record<string, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-    } | null | undefined> | undefined;
-}>;
-type SheetV9 = z.infer<typeof SheetV9Schema>;
-
-declare const WidgetPipsV16Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"pips">;
-    icon: z.ZodOptional<z.ZodString>;
-    gapX: z.ZodOptional<z.ZodNumber>;
-    gapY: z.ZodOptional<z.ZodNumber>;
-    max: z.ZodOptional<z.ZodNumber>;
-    maxVariable: z.ZodOptional<z.ZodNullable<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>>;
-    layout: z.ZodOptional<z.ZodEnum<["wrap", "path"]>>;
-    curve: z.ZodOptional<z.ZodNumber>;
-    startAngle: z.ZodOptional<z.ZodNumber>;
-    closed: z.ZodOptional<z.ZodBoolean>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "pips";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    max?: number | undefined;
-    icon?: string | undefined;
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    maxVariable?: VariableUid | null | undefined;
-    gapX?: number | undefined;
-    gapY?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-    layout?: "path" | "wrap" | undefined;
-    curve?: number | undefined;
-    startAngle?: number | undefined;
-    closed?: boolean | undefined;
-}, {
-    type: "pips";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    max?: number | undefined;
-    icon?: string | undefined;
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    maxVariable?: VariableUid | null | undefined;
-    gapX?: number | undefined;
-    gapY?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-    layout?: "path" | "wrap" | undefined;
-    curve?: number | undefined;
-    startAngle?: number | undefined;
-    closed?: boolean | undefined;
-}>;
-type WidgetPipsV16 = z.infer<typeof WidgetPipsV16Schema>;
-declare const WidgetActionRollV16Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-    type: z.ZodLiteral<"actionRoll">;
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "actionRoll";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "actionRoll";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>;
-type WidgetActionRollV16 = z.infer<typeof WidgetActionRollV16Schema>;
-declare const WidgetEntityGridV16Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"entityGrid">;
-    gapX: z.ZodOptional<z.ZodNumber>;
-    gapY: z.ZodOptional<z.ZodNumber>;
-    imageWidth: z.ZodOptional<z.ZodNumber>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "entityGrid";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    gapX?: number | undefined;
-    gapY?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-    imageWidth?: number | undefined;
-}, {
-    type: "entityGrid";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    gapX?: number | undefined;
-    gapY?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-    imageWidth?: number | undefined;
-}>;
-type WidgetEntityGridV16 = z.infer<typeof WidgetEntityGridV16Schema>;
-declare const WidgetV16Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"empty">;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "empty";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "empty";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"bigNumber">;
-    min: z.ZodOptional<z.ZodNumber>;
-    max: z.ZodOptional<z.ZodNumber>;
-    maxVariable: z.ZodOptional<z.ZodNullable<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>>;
-    unit: z.ZodOptional<z.ZodString>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "bigNumber";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    min?: number | undefined;
-    max?: number | undefined;
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    maxVariable?: VariableUid | null | undefined;
-    unit?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "bigNumber";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    min?: number | undefined;
-    max?: number | undefined;
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    maxVariable?: VariableUid | null | undefined;
-    unit?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"plainText">;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "plainText";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "plainText";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"toggle">;
-    toggleIconType: z.ZodOptional<z.ZodString>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "toggle";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    toggleIconType?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "toggle";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    toggleIconType?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"bulletList">;
-    listVisibility: z.ZodOptional<z.ZodString>;
-    listStyleBulletBreakline: z.ZodOptional<z.ZodBoolean>;
-    listStyleBulletType: z.ZodOptional<z.ZodString>;
-    listStyleBulletGap: z.ZodOptional<z.ZodNumber>;
-    listStyleBulletIconGap: z.ZodOptional<z.ZodNumber>;
-    listOptionStyle: z.ZodOptional<z.ZodString>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "bulletList";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    listVisibility?: string | undefined;
-    listStyleBulletBreakline?: boolean | undefined;
-    listStyleBulletType?: string | undefined;
-    listStyleBulletGap?: number | undefined;
-    listStyleBulletIconGap?: number | undefined;
-    listOptionStyle?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "bulletList";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    listVisibility?: string | undefined;
-    listStyleBulletBreakline?: boolean | undefined;
-    listStyleBulletType?: string | undefined;
-    listStyleBulletGap?: number | undefined;
-    listStyleBulletIconGap?: number | undefined;
-    listOptionStyle?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"inlineList">;
-    listStyleTextSeparator: z.ZodOptional<z.ZodString>;
-    listVisibility: z.ZodOptional<z.ZodString>;
-    listOptionStyle: z.ZodOptional<z.ZodString>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "inlineList";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    listVisibility?: string | undefined;
-    listOptionStyle?: string | undefined;
-    listStyleTextSeparator?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "inlineList";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    listVisibility?: string | undefined;
-    listOptionStyle?: string | undefined;
-    listStyleTextSeparator?: string | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"pips">;
-    icon: z.ZodOptional<z.ZodString>;
-    gapX: z.ZodOptional<z.ZodNumber>;
-    gapY: z.ZodOptional<z.ZodNumber>;
-    max: z.ZodOptional<z.ZodNumber>;
-    maxVariable: z.ZodOptional<z.ZodNullable<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>>;
-    layout: z.ZodOptional<z.ZodEnum<["wrap", "path"]>>;
-    curve: z.ZodOptional<z.ZodNumber>;
-    startAngle: z.ZodOptional<z.ZodNumber>;
-    closed: z.ZodOptional<z.ZodBoolean>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "pips";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    max?: number | undefined;
-    icon?: string | undefined;
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    maxVariable?: VariableUid | null | undefined;
-    gapX?: number | undefined;
-    gapY?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-    layout?: "path" | "wrap" | undefined;
-    curve?: number | undefined;
-    startAngle?: number | undefined;
-    closed?: boolean | undefined;
-}, {
-    type: "pips";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    max?: number | undefined;
-    icon?: string | undefined;
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    maxVariable?: VariableUid | null | undefined;
-    gapX?: number | undefined;
-    gapY?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-    layout?: "path" | "wrap" | undefined;
-    curve?: number | undefined;
-    startAngle?: number | undefined;
-    closed?: boolean | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"bar">;
-    min: z.ZodOptional<z.ZodNumber>;
-    max: z.ZodOptional<z.ZodNumber>;
-    maxVariable: z.ZodOptional<z.ZodNullable<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>>;
-    unit: z.ZodOptional<z.ZodString>;
-    orientation: z.ZodOptional<z.ZodEnum<["ltr", "rtl", "ttb", "btt"]>>;
-    barColor: z.ZodOptional<z.ZodString>;
-    bgColor: z.ZodOptional<z.ZodString>;
-    showValue: z.ZodOptional<z.ZodBoolean>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "bar";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    min?: number | undefined;
-    max?: number | undefined;
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    maxVariable?: VariableUid | null | undefined;
-    unit?: string | undefined;
-    orientation?: "ltr" | "rtl" | "ttb" | "btt" | undefined;
-    barColor?: string | undefined;
-    bgColor?: string | undefined;
-    showValue?: boolean | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "bar";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    min?: number | undefined;
-    max?: number | undefined;
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    maxVariable?: VariableUid | null | undefined;
-    unit?: string | undefined;
-    orientation?: "ltr" | "rtl" | "ttb" | "btt" | undefined;
-    barColor?: string | undefined;
-    bgColor?: string | undefined;
-    showValue?: boolean | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"entityImage">;
-    formatSlug: z.ZodOptional<z.ZodEnum<["original", "thumbnail", "square", "closeup"]>>;
-    objectFit: z.ZodOptional<z.ZodEnum<["contain", "cover", "fill", "none", "scale-down"]>>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "entityImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-    formatSlug?: "square" | "original" | "thumbnail" | "closeup" | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "entityImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-    formatSlug?: "square" | "original" | "thumbnail" | "closeup" | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"wheel">;
-    readingPosition: z.ZodOptional<z.ZodString>;
-    labelOrientation: z.ZodOptional<z.ZodString>;
-    radius: z.ZodOptional<z.ZodNumber>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "wheel";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    readingPosition?: string | undefined;
-    labelOrientation?: string | undefined;
-    radius?: number | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "wheel";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    readingPosition?: string | undefined;
-    labelOrientation?: string | undefined;
-    radius?: number | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-    type: z.ZodLiteral<"actionRoll">;
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "actionRoll";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}, {
-    type: "actionRoll";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
-    name: z.ZodString;
-    area: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>>;
-    position: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        left: z.ZodNumber;
-        top: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        left: number;
-        top: number;
-    }, {
-        left: number;
-        top: number;
-    }>>>;
-    variableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
-    type: z.ZodLiteral<"entityGrid">;
-    gapX: z.ZodOptional<z.ZodNumber>;
-    gapY: z.ZodOptional<z.ZodNumber>;
-    imageWidth: z.ZodOptional<z.ZodNumber>;
-} & {
-    style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        justifyContent: z.ZodOptional<z.ZodString>;
-        alignItems: z.ZodOptional<z.ZodString>;
-        flexDirection: z.ZodOptional<z.ZodString>;
-        lineHeight: z.ZodOptional<z.ZodNumber>;
-        fontFamilyId: z.ZodOptional<z.ZodString>;
-        fontScale: z.ZodOptional<z.ZodNumber>;
-        color: z.ZodOptional<z.ZodString>;
-        paddingTop: z.ZodOptional<z.ZodNumber>;
-        paddingRight: z.ZodOptional<z.ZodNumber>;
-        paddingBottom: z.ZodOptional<z.ZodNumber>;
-        paddingLeft: z.ZodOptional<z.ZodNumber>;
-        borderStyle: z.ZodOptional<z.ZodString>;
-        borderColor: z.ZodOptional<z.ZodString>;
-        borderRadius: z.ZodOptional<z.ZodString>;
-        background: z.ZodOptional<z.ZodObject<{
-            assetUid: z.ZodType<AssetUid, z.ZodTypeDef, AssetUid>;
-            objectFit: z.ZodOptional<z.ZodEnum<["cover", "contain", "fill", "none", "scale-down"]>>;
-        }, "strip", z.ZodTypeAny, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }, {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        }>>;
-        rotation: z.ZodOptional<z.ZodNumber>;
-        fontWeight: z.ZodOptional<z.ZodString>;
-        fontStyle: z.ZodOptional<z.ZodString>;
-        marginTop: z.ZodOptional<z.ZodNumber>;
-        marginRight: z.ZodOptional<z.ZodNumber>;
-        marginBottom: z.ZodOptional<z.ZodNumber>;
-        marginLeft: z.ZodOptional<z.ZodNumber>;
-        backgroundColor: z.ZodOptional<z.ZodString>;
-        textDecoration: z.ZodOptional<z.ZodString>;
-        backgroundRepeat: z.ZodOptional<z.ZodBoolean>;
-    } & {
-        margin: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        padding: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-        borderWidth: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodEffects<z.ZodArray<z.ZodNumber, "many">, number[], number[]>]>>;
-    }, "strip", z.ZodTypeAny, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }, {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    }>>>;
-} & {
-    actionsVariablesUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "entityGrid";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    gapX?: number | undefined;
-    gapY?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-    imageWidth?: number | undefined;
-}, {
-    type: "entityGrid";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "WidgetUid" | undefined;
-    };
-    area?: {
-        width: number;
-        height: number;
-    } | null | undefined;
-    position?: {
-        left: number;
-        top: number;
-    } | null | undefined;
-    style?: {
-        color?: string | undefined;
-        justifyContent?: string | undefined;
-        alignItems?: string | undefined;
-        flexDirection?: string | undefined;
-        lineHeight?: number | undefined;
-        fontFamilyId?: string | undefined;
-        fontScale?: number | undefined;
-        paddingTop?: number | undefined;
-        paddingRight?: number | undefined;
-        paddingBottom?: number | undefined;
-        paddingLeft?: number | undefined;
-        borderWidth?: number | number[] | undefined;
-        borderStyle?: string | undefined;
-        borderColor?: string | undefined;
-        borderRadius?: string | undefined;
-        background?: {
-            assetUid: string & {
-                readonly __bypp_flavor?: "AssetUid" | undefined;
-            };
-            objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-        } | undefined;
-        rotation?: number | undefined;
-        fontWeight?: string | undefined;
-        fontStyle?: string | undefined;
-        marginTop?: number | undefined;
-        marginRight?: number | undefined;
-        marginBottom?: number | undefined;
-        marginLeft?: number | undefined;
-        backgroundColor?: string | undefined;
-        textDecoration?: string | undefined;
-        backgroundRepeat?: boolean | undefined;
-        margin?: number | number[] | undefined;
-        padding?: number | number[] | undefined;
-    } | null | undefined;
-    variableUid?: VariableUid | undefined;
-    gapX?: number | undefined;
-    gapY?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    actionsVariablesUids?: VariableUid[] | undefined;
-    imageWidth?: number | undefined;
-}>]>;
-type WidgetV16 = z.infer<typeof WidgetV16Schema>;
-
-declare const CustomImageSceneMapV5Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<SceneMapUid, z.ZodTypeDef, SceneMapUid>;
-} & {
-    name: z.ZodString;
-} & {
-    grid: z.ZodObject<{
-        type: z.ZodEnum<["square", "hexv", "hexh"]>;
-        size: z.ZodNumber;
-        sizeInUnit: z.ZodNumber;
-        measureUnit: z.ZodString;
-        lineWidth: z.ZodNumber;
-        color: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        offset: z.ZodObject<{
-            x: z.ZodNumber;
-            z: z.ZodNumber;
-        }, "strip", z.ZodTypeAny, {
-            x: number;
-            z: number;
-        }, {
-            x: number;
-            z: number;
-        }>;
-    }, "strip", z.ZodTypeAny, {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    }, {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    }>;
-    sourceFormat: z.ZodOptional<z.ZodString>;
-} & {
-    originalUrl: z.ZodOptional<z.ZodString>;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    squareUrl: z.ZodOptional<z.ZodString>;
-    closeupUrl: z.ZodOptional<z.ZodString>;
-} & {
-    dimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"customImage">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "customImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneMapUid" | undefined;
-    };
-    grid: {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    sourceFormat?: string | undefined;
-}, {
-    type: "customImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneMapUid" | undefined;
-    };
-    grid: {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    sourceFormat?: string | undefined;
-}>;
-type CustomImageSceneMapV5 = z.infer<typeof CustomImageSceneMapV5Schema>;
-declare const CustomVideoSceneMapV5Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<SceneMapUid, z.ZodTypeDef, SceneMapUid>;
-} & {
-    name: z.ZodString;
-} & {
-    grid: z.ZodObject<{
-        type: z.ZodEnum<["square", "hexv", "hexh"]>;
-        size: z.ZodNumber;
-        sizeInUnit: z.ZodNumber;
-        measureUnit: z.ZodString;
-        lineWidth: z.ZodNumber;
-        color: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        offset: z.ZodObject<{
-            x: z.ZodNumber;
-            z: z.ZodNumber;
-        }, "strip", z.ZodTypeAny, {
-            x: number;
-            z: number;
-        }, {
-            x: number;
-            z: number;
-        }>;
-    }, "strip", z.ZodTypeAny, {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    }, {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    }>;
-    sourceFormat: z.ZodOptional<z.ZodString>;
-} & {
-    videoUrl: z.ZodOptional<z.ZodString>;
-    videoDimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"customVideo">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "customVideo";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneMapUid" | undefined;
-    };
-    grid: {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    sourceFormat?: string | undefined;
-}, {
-    type: "customVideo";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneMapUid" | undefined;
-    };
-    grid: {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    sourceFormat?: string | undefined;
-}>;
-type CustomVideoSceneMapV5 = z.infer<typeof CustomVideoSceneMapV5Schema>;
-declare const SceneMapV5Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<{
-    uid: z.ZodType<SceneMapUid, z.ZodTypeDef, SceneMapUid>;
-} & {
-    name: z.ZodString;
-} & {
-    grid: z.ZodObject<{
-        type: z.ZodEnum<["square", "hexv", "hexh"]>;
-        size: z.ZodNumber;
-        sizeInUnit: z.ZodNumber;
-        measureUnit: z.ZodString;
-        lineWidth: z.ZodNumber;
-        color: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        offset: z.ZodObject<{
-            x: z.ZodNumber;
-            z: z.ZodNumber;
-        }, "strip", z.ZodTypeAny, {
-            x: number;
-            z: number;
-        }, {
-            x: number;
-            z: number;
-        }>;
-    }, "strip", z.ZodTypeAny, {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    }, {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    }>;
-    sourceFormat: z.ZodOptional<z.ZodString>;
-} & {
-    originalUrl: z.ZodOptional<z.ZodString>;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    squareUrl: z.ZodOptional<z.ZodString>;
-    closeupUrl: z.ZodOptional<z.ZodString>;
-} & {
-    dimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"customImage">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "customImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneMapUid" | undefined;
-    };
-    grid: {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    sourceFormat?: string | undefined;
-}, {
-    type: "customImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneMapUid" | undefined;
-    };
-    grid: {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    sourceFormat?: string | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<SceneMapUid, z.ZodTypeDef, SceneMapUid>;
-} & {
-    name: z.ZodString;
-} & {
-    grid: z.ZodObject<{
-        type: z.ZodEnum<["square", "hexv", "hexh"]>;
-        size: z.ZodNumber;
-        sizeInUnit: z.ZodNumber;
-        measureUnit: z.ZodString;
-        lineWidth: z.ZodNumber;
-        color: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        offset: z.ZodObject<{
-            x: z.ZodNumber;
-            z: z.ZodNumber;
-        }, "strip", z.ZodTypeAny, {
-            x: number;
-            z: number;
-        }, {
-            x: number;
-            z: number;
-        }>;
-    }, "strip", z.ZodTypeAny, {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    }, {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    }>;
-    sourceFormat: z.ZodOptional<z.ZodString>;
-} & {
-    videoUrl: z.ZodOptional<z.ZodString>;
-    videoDimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"customVideo">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "customVideo";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneMapUid" | undefined;
-    };
-    grid: {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    sourceFormat?: string | undefined;
-}, {
-    type: "customVideo";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneMapUid" | undefined;
-    };
-    grid: {
-        type: "square" | "hexv" | "hexh";
-        size: number;
-        sizeInUnit: number;
-        measureUnit: string;
-        lineWidth: number;
-        offset: {
-            x: number;
-            z: number;
-        };
-        color?: string | null | undefined;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-    sourceFormat?: string | undefined;
-}>]>;
-type SceneMapV5 = z.infer<typeof SceneMapV5Schema>;
-
-declare const CustomImageSceneBackgroundV5Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<SceneBackgroundUid, z.ZodTypeDef, SceneBackgroundUid>;
-} & {
-    name: z.ZodString;
-} & {
-    opacity: z.ZodOptional<z.ZodNumber>;
-} & {
-    originalUrl: z.ZodOptional<z.ZodString>;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    squareUrl: z.ZodOptional<z.ZodString>;
-    closeupUrl: z.ZodOptional<z.ZodString>;
-} & {
-    dimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"customImage">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "customImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneBackgroundUid" | undefined;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    opacity?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "customImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneBackgroundUid" | undefined;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    opacity?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type CustomImageSceneBackgroundV5 = z.infer<typeof CustomImageSceneBackgroundV5Schema>;
-declare const CustomVideoSceneBackgroundV5Schema: z.ZodObject<Omit<{
-    uid: z.ZodType<SceneBackgroundUid, z.ZodTypeDef, SceneBackgroundUid>;
-} & {
-    name: z.ZodString;
-} & {
-    opacity: z.ZodOptional<z.ZodNumber>;
-} & {
-    videoUrl: z.ZodOptional<z.ZodString>;
-    videoDimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"customVideo">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "customVideo";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneBackgroundUid" | undefined;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    opacity?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "customVideo";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneBackgroundUid" | undefined;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    opacity?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type CustomVideoSceneBackgroundV5 = z.infer<typeof CustomVideoSceneBackgroundV5Schema>;
-declare const SceneBackgroundV5Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<{
-    uid: z.ZodType<SceneBackgroundUid, z.ZodTypeDef, SceneBackgroundUid>;
-} & {
-    name: z.ZodString;
-} & {
-    opacity: z.ZodOptional<z.ZodNumber>;
-} & {
-    originalUrl: z.ZodOptional<z.ZodString>;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    squareUrl: z.ZodOptional<z.ZodString>;
-    closeupUrl: z.ZodOptional<z.ZodString>;
-} & {
-    dimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"customImage">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "customImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneBackgroundUid" | undefined;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    opacity?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "customImage";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneBackgroundUid" | undefined;
-    };
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    opacity?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>, z.ZodObject<Omit<{
-    uid: z.ZodType<SceneBackgroundUid, z.ZodTypeDef, SceneBackgroundUid>;
-} & {
-    name: z.ZodString;
-} & {
-    opacity: z.ZodOptional<z.ZodNumber>;
-} & {
-    videoUrl: z.ZodOptional<z.ZodString>;
-    videoDimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    type: z.ZodLiteral<"customVideo">;
-} & {
-    credit: z.ZodOptional<z.ZodObject<{
-        name: z.ZodString;
-        url: z.ZodOptional<z.ZodString>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        name: string;
-        url?: string | undefined;
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "credit"> & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    type: "customVideo";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneBackgroundUid" | undefined;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    opacity?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    type: "customVideo";
-    name: string;
-    uid: string & {
-        readonly __bypp_flavor?: "SceneBackgroundUid" | undefined;
-    };
-    videoUrl?: string | undefined;
-    videoDimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    opacity?: number | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>]>;
-type SceneBackgroundV5 = z.infer<typeof SceneBackgroundV5Schema>;
-
-declare const BundleImageV15Schema: z.ZodObject<{
-    originalUrl: z.ZodOptional<z.ZodString>;
-    thumbnailUrl: z.ZodOptional<z.ZodString>;
-    squareUrl: z.ZodOptional<z.ZodString>;
-    closeupUrl: z.ZodOptional<z.ZodString>;
-} & {
-    dimensions: z.ZodOptional<z.ZodObject<{
-        width: z.ZodNumber;
-        height: z.ZodNumber;
-    }, "strip", z.ZodTypeAny, {
-        width: number;
-        height: number;
-    }, {
-        width: number;
-        height: number;
-    }>>;
-} & {
-    artistCredit: z.ZodOptional<z.ZodObject<{
-        artistUid: z.ZodType<ArtistUid, z.ZodTypeDef, ArtistUid>;
-        license: z.ZodOptional<z.ZodEnum<["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-ND", "CC-BY-NC-ND", "ARR"]>>;
-    }, "strip", z.ZodTypeAny, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }, {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    }>>;
-}, "strip", z.ZodTypeAny, {
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}, {
-    originalUrl?: string | undefined;
-    thumbnailUrl?: string | undefined;
-    squareUrl?: string | undefined;
-    closeupUrl?: string | undefined;
-    dimensions?: {
-        width: number;
-        height: number;
-    } | undefined;
-    artistCredit?: {
-        artistUid: string & {
-            readonly __bypp_flavor?: "ArtistUid" | undefined;
-        };
-        license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-    } | undefined;
-}>;
-type BundleImageV15 = z.infer<typeof BundleImageV15Schema>;
-
-export { VideoAssetV4Schema as $, AbilityEntityV9Schema as A, type BeyondPaperV33 as B, type CharacterEntityV9 as C, type CustomVideoSceneMapV5 as D, type EntityV9 as E, CustomVideoSceneMapV5Schema as F, type EntityAssetV4 as G, EntityAssetV4Schema as H, type EntityBaseV9 as I, EntityBaseV9Schema as J, EntityV9Schema as K, EventEntityV9Schema as L, type GroupEntityV9 as M, GroupEntityV9Schema as N, type ImageAssetV4 as O, ImageAssetV4Schema as P, ItemEntityV9Schema as Q, NoteEntityV9Schema as R, type SceneBackgroundV5 as S, type PlaceEntityV9 as T, PlaceEntityV9Schema as U, SceneBackgroundV5Schema as V, type WidgetV16 as W, SceneMapV5Schema as X, SheetV9Schema as Y, StoryEntityV9Schema as Z, type VideoAssetV4 as _, type ArtistV33 as a, type WidgetActionRollV16 as a0, WidgetActionRollV16Schema as a1, type WidgetEntityGridV16 as a2, WidgetEntityGridV16Schema as a3, type WidgetPipsV16 as a4, WidgetPipsV16Schema as a5, WidgetV16Schema as a6, WithArtistCreditV1Schema as a7, type WithArtistCreditV1 as a8, type ArtistCreditV1 as b, ArtistCreditV1Schema as c, ArtistV33Schema as d, type AssetV4 as e, type AssetBaseV4 as f, AssetBaseV4Schema as g, AssetV4Schema as h, type AudioAssetV4 as i, AudioAssetV4Schema as j, type AudioExternalAssetV4 as k, AudioExternalAssetV4Schema as l, BeyondPaperV33Schema as m, type BundleImageV15 as n, BundleImageV15Schema as o, type SceneMapV5 as p, type SheetV9 as q, CharacterEntityV9Schema as r, type CreatureEntityV9 as s, CreatureEntityV9Schema as t, type CustomImageSceneBackgroundV5 as u, CustomImageSceneBackgroundV5Schema as v, type CustomImageSceneMapV5 as w, CustomImageSceneMapV5Schema as x, type CustomVideoSceneBackgroundV5 as y, CustomVideoSceneBackgroundV5Schema as z };
+export { AbilityEntityV10Schema as A, type BeyondPaperV34 as B, type CharacterEntityV10 as C, type EntityV10 as E, type GroupEntityV10 as G, ItemEntityV10Schema as I, NoteEntityV10Schema as N, type PlaceEntityV10 as P, StoryEntityV10Schema as S, BeyondPaperV34Schema as a, CharacterEntityV10Schema as b, type CreatureEntityV10 as c, CreatureEntityV10Schema as d, type EntityBaseV10 as e, EntityBaseV10Schema as f, EntityV10Schema as g, EventEntityV10Schema as h, GroupEntityV10Schema as i, PlaceEntityV10Schema as j };

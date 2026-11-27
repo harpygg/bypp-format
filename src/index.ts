@@ -150,6 +150,10 @@ export {
   BeyondPaperV33Schema,
   type BeyondPaperV33,
 } from "./schemas/bypp.v33.schema";
+export {
+  BeyondPaperV34Schema,
+  type BeyondPaperV34,
+} from "./schemas/bypp.v34.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1161,6 +1165,27 @@ export {
   type GroupEntityV9,
   type PlaceEntityV9,
 } from "./models/entity.v9.schema";
+
+// v34: an entity's own icon and tint, for when it has no image.
+export {
+  EntityV10Schema,
+  EntityBaseV10Schema,
+  CharacterEntityV10Schema,
+  CreatureEntityV10Schema,
+  GroupEntityV10Schema,
+  PlaceEntityV10Schema,
+  ItemEntityV10Schema,
+  NoteEntityV10Schema,
+  AbilityEntityV10Schema,
+  StoryEntityV10Schema,
+  EventEntityV10Schema,
+  type EntityV10,
+  type EntityBaseV10,
+  type CharacterEntityV10,
+  type CreatureEntityV10,
+  type GroupEntityV10,
+  type PlaceEntityV10,
+} from "./models/entity.v10.schema";
 export { SheetV9Schema, type SheetV9 } from "./models/sheet.v9.schema";
 export {
   WidgetV16Schema,
@@ -1306,24 +1331,24 @@ export {
 // Current entity aliases point at v9 — v9 credits an entity's image by
 // reference to an artist (`artistCredit`).
 export {
-  EntityV9Schema as EntitySchema,
-  EntityBaseV9Schema as EntityBaseSchema,
-  CharacterEntityV9Schema as CharacterEntitySchema,
-  CreatureEntityV9Schema as CreatureEntitySchema,
-  GroupEntityV9Schema as GroupEntitySchema,
-  PlaceEntityV9Schema as PlaceEntitySchema,
-  ItemEntityV9Schema as ItemEntitySchema,
-  NoteEntityV9Schema as NoteEntitySchema,
-  AbilityEntityV9Schema as AbilityEntitySchema,
-  StoryEntityV9Schema as StoryEntitySchema,
-  EventEntityV9Schema as EventEntitySchema,
-  type EntityV9 as Entity,
-  type EntityBaseV9 as EntityBase,
-  type CharacterEntityV9 as CharacterEntity,
-  type CreatureEntityV9 as CreatureEntity,
-  type GroupEntityV9 as GroupEntity,
-  type PlaceEntityV9 as PlaceEntity,
-} from "./models/entity.v9.schema";
+  EntityV10Schema as EntitySchema,
+  EntityBaseV10Schema as EntityBaseSchema,
+  CharacterEntityV10Schema as CharacterEntitySchema,
+  CreatureEntityV10Schema as CreatureEntitySchema,
+  GroupEntityV10Schema as GroupEntitySchema,
+  PlaceEntityV10Schema as PlaceEntitySchema,
+  ItemEntityV10Schema as ItemEntitySchema,
+  NoteEntityV10Schema as NoteEntitySchema,
+  AbilityEntityV10Schema as AbilityEntitySchema,
+  StoryEntityV10Schema as StoryEntitySchema,
+  EventEntityV10Schema as EventEntitySchema,
+  type EntityV10 as Entity,
+  type EntityBaseV10 as EntityBase,
+  type CharacterEntityV10 as CharacterEntity,
+  type CreatureEntityV10 as CreatureEntity,
+  type GroupEntityV10 as GroupEntity,
+  type PlaceEntityV10 as PlaceEntity,
+} from "./models/entity.v10.schema";
 export {
   ItemKindV31Schema as ItemKindSchema,
   type ItemKindV31 as ItemKind,
@@ -1731,7 +1756,7 @@ export { WithLocalizedNameV2Schema as WithLocalizedNameSchema } from "./mixins/w
 // For consumers (like Harpy) that have their own types with the same
 // names and want to avoid `import { Entity as ByppEntity }` aliasing.
 
-export type { EntityV9 as ByppEntity } from "./models/entity.v9.schema";
+export type { EntityV10 as ByppEntity } from "./models/entity.v10.schema";
 export type { EntityModeV31 as ByppEntityMode } from "./models/entity-mode.v31.schema";
 export type { StackOrderEntryV31 as ByppStackOrderEntry } from "./models/entity-mode.v31.schema";
 export type { ItemKindV31 as ByppItemKind } from "./models/entity.v8.schema";

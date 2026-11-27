@@ -1,5 +1,5 @@
-export { a as Artist, b as ArtistCredit, c as ArtistCreditSchema, d as ArtistSchema, e as Asset, h as AssetSchema, B as BeyondPaper, m as BeyondPaperSchema, n as BundleImage, o as BundleImageSchema, E as Entity, K as EntitySchema, S as SceneBackground, V as SceneBackgroundSchema, p as SceneMap, X as SceneMapSchema, q as Sheet, Y as SheetSchema, W as Widget, a0 as WidgetActionRoll, a2 as WidgetEntityGrid, a4 as WidgetPips, a5 as WidgetPipsSchema, a6 as WidgetSchema, a7 as WithArtistCreditSchema } from './bundle-image.v15.schema-Bw9GTqTv.js';
 export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-Ge6NcTXl.js';
+export { B as BeyondPaper, a as BeyondPaperSchema, f as Entity, g as EntitySchema } from './entity.v9.schema-9rdMHGoa.js';
 export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-BH2yCi0G.js';
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-B8xNGSkV.js';
 export { C as Credit, a as CreditSchema } from './with-credit.v1.schema-C6nr9B3h.js';
@@ -15,6 +15,7 @@ export { a as DialectSchema } from './dialect.v3.schema-DiJh-XMf.js';
 export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-CgUAo3Nt.js';
 export { B as BundleCredit, a as BundleCreditSchema } from './bundle-credit.v29.schema-DI9HTgcu.js';
 export { E as EntitySubtype, a as EntitySubtypeSchema } from './entity-subtype.v30.schema-_5LuCrsN.js';
+export { A as Artist, a as ArtistCredit, b as ArtistCreditSchema, c as ArtistSchema, d as Asset, g as AssetSchema, B as BundleImage, l as BundleImageSchema, S as SceneBackground, x as SceneBackgroundSchema, m as SceneMap, y as SceneMapSchema, n as Sheet, z as SheetSchema, W as Widget, F as WidgetActionRoll, H as WidgetEntityGrid, K as WidgetPips, L as WidgetPipsSchema, M as WidgetSchema, N as WithArtistCreditSchema } from './bundle-image.v15.schema-QYHF8I6_.js';
 import 'zod';
 
 /**

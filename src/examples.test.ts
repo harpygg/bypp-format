@@ -127,6 +127,8 @@ describe("versioned examples", () => {
     { field: "icon", since: 31, on: "datasets" },
     { field: "artists", since: 33 },
     { field: "artistCredit", since: 33 },
+    { field: "icon", since: 34, on: "entities" },
+    { field: "hue", since: 34, on: "entities" },
   ];
 
   it.each(DERIVED)("v%i carries no field newer than itself", (version) => {
