@@ -9,6 +9,49 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v35 — 2026-11
+
+### Added
+
+- **A mode's lines on list attributes.** A mode
+  (`src/models/entity-mode.v35.schema.ts`) may carry `lists`, beside its
+  formulas. Each line names a list attribute (a multiple `choice`, a multiple
+  `dataTableRef`) and options of it, by uid:
+  - `{ kind: "add", variableUid, options }` — its bearer has them while the
+    mode is checked: the Fighter's "Level 1" gives STR and CON saving throws;
+  - `{ kind: "remove", variableUid, options }` — takes back options another
+    mode added;
+  - `{ kind: "choose", key, variableUid, count, options }` — each spawn picks
+    its own `count` among `options` (empty: among all of the attribute's),
+    the Fighter's two skills among eight. `key` never changes once written.
+
+  The format does not keep a pick within `count`: a reader does.
+
+- **What a spawn picked.** A spawn (`src/models/entity-spawn.v3.schema.ts`)
+  may carry `choices`, the options it picked by the `key` of a `choose` line:
+  Bobby's Fighter, `{ "fighter-skills": ["athletics", "intimidation"] }`.
+
+  Why: a mode could only set numbers and texts with formulas. A class that
+  grants proficiencies, or lets each character pick some, had nowhere to say
+  so, and a reader showed the Fighter without his saving throws.
+
+### Migrations
+
+- **v34 → v35**: non-lossy. A v34 mode has no list line and a v34 spawn has
+  picked nothing; nothing is synthesized.
+- **v35 → v34**: lossy. Every mode loses `lists` and every spawn its
+  `choices`; the modes keep their formulas.
+
+### Package
+
+- New frozen entry point `bypp-format/v35`.
+- The package root's `Entity` and its variants (and `ByppEntity`) point at
+  `EntityV11`, `EntityMode` (and `ByppEntityMode`) at `EntityModeV35`,
+  `EntitySpawn` (and `ByppEntitySpawn`) at `EntitySpawnV3`. New aliases
+  `ModeListUpdate` (and `ByppModeListUpdate`) and `ListOption`.
+- The source example is now `examples/bypp.v35.example.bypp`; its shield's
+  "Worn" mode adds a language and lets its spawn pick another.
+
 ## Format v34 — 2026-11
 
 ### Added

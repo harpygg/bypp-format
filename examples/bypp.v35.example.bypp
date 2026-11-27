@@ -1,5 +1,5 @@
 {
-  "version": 32,
+  "version": 35,
   "format": "bypp",
   "name": "Shattered Reach [D&D 2024]",
   "exportedAt": "2026-07-22T10:43:17.949Z",
@@ -11,10 +11,8 @@
       "width": 1920,
       "height": 986
     },
-    "credit": {
-      "name": "Corinne Caro",
-      "url": "https://www.corinnecaro.com/",
-      "license": "CC-BY-NC"
+    "artistCredit": {
+      "artistUid": "artist-1"
     }
   },
   "license": "ARR",
@@ -32,6 +30,14 @@
     {
       "name": "Chloé",
       "role": "proofreading"
+    }
+  ],
+  "artists": [
+    {
+      "uid": "artist-1",
+      "name": "Corinne Caro",
+      "url": "https://www.corinnecaro.com/",
+      "license": "CC-BY-NC"
     }
   ],
   "requires": [
@@ -340,13 +346,11 @@
         "rj7ANYqyqPR4y3M0RHnS": "aRRx9xN4CmXv3JooB539",
         "DMImRKWXTJpmyodpsoHh": 70
       },
-      "credit": {
-        "name": "Corinne Caro",
-        "url": "https://www.corinnecaro.com/",
-        "license": "CC-BY-NC"
-      },
       "actions": [],
       "modes": [],
+      "artistCredit": {
+        "artistUid": "artist-1"
+      },
       "type": "character"
     },
     {
@@ -434,13 +438,11 @@
         "11st8AJbF7Kb1AOtY5wf": "OW76ZrlFsJFdZz4D1Zh1",
         "XmB6tQGDGDDv8uwLvwab": "OW76ZrlFsJFdZz4D1Zh1"
       },
-      "credit": {
-        "name": "Corinne Caro",
-        "url": "https://www.corinnecaro.com/",
-        "license": "CC-BY-NC"
-      },
       "actions": [],
       "modes": [],
+      "artistCredit": {
+        "artistUid": "artist-1"
+      },
       "type": "character"
     },
     {
@@ -538,13 +540,11 @@
           "yonai-shield"
         ]
       },
-      "credit": {
-        "name": "Corinne Caro",
-        "url": "https://www.corinnecaro.com/",
-        "license": "CC-BY-NC"
-      },
       "actions": [],
       "modes": [],
+      "artistCredit": {
+        "artistUid": "artist-1"
+      },
       "type": "character"
     },
     {
@@ -573,13 +573,11 @@
       "data": {
         "tka2wD1462fODTBZLYov": "ecQkqEalsS8MIWCGyu10"
       },
-      "credit": {
-        "name": "Corinne Caro",
-        "url": "https://www.corinnecaro.com/",
-        "license": "CC-BY-NC"
-      },
       "actions": [],
       "modes": [],
+      "artistCredit": {
+        "artistUid": "artist-1"
+      },
       "type": "character"
     },
     {
@@ -608,13 +606,11 @@
       "data": {
         "tka2wD1462fODTBZLYov": "oVMEfG5OPFKGyeki6A0T"
       },
-      "credit": {
-        "name": "Corinne Caro",
-        "url": "https://www.corinnecaro.com/",
-        "license": "CC-BY-NC"
-      },
       "actions": [],
       "modes": [],
+      "artistCredit": {
+        "artistUid": "artist-1"
+      },
       "type": "character"
     },
     {
@@ -651,13 +647,34 @@
               "variableUid": "IfvsKunDU4hcFPzt8WxP",
               "formula": "<p><span data-variable=\"IfvsKunDU4hcFPzt8WxP\" data-variable-scope=\"external\">$&lt;Armor Class</span> + 2</p>"
             }
+          ],
+          "lists": [
+            {
+              "kind": "add",
+              "variableUid": "kEn0BCicmYs1euKaHXYq",
+              "options": [
+                "n4dU-Esqh-aSYR-MAdE"
+              ]
+            },
+            {
+              "kind": "choose",
+              "key": "shield-tongue",
+              "variableUid": "kEn0BCicmYs1euKaHXYq",
+              "count": 1,
+              "options": [
+                "vNwm-mtVE-wElk-LWnT",
+                "wkbb-DECU-BR1H-mxRe"
+              ]
+            }
           ]
         }
       ],
       "synonyms": [
         "Dawn shield"
       ],
-      "type": "item"
+      "type": "item",
+      "icon": "shield-halved",
+      "hue": 40
     },
     {
       "uid": "xDgcUM2zeiLLOdt2N4fP",
@@ -681,14 +698,12 @@
       "pagesOrder": [
         "NnVH3tGoAC0T6CPzGYm4"
       ],
-      "credit": {
-        "name": "Corinne Caro",
-        "url": "https://www.corinnecaro.com/",
-        "license": "CC-BY-NC"
-      },
       "actions": [],
       "subtypeUid": "kVwq3Sb7Weapons",
       "modes": [],
+      "artistCredit": {
+        "artistUid": "artist-1"
+      },
       "type": "item"
     }
   ],
@@ -702,7 +717,12 @@
       },
       "activeModes": [
         "shield-worn"
-      ]
+      ],
+      "choices": {
+        "shield-tongue": [
+          "vNwm-mtVE-wElk-LWnT"
+        ]
+      }
     }
   ],
   "pages": [

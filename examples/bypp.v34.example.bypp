@@ -653,9 +653,9 @@
       "synonyms": [
         "Dawn shield"
       ],
-      "type": "item",
       "icon": "shield-halved",
-      "hue": 40
+      "hue": 40,
+      "type": "item"
     },
     {
       "uid": "xDgcUM2zeiLLOdt2N4fP",
