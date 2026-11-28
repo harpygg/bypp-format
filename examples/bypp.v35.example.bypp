@@ -672,9 +672,9 @@
       "synonyms": [
         "Dawn shield"
       ],
-      "type": "item",
       "icon": "shield-halved",
-      "hue": 40
+      "hue": 40,
+      "type": "item"
     },
     {
       "uid": "xDgcUM2zeiLLOdt2N4fP",
@@ -4060,8 +4060,35 @@
       "log": "<p>Took <span data-variable=\"system-action-result-dmg\">$Result</span> damage (<span data-variable=\"system-action-roll-dmg\">$Roll</span>) after <span data-variable=\"system-action-roll-atk\">$Roll</span>.</p>"
     }
   ],
-  "widgets": [],
-  "sheets": [],
+  "widgets": [
+    {
+      "uid": "widget-hp-bar",
+      "name": "Hit Points",
+      "area": {
+        "width": 240,
+        "height": 32
+      },
+      "position": {
+        "left": 24,
+        "top": 24
+      },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bar",
+      "maxVariable": "A6U9faRjhawqbvXQfNej",
+      "barColor": "#c62828",
+      "showValue": true
+    }
+  ],
+  "sheets": [
+    {
+      "uid": "sheet-main",
+      "name": "Character sheet",
+      "widgetUids": [
+        "widget-hp-bar"
+      ],
+      "compatibleDatasetUid": "IWNSh0lQb3fyqUgW1R9X"
+    }
+  ],
   "dataTables": [
     {
       "uid": "D8PalTFAJFmpi5GYRG6D",

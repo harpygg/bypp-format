@@ -9,6 +9,75 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v36 — 2026-11
+
+### Added
+
+- **A dataset's widgets in play, in a lane.** A dataset
+  (`src/models/dataset.v5.schema.ts`) may carry `laneWidgetUids`: the
+  widgets it shows in play, in the three lanes stacked over the selected
+  character's bar. They are the dataset's own, entirely apart from its
+  sheet's: a dataset may have lane widgets and no sheet at all. Order in the
+  array means nothing.
+
+  A widget (`src/models/widget.v17.schema.ts`, every variant) listed there
+  carries `lane: { index, weight, audience?, grow? }` and is never listed in any
+  sheet's `widgetUids`; a widget in a sheet's `widgetUids` has no `lane`.
+  `index` is the lane, top first (0, 1 or 2); `weight` orders the lane's
+  widgets across every dataset of that character (a weight, not an index,
+  since two characters don't have the same datasets); `audience` is who sees
+  it (`"gm"`, `"controller"`, `"all"`); `grow`, absent, keeps its natural
+  width, present, is its share of the room the others leave.
+
+- **How a number shows in play.** A `number` variable
+  (`src/models/variable.v14.schema.ts`) may carry `gameDisplay`: its `color`,
+  `icon`, `audience`, `pipsIcon`, and where it shows: `strip` (under the
+  character's square in the row of characters present in the scene) and
+  `token` (over its token on the map), each `{ kind: "bar" | "pips",
+visibility: "always" | "hover" }`, and `portrait` (`{ kind: "value", place:
+"main" | "top-left" | "top-right" | "bottom" }`, the band at the bottom of
+  the selected character's round portrait or one of three arcs).
+
+- **How a formula shows in play.** A `formula` variable may carry the same
+  `gameDisplay`, plus `max` (a number) or `maxVariable` (a variable whose
+  value is the maximum, used when `max` is absent): what its bar and pips are
+  drawn against, a formula having no bounds of its own.
+
+- **How held spawns show in play.** An `entitySpawnRef` variable may carry
+  `gameDisplay: { places?: { strip?, token?, portrait? }, audience? }`: the
+  spawns it holds show as states (Conditions) in those places.
+
+  Every hint is a loose string, so a reader skips a value it does not know.
+
+  Why: a bundle's characters arrived with no HP bar and nothing in play. What
+  a sheet showed around a character at the table had nowhere to be written,
+  and a reader had to guess it or show nothing.
+
+### Migrations
+
+- **v35 → v36**: non-lossy. A v35 dataset has no lane widgets, a v35 widget
+  is in no lane and a v35 attribute shows nowhere in play; nothing is
+  synthesized.
+- **v36 → v35**: lossy. Every widget listed in a dataset's `laneWidgetUids`
+  is dropped (it was on no sheet, and v35 has nowhere else to put it), and
+  every dataset loses `laneWidgetUids`. Any remaining widget loses `lane`.
+  Every `number`, `formula` and `entitySpawnRef` loses `gameDisplay`.
+
+### Package
+
+- New frozen entry point `bypp-format/v36`.
+- The package root's `Dataset` (and `ByppDataset`) points at `DatasetV5`;
+  `DatasetV5Schema` and `DatasetV5` are exported. Its `Widget` and
+  `WidgetPips` (and `ByppWidget`) point at `WidgetV17`; `Variable`, `NumberVariable`, `EntitySpawnRefVariable` (and
+  `ByppVariable`) at `VariableV14`. New aliases `WidgetLane` (and
+  `ByppWidgetLane`), `NumberGameDisplay` (and `ByppNumberGameDisplay`),
+  `SpawnRefGameDisplay` (and `ByppSpawnRefGameDisplay`), `GameDisplayShape`,
+  `GameDisplayPortrait`, `ByppNumberVariable`, `ByppEntitySpawnRefVariable`.
+- The source example is now `examples/bypp.v36.example.bypp`; its current Hit
+  Points show as a red bar in the strip and over the token and as the value
+  on the portrait's band; its sheet shows an HP bar, and its dataset shows
+  its own HP bar in lane 0 and its temporary Hit Points in lane 1.
+
 ## Format v35 — 2026-11
 
 ### Added
@@ -813,7 +882,7 @@ following the structure below.
   act on, and whoever serves the file is free to recognise the address as
   their own.
 
-  This is what lets a bundle be written *on* another. A set of characters
+  This is what lets a bundle be written _on_ another. A set of characters
   authored against a rules system reads that system's sheets, variables and
   data tables; before v18 the only way to ship them was to copy the whole
   system into every bundle that used it, and every reader that lacked the
@@ -1082,7 +1151,7 @@ following the structure below.
 ### Added
 
 - **A per-file `credit` on every media-bearing model** — `{ name, url?,
-  license? }` on `assets[]`, `entities[]`, `sceneMaps[]`, `sceneBackgrounds[]`,
+license? }` on `assets[]`, `entities[]`, `sceneMaps[]`, `sceneBackgrounds[]`,
   `sheets[]` and `widgets[]`. It names whoever made that one file: an
   illustrator, a composer, a cartographer. `name` is required when the block is
   present; `url` points at their page; `license` is the licence of THAT FILE
@@ -1204,6 +1273,7 @@ and scene backgrounds. The field is optional: producers that no longer have
 the dimensions omit it, and readers fall back to measuring the loaded image.
 
 ### Added
+
 - `WithImagesUrlsV3Schema` — `WithImagesUrlsV2` plus an optional `dimensions`
   (`ImageDimensionsV1Schema`, width/height of the original)
   (`src/mixins/with-images-urls.v3.schema.ts`).
@@ -1225,6 +1295,7 @@ the dimensions omit it, and readers fall back to measuring the loaded image.
   `./v10` package export.
 
 ### Changed
+
 - Current `SheetSchema` / `Sheet` / `ByppSheet`, `EntitySchema` / `Entity` /
   `ByppEntity`, `SceneMapSchema` / `SceneMap` / `ByppSceneMap` and
   `SceneBackgroundSchema` / `SceneBackground` / `ByppSceneBackground` aliases
@@ -1241,6 +1312,7 @@ optional per-widget `rotation` (degrees) — a static visual tilt of the whole
 widget.
 
 ### Added
+
 - `WidgetWheelV7Schema` — the `wheel` variant (base + v3 style +
   `readingPosition` / `labelOrientation` loose reader-hints + `radius`), and
   `WidgetV7Schema`, the widget union extending v6 with it
@@ -1266,6 +1338,7 @@ widget.
   every `number` variable, lossy) migrations.
 
 ### Changed
+
 - Current `WidgetSchema` / `Widget` aliases and `ByppWidget` now point at v7.
 - `BYPP_FORMAT_VERSION` bumped to `9`; `BeyondPaperSchema` points to v9.
 
@@ -1278,12 +1351,14 @@ ref + object-fit) are now preserved instead of dropped. Sheets gain a
 per-widget-type targets.
 
 ### Added
+
 - `WidgetV6Schema` (v2 style merged into every variant) and `SheetV4Schema`
   (adds `styles`).
 - `v7ToV8` (pure version bump, non-lossy) + `v8ToV7` (strips widget
   `border*` / `background` and sheet `styles`, lossy) migrations.
 
 ### Changed
+
 - Current `WidgetSchema` / `SheetSchema` aliases point at v6 / v4.
 - `BYPP_FORMAT_VERSION` bumped to `8`; `BeyondPaperSchema` points to v8.
 
@@ -1297,9 +1372,10 @@ table can also carry an optional `diceFormula` override (`XdY`); when unset,
 readers derive it from the rows (`1d<sum of (range + 1)>`).
 
 ### Added
+
 - `RandomTableV7Schema`, `RandomTableRowV7Schema` — row `randomTableUid`
   (single, optional) replaced by `randomTableRefs` (`Record<placeholder,
-  RandomTableUid>`, optional); table gains an optional `diceFormula` (loose
+RandomTableUid>`, optional); table gains an optional `diceFormula` (loose
   string, reader-hint) (`src/models/random-table.v7.schema.ts`).
 - `BeyondPaperV7Schema` — v7 manifest; identical to v6 except
   `randomTables[]` uses the v7 random-table schema
@@ -1309,6 +1385,7 @@ readers derive it from the rows (`1d<sum of (range + 1)>`).
   drops `diceFormula`, lossy) migrations.
 
 ### Changed
+
 - Current `RandomTableSchema` / `RandomTableRowSchema` / `RandomTable` /
   `RandomTableRow` aliases and `ByppRandomTable` / `ByppRandomTableRow` now
   point at v7.
@@ -1323,6 +1400,7 @@ The chosen `rowUids` live on the variable config; multiple rows are combined
 via `multiAggregator` (`concat` / `sum` / `avg` / `min` / `max`).
 
 ### Added
+
 - `VariableV6Schema`, `DataTableDirectLookupVariableV6Schema` — v6 variable
   union extended with the `dataTableDirectLookup` variant
   (`src/models/variable.v6.schema.ts`).
@@ -1333,6 +1411,7 @@ via `multiAggregator` (`concat` / `sum` / `avg` / `min` / `max`).
   `dataTableDirectLookup` variables, lossy) migrations.
 
 ### Changed
+
 - Current `VariableSchema` / `Variable` aliases and `ByppVariable` now point
   at v6. `ImageVariable` stays rooted in v5 (unchanged).
 - `BYPP_FORMAT_VERSION` bumped to `6`; `BeyondPaperSchema` points to v6.
@@ -1345,6 +1424,7 @@ omitting empty / default values. Also strips a few producer-specific
 fields that were locking the format against alternative readers.
 
 ### Added
+
 - `WithArchiveV2Schema`, `WithPagesV2Schema`, `WithScenesV2Schema`,
   `WithImagesUrlsV2Schema`, `WithVideoUrlsV2Schema`,
   `WithAudioUrlsV2Schema` — v2 mixins with the new defaults and URL
@@ -1361,6 +1441,7 @@ fields that were locking the format against alternative readers.
 - `ParentAttributionV4Schema` — renames `artifactName` to `bundleName`.
 
 ### Changed
+
 - **All 16 top-level content arrays default to `[]`.** Producers may
   omit any unused category; readers always see a concrete array
   post-parse. Reduces the size of a minimal export by several hundred
@@ -1396,6 +1477,7 @@ fields that were locking the format against alternative readers.
   leak of one producer's internal vocabulary.
 
 ### Removed
+
 - **`scene.weather`** (`"none" | "fog" | "dark"`) — too restrictive for
   a portable format; was tied to one producer's atmospheric system.
 - **`scene.gameMode`** (`"2d_vtt" | "3d_vtt" | "totm"`) — same reason;
@@ -1403,6 +1485,7 @@ fields that were locking the format against alternative readers.
   models couldn't honor the field.
 
 ### Migrations
+
 - `v3-to-v4`: rename `artifactName` → `bundleName`, collapse `dd2vtt`
   scene maps into `customImage` + `sourceFormat: "dd2vtt"`, strip
   removed scene fields. Non-lossy except for `weather` / `gameMode`
@@ -1413,6 +1496,7 @@ fields that were locking the format against alternative readers.
 ## Format v3 — 2026-05
 
 ### Added
+
 - Top-level **licensing & attribution metadata**
   ([`BeyondPaperV3Schema`](src/schemas/bypp.v3.schema.ts)). Every bundle
   now carries its legal terms inline, so a `.bypp` downloaded for offline
@@ -1455,15 +1539,18 @@ fields that were locking the format against alternative readers.
   strips all licensing fields).
 
 ### Changed
+
 - `BYPP_FORMAT_VERSION` bumped to `3`. `BeyondPaperSchema` now points at
   `BeyondPaperV3Schema`; `type BeyondPaper` is `BeyondPaperV3`.
 
 ### Removed
+
 - Nothing. v3 is purely additive over v2 at the format level. The lossy
   v3 → v2 downgrade strips v3-only fields but doesn't touch anything that
   was already in v2.
 
 ### Notes for consumers
+
 - Producers MUST set a real `license` value. The forward migration's
   `"ARR"` default exists only to make legacy v2 bundles parseable; emitting
   fresh v3 bundles with `"Unknown"` author or unintentional `"ARR"` is a
@@ -1476,6 +1563,7 @@ fields that were locking the format against alternative readers.
 ## Format v2 — 2026-03
 
 ### Added
+
 - Top-level `sheets[]` array
   ([`SheetV2Schema`](src/models/sheet.v2.schema.ts)). A sheet is the visual
   canvas that lays out widgets driven by a dataset's variables. Sheets
@@ -1516,6 +1604,7 @@ fields that were locking the format against alternative readers.
   (`dataTableRef` / `dataTableLookup`) inside its `columns[]` array — that's
   a separate schema (see `DataTableColumnV2Schema`) with similar fields,
   scoped to a column instead of a variable.
+
 - `TranslatableTextV2Schema` mixin
   ([`mixins/translatable-text.v2.schema.ts`](src/mixins/translatable-text.v2.schema.ts))
   for locale-keyed string maps (`{ en: "Wizard", fr: "Magicien" }`). Used
@@ -1531,6 +1620,7 @@ fields that were locking the format against alternative readers.
   and variables of the two new types).
 
 ### Changed
+
 - `BYPP_FORMAT_VERSION` bumped to `2`. `BeyondPaperSchema` now points at
   `BeyondPaperV2Schema`; `type BeyondPaper` is `BeyondPaperV2`.
 - Repo restructure: every sub-schema file under `models/` and `mixins/`
@@ -1543,6 +1633,7 @@ fields that were locking the format against alternative readers.
   needs updating — that path no longer exists.
 
 ### Removed
+
 - Nothing — v2 is purely additive over v1 at the format level. The lossy
   v2 → v1 downgrade strips v2-only fields but doesn't touch anything that
   was already in v1.

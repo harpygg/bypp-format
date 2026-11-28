@@ -34,6 +34,7 @@ import { BeyondPaperV32Schema } from "../schemas/bypp.v32.schema";
 import { BeyondPaperV33Schema } from "../schemas/bypp.v33.schema";
 import { BeyondPaperV34Schema } from "../schemas/bypp.v34.schema";
 import { BeyondPaperV35Schema } from "../schemas/bypp.v35.schema";
+import { BeyondPaperV36Schema } from "../schemas/bypp.v36.schema";
 import { BYPP_FORMAT_VERSION } from "../version";
 import type { Migrator } from "./types";
 import { v1ToV2 } from "./v1-to-v2";
@@ -104,6 +105,8 @@ import { v33ToV34 } from "./v33-to-v34";
 import { v34ToV33 } from "./v34-to-v33";
 import { v34ToV35 } from "./v34-to-v35";
 import { v35ToV34 } from "./v35-to-v34";
+import { v35ToV36 } from "./v35-to-v36";
+import { v36ToV35 } from "./v36-to-v35";
 
 // The registry holds heterogeneous migrators (each with its own typed input
 // and output). Function parameters are contravariant, so `Migrator<V1, V2>`
@@ -164,6 +167,7 @@ export const MIGRATIONS: Readonly<Record<number, MigrationEntry>> = {
   32: v32ToV33,
   33: v33ToV34,
   34: v34ToV35,
+  35: v35ToV36,
 };
 
 /**
@@ -215,6 +219,7 @@ export const DOWN_MIGRATIONS: Readonly<Record<number, MigrationEntry>> = {
   33: v33ToV32,
   34: v34ToV33,
   35: v35ToV34,
+  36: v36ToV35,
 };
 
 /**
@@ -261,6 +266,7 @@ export const SCHEMA_BY_VERSION: Readonly<Record<number, z.ZodTypeAny>> = {
   33: BeyondPaperV33Schema,
   34: BeyondPaperV34Schema,
   35: BeyondPaperV35Schema,
+  36: BeyondPaperV36Schema,
 };
 
 /**

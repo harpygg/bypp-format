@@ -8,14 +8,16 @@ export { f as EntityType, T as Theme, p as ThemeSchema, q as ThemeStyle, r as Th
 export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as ActionSectionsSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-CJA0GIgY.cjs';
 export { C as ChoiceOption, e as ChoiceOptionSchema, f as ChoiceVariable, g as ChoiceVariableSchema, b as DataTableColumn, o as DataTableSchema, E as EntityLookupVariable, q as EntityRefVariable, R as RollVariable, v as RollVariableSchema } from './data-table.v4.schema-D9_WziNL.cjs';
 export { E as EntitySpawnRefVariable, a as EntitySpawnRefVariableSchema } from './variable.v12.schema-D_R04D80.cjs';
-export { e as DatasetSchema, E as EntityAction, f as EntityActionSchema, i as EntityMode, j as EntityModeSchema, k as EntityShortcut, a as EntityShortcutRow, l as EntityShortcutRowSchema, m as EntityShortcutSchema, n as EntitySpawn, o as EntitySpawnSchema, I as ItemKind, u as ItemKindSchema, y as ShortcutActionFrom, z as ShortcutActionFromSchema, B as SpawnOwner, F as SpawnOwnerSchema, S as StackOrderEntry, H as StackOrderEntrySchema, K as SystemVariableUid, L as SystemVariableUidSchema, V as Variable, M as VariableSchema } from './dataset.v4.schema-BkqI0ROg.cjs';
+export { a as DatasetSchema, V as Variable, c as VariableSchema } from './dataset.v4.schema-BJbmWvaD.cjs';
+export { E as EntityAction, e as EntityActionSchema, h as EntityMode, i as EntityModeSchema, j as EntityShortcut, a as EntityShortcutRow, k as EntityShortcutRowSchema, l as EntityShortcutSchema, m as EntitySpawn, n as EntitySpawnSchema, I as ItemKind, t as ItemKindSchema, v as ShortcutActionFrom, w as ShortcutActionFromSchema, x as SpawnOwner, y as SpawnOwnerSchema, S as StackOrderEntry, z as StackOrderEntrySchema, D as SystemVariableUid, F as SystemVariableUidSchema } from './entity-action.v3.schema-BZaZnEG4.cjs';
 export { P as PipsLayout, a as PipsLayoutSchema } from './widget.v15.schema-BnTz9Jg4.cjs';
 export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-DWvKNsdD.cjs';
 export { a as DialectSchema } from './dialect.v3.schema-CnrqAzJz.cjs';
 export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-CeC3LWAS.cjs';
 export { B as BundleCredit, a as BundleCreditSchema } from './bundle-credit.v29.schema-DI9HTgcu.cjs';
 export { E as EntitySubtype, a as EntitySubtypeSchema } from './entity-subtype.v30.schema-CyMHpwh_.cjs';
-export { A as Artist, a as ArtistCredit, b as ArtistCreditSchema, c as ArtistSchema, d as Asset, g as AssetSchema, B as BundleImage, l as BundleImageSchema, S as SceneBackground, x as SceneBackgroundSchema, m as SceneMap, y as SceneMapSchema, n as Sheet, z as SheetSchema, W as Widget, F as WidgetActionRoll, H as WidgetEntityGrid, K as WidgetPips, L as WidgetPipsSchema, M as WidgetSchema, N as WithArtistCreditSchema } from './bundle-image.v15.schema-C4yLjkLz.cjs';
+export { A as Artist, a as ArtistCredit, b as ArtistCreditSchema, c as ArtistSchema, d as Asset, g as AssetSchema, B as BundleImage, l as BundleImageSchema, S as SceneBackground, x as SceneBackgroundSchema, m as SceneMap, y as SceneMapSchema, n as Sheet, z as SheetSchema, W as WithArtistCreditSchema } from './bundle-image.v15.schema-DOR9CtRK.cjs';
+export { f as Widget, W as WidgetActionRoll, b as WidgetEntityGrid, d as WidgetPips, e as WidgetPipsSchema, g as WidgetSchema } from './widget.v16.schema-DXls7CMH.cjs';
 import 'zod';
 
 /**
