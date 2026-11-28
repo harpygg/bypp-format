@@ -922,6 +922,17 @@
       "targetTagsGroup": "some",
       "targetsSubtypes": [],
       "icon": "scroll"
+    },
+    {
+      "uid": "monk-features-dataset",
+      "name": "Monk features",
+      "weight": 1,
+      "targets": [
+        "character"
+      ],
+      "targetTagsGroup": "some",
+      "targetsSubtypes": [],
+      "icon": "fist"
     }
   ],
   "variables": [
@@ -2923,6 +2934,22 @@
       "type": "number",
       "defaultValue": 30,
       "icon": "heart"
+    },
+    {
+      "uid": "reaction-per-round",
+      "name": "Reaction",
+      "datasetsUids": [
+        "IWNSh0lQb3fyqUgW1R9X"
+      ],
+      "isMandatory": false,
+      "isHiddenFromSheet": false,
+      "label": {
+        "en": "Reaction"
+      },
+      "type": "number",
+      "defaultValue": 1,
+      "min": 0,
+      "max": 1
     },
     {
       "uid": "Okv3S1uPAvSwtH0eFuuM",

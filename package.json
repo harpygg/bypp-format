@@ -297,6 +297,16 @@
         "default": "./dist/v36.cjs"
       }
     },
+    "./v37": {
+      "import": {
+        "types": "./dist/v37.d.ts",
+        "default": "./dist/v37.js"
+      },
+      "require": {
+        "types": "./dist/v37.d.cts",
+        "default": "./dist/v37.cjs"
+      }
+    },
     "./icons": {
       "import": {
         "types": "./dist/icons.d.ts",

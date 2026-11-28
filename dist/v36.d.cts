@@ -1,5 +1,5 @@
-export { B as BeyondPaper, a as BeyondPaperSchema, D as Dataset, d as DatasetSchema, E as EntitySpawnRefVariable, e as EntitySpawnRefVariableSchema, F as FormulaGameDisplay, f as FormulaGameDisplaySchema, G as GameDisplayPortrait, i as GameDisplayPortraitSchema, j as GameDisplayShape, k as GameDisplayShapeSchema, N as NumberGameDisplay, l as NumberGameDisplaySchema, b as NumberVariable, m as NumberVariableSchema, S as SpawnRefGameDisplay, n as SpawnRefGameDisplaySchema, V as Variable, o as VariableSchema, W as Widget, p as WidgetActionRoll, r as WidgetEntityGrid, c as WidgetLane, t as WidgetLaneSchema, u as WidgetPips, v as WidgetPipsSchema, w as WidgetSchema } from './variable.v14.schema-Cr5Tj0xd.cjs';
 export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-Ge6NcTXl.cjs';
+export { B as BeyondPaper, a as BeyondPaperSchema, D as Dataset, b as DatasetSchema } from './dataset.v5.schema-BXF1uiTs.cjs';
 export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-BH2yCi0G.cjs';
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-KBytQYJx.cjs';
 export { C as Credit, a as CreditSchema } from './with-credit.v1.schema-C6nr9B3h.cjs';
@@ -16,6 +16,7 @@ export { B as BundleCredit, a as BundleCreditSchema } from './bundle-credit.v29.
 export { E as EntitySubtype, a as EntitySubtypeSchema } from './entity-subtype.v30.schema-CyMHpwh_.cjs';
 export { A as Artist, a as ArtistCredit, b as ArtistCreditSchema, c as ArtistSchema, d as Asset, g as AssetSchema, B as BundleImage, l as BundleImageSchema, S as SceneBackground, x as SceneBackgroundSchema, m as SceneMap, y as SceneMapSchema, n as Sheet, z as SheetSchema, W as WithArtistCreditSchema } from './bundle-image.v15.schema-DOR9CtRK.cjs';
 export { E as Entity, a as EntityMode, h as EntityModeSchema, i as EntitySchema, b as EntitySpawn, j as EntitySpawnSchema, L as ListOption, m as ListOptionSchema, M as ModeListUpdate, n as ModeListUpdateSchema } from './entity-spawn.v3.schema-KV17z_yX.cjs';
+export { E as EntitySpawnRefVariable, b as EntitySpawnRefVariableSchema, F as FormulaGameDisplay, c as FormulaGameDisplaySchema, G as GameDisplayPortrait, f as GameDisplayPortraitSchema, g as GameDisplayShape, h as GameDisplayShapeSchema, N as NumberGameDisplay, i as NumberGameDisplaySchema, j as NumberVariable, k as NumberVariableSchema, S as SpawnRefGameDisplay, l as SpawnRefGameDisplaySchema, V as Variable, m as VariableSchema, W as Widget, n as WidgetActionRoll, p as WidgetEntityGrid, a as WidgetLane, r as WidgetLaneSchema, s as WidgetPips, t as WidgetPipsSchema, u as WidgetSchema } from './variable.v14.schema-D9jNmAgf.cjs';
 import 'zod';
 
 /**

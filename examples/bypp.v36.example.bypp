@@ -672,9 +672,9 @@
       "synonyms": [
         "Dawn shield"
       ],
-      "type": "item",
       "icon": "shield-halved",
-      "hue": 40
+      "hue": 40,
+      "type": "item"
     },
     {
       "uid": "xDgcUM2zeiLLOdt2N4fP",
@@ -926,6 +926,17 @@
         "widget-hp-lane",
         "widget-hp-temp"
       ]
+    },
+    {
+      "uid": "monk-features-dataset",
+      "name": "Monk features",
+      "weight": 1,
+      "targets": [
+        "character"
+      ],
+      "targetTagsGroup": "some",
+      "targetsSubtypes": [],
+      "icon": "fist"
     }
   ],
   "variables": [
@@ -2946,6 +2957,22 @@
       "icon": "heart"
     },
     {
+      "uid": "reaction-per-round",
+      "name": "Reaction",
+      "datasetsUids": [
+        "IWNSh0lQb3fyqUgW1R9X"
+      ],
+      "isMandatory": false,
+      "isHiddenFromSheet": false,
+      "label": {
+        "en": "Reaction"
+      },
+      "type": "number",
+      "defaultValue": 1,
+      "min": 0,
+      "max": 1
+    },
+    {
       "uid": "Okv3S1uPAvSwtH0eFuuM",
       "name": "Weapon 2 (notes)",
       "datasetsUids": [
@@ -4085,9 +4112,6 @@
     {
       "uid": "widget-hp-bar",
       "name": "Hit Points",
-      "type": "bar",
-      "variableUid": "v1OSJdasGRBfMV3oxgj2",
-      "maxVariable": "A6U9faRjhawqbvXQfNej",
       "area": {
         "width": 240,
         "height": 32
@@ -4096,19 +4120,22 @@
         "left": 24,
         "top": 24
       },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bar",
+      "maxVariable": "A6U9faRjhawqbvXQfNej",
       "barColor": "#c62828",
       "showValue": true
     },
     {
       "uid": "widget-hp-lane",
       "name": "Hit Points",
-      "type": "bar",
-      "variableUid": "v1OSJdasGRBfMV3oxgj2",
-      "maxVariable": "A6U9faRjhawqbvXQfNej",
       "area": {
         "width": 240,
         "height": 32
       },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bar",
+      "maxVariable": "A6U9faRjhawqbvXQfNej",
       "barColor": "#c62828",
       "showValue": true,
       "lane": {
@@ -4120,12 +4147,12 @@
     {
       "uid": "widget-hp-temp",
       "name": "Temporary Hit Points",
-      "type": "bigNumber",
-      "variableUid": "MqJlCigqTdgt34gIliuL",
       "area": {
         "width": 64,
         "height": 64
       },
+      "variableUid": "MqJlCigqTdgt34gIliuL",
+      "type": "bigNumber",
       "unit": "hp",
       "lane": {
         "index": 1,

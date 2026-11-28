@@ -9,6 +9,54 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v37 — 2026-11
+
+### Added
+
+- **A sheet's conditions travel.** A dataset
+  (`src/models/dataset.v6.schema.ts`) may carry
+  `onlyIf: [{ variableUid, values }]`: it applies to an entity only when, for
+  every condition, that variable's value on the entity holds at least one of
+  `values`. A value is a
+  uid of whatever the variable holds: an option of a `choice`, a row of a
+  `dataTableRef`'s table, an entity of an `entityRef` or `entitySpawnRef`
+  ("$Class contains Monk"). A value that matches nothing in the reader's
+  world is legal and kept verbatim: it simply matches nothing, so a condition
+  whose values all match nothing applies to no entity. Absent: the dataset
+  applies as its targets say.
+
+- **A number's refresh at each round.** A `number` variable
+  (`src/models/variable.v15.schema.ts`) may carry `refresh`, what it goes back
+  to at each new round of play: `"fill"` (its maximum: `max`, else
+  `maxVariable`'s value) or `"empty"` (its minimum, `0` without one). A loose
+  string, like v36's game display hints, so a reader skips a value it does not
+  know. Absent: the number keeps its value from one round to the next.
+
+  Why: a linked bundle's Fighter sheet landed on every character, its
+  condition on the Class having nowhere to be written; and a turn resource set
+  in a preset (a Reaction) did not refill at the next round.
+
+### Migrations
+
+- **v36 → v37**: non-lossy. A v36 dataset has no condition and a v36 number
+  keeps its value from one round to the next; nothing is synthesized.
+- **v37 → v36**: lossy. Every dataset loses `onlyIf` (and so applies as its
+  targets alone say), every `number` its `refresh`.
+
+### Package
+
+- New frozen entry point `bypp-format/v37`.
+- The package root's `Dataset` (and `ByppDataset`) points at `DatasetV6`;
+  `DatasetV6Schema`, `DatasetV6`, `DatasetConditionV6Schema` and
+  `DatasetConditionV6` are exported, with the new aliases `DatasetCondition`,
+  `DatasetConditionSchema` (and `ByppDatasetCondition`). `Variable` and
+  `NumberVariable` (and `ByppVariable`, `ByppNumberVariable`) point at
+  `VariableV15`; `VariableV15Schema`, `NumberVariableV15Schema` and their
+  types are exported.
+- The source example is now `examples/bypp.v37.example.bypp`; its "Monk
+  features" dataset applies only to a character whose Class is Monk, and its
+  Reaction refills at each round.
+
 ## Format v36 — 2026-11
 
 ### Added

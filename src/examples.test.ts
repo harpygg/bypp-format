@@ -134,6 +134,8 @@ describe("versioned examples", () => {
     { field: "lane", since: 36, on: "widgets" },
     { field: "laneWidgetUids", since: 36, on: "datasets" },
     { field: "gameDisplay", since: 36, on: "variables" },
+    { field: "onlyIf", since: 37, on: "datasets" },
+    { field: "refresh", since: 37, on: "variables" },
   ];
 
   it.each(DERIVED)("v%i carries no field newer than itself", (version) => {

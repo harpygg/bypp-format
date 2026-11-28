@@ -8,6 +8,6 @@
  */
 
 export {
-  BeyondPaperV36Schema as BeyondPaperSchema,
-  type BeyondPaperV36 as BeyondPaper,
-} from "./schemas/bypp.v36.schema";
+  BeyondPaperV37Schema as BeyondPaperSchema,
+  type BeyondPaperV37 as BeyondPaper,
+} from "./schemas/bypp.v37.schema";

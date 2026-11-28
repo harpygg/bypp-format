@@ -162,6 +162,10 @@ export {
   BeyondPaperV36Schema,
   type BeyondPaperV36,
 } from "./schemas/bypp.v36.schema";
+export {
+  BeyondPaperV37Schema,
+  type BeyondPaperV37,
+} from "./schemas/bypp.v37.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1274,6 +1278,20 @@ export {
   type GameDisplayShapeV14,
   type GameDisplayPortraitV14,
 } from "./models/variable.v14.schema";
+
+// v37: a dataset's conditions, a number's refresh at each round.
+export {
+  DatasetV6Schema,
+  DatasetConditionV6Schema,
+  type DatasetV6,
+  type DatasetConditionV6,
+} from "./models/dataset.v6.schema";
+export {
+  VariableV15Schema,
+  NumberVariableV15Schema,
+  type VariableV15,
+  type NumberVariableV15,
+} from "./models/variable.v15.schema";
 export {
   SceneMapV5Schema,
   CustomImageSceneMapV5Schema,
@@ -1390,11 +1408,13 @@ export {
   type ChunkHeadingLevelV1 as ChunkHeadingLevel,
 } from "./models/chunk.v1.schema";
 
-// Current dataset aliases point at v5 — v5 adds `laneWidgetUids`.
+// Current dataset aliases point at v6 — v6 adds `onlyIf`.
 export {
-  DatasetV5Schema as DatasetSchema,
-  type DatasetV5 as Dataset,
-} from "./models/dataset.v5.schema";
+  DatasetV6Schema as DatasetSchema,
+  DatasetConditionV6Schema as DatasetConditionSchema,
+  type DatasetV6 as Dataset,
+  type DatasetConditionV6 as DatasetCondition,
+} from "./models/dataset.v6.schema";
 export { DatasetTargetV2Schema as DatasetTargetSchema } from "./models/dataset.v2.schema";
 
 // v15 dropped the `font` object for a bare `fontFamily`, so there is no
@@ -1556,9 +1576,14 @@ export {
 // (v7's `min`/`max`/`step` on the `number` variant and v6's
 // `dataTableDirectLookup` are carried forward by that fork, not undone.)
 // v36: a number, a formula and an entity spawn ref carry `gameDisplay`.
+// v37: a number carries `refresh`.
 export {
-  VariableV14Schema as VariableSchema,
-  NumberVariableV14Schema as NumberVariableSchema,
+  VariableV15Schema as VariableSchema,
+  NumberVariableV15Schema as NumberVariableSchema,
+  type VariableV15 as Variable,
+  type NumberVariableV15 as NumberVariable,
+} from "./models/variable.v15.schema";
+export {
   FormulaVariableV14Schema as FormulaVariableSchema,
   FormulaGameDisplayV14Schema as FormulaGameDisplaySchema,
   EntitySpawnRefVariableV14Schema as EntitySpawnRefVariableSchema,
@@ -1566,8 +1591,6 @@ export {
   SpawnRefGameDisplayV14Schema as SpawnRefGameDisplaySchema,
   GameDisplayShapeV14Schema as GameDisplayShapeSchema,
   GameDisplayPortraitV14Schema as GameDisplayPortraitSchema,
-  type VariableV14 as Variable,
-  type NumberVariableV14 as NumberVariable,
   type FormulaVariableV14 as FormulaVariable,
   type FormulaGameDisplayV14 as FormulaGameDisplay,
   type EntitySpawnRefVariableV14 as EntitySpawnRefVariable,
@@ -1878,9 +1901,10 @@ export type { ChunkBaseV2 as ByppChunkBase } from "./models/chunk.v2.schema";
 export type { ChunkTextV11 as ByppChunkText } from "./models/chunk.v11.schema";
 export type { ChunkGalleryV2 as ByppChunkGallery } from "./models/chunk.v2.schema";
 export type { ChunkRandomV2 as ByppChunkRandom } from "./models/chunk.v2.schema";
-export type { DatasetV5 as ByppDataset } from "./models/dataset.v5.schema";
-export type { VariableV14 as ByppVariable } from "./models/variable.v14.schema";
-export type { NumberVariableV14 as ByppNumberVariable } from "./models/variable.v14.schema";
+export type { DatasetV6 as ByppDataset } from "./models/dataset.v6.schema";
+export type { DatasetConditionV6 as ByppDatasetCondition } from "./models/dataset.v6.schema";
+export type { VariableV15 as ByppVariable } from "./models/variable.v15.schema";
+export type { NumberVariableV15 as ByppNumberVariable } from "./models/variable.v15.schema";
 export type { EntitySpawnRefVariableV14 as ByppEntitySpawnRefVariable } from "./models/variable.v14.schema";
 export type { NumberGameDisplayV14 as ByppNumberGameDisplay } from "./models/variable.v14.schema";
 export type { SpawnRefGameDisplayV14 as ByppSpawnRefGameDisplay } from "./models/variable.v14.schema";
