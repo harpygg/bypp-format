@@ -1,5 +1,5 @@
 {
-  "version": 38,
+  "version": 41,
   "format": "bypp",
   "name": "Shattered Reach [D&D 2024]",
   "exportedAt": "2026-07-22T10:43:17.949Z",
@@ -257,7 +257,10 @@
           ]
         }
       ],
-      "type": "character"
+      "type": "character",
+      "activeModes": [
+        "olwen-veiled"
+      ]
     },
     {
       "uid": "36szNG9RdIFpwt05IH2N",
@@ -981,6 +984,30 @@
       ]
     }
   ],
+  "attributesSets": [
+    {
+      "uid": "set-combat",
+      "name": "Combat",
+      "targets": [
+        "character"
+      ],
+      "targetsSubtypes": [],
+      "lanes": [
+        {
+          "uid": "lane-combat",
+          "weight": 10
+        }
+      ],
+      "widgetUids": [
+        "widget-hp-lane",
+        "widget-hp-strip",
+        "widget-hp-token",
+        "widget-hp-portrait",
+        "widget-hp-temp",
+        "widget-ac-portrait"
+      ]
+    }
+  ],
   "variables": [
     {
       "uid": "7SVOZlm9prNxciQk76dA",
@@ -1225,23 +1252,6 @@
       "type": "number",
       "defaultValue": 10,
       "maxVariable": "A6U9faRjhawqbvXQfNej",
-      "gameDisplay": {
-        "color": "#c62828",
-        "icon": "heart",
-        "audience": "all",
-        "strip": {
-          "kind": "bar",
-          "visibility": "always"
-        },
-        "token": {
-          "kind": "bar",
-          "visibility": "always"
-        },
-        "portrait": {
-          "kind": "value",
-          "place": "main"
-        }
-      },
       "categoryByDataset": {
         "IWNSh0lQb3fyqUgW1R9X": "heart"
       }
@@ -4254,6 +4264,116 @@
       "maxVariable": "A6U9faRjhawqbvXQfNej",
       "barColor": "#c62828",
       "showValue": true
+    },
+    {
+      "uid": "widget-hp-lane",
+      "name": "Hit Points",
+      "area": {
+        "width": 240,
+        "height": 32
+      },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bar",
+      "maxVariable": "A6U9faRjhawqbvXQfNej",
+      "barColor": "#c62828",
+      "showValue": true,
+      "slot": {
+        "kind": "lane",
+        "weight": 0,
+        "laneUid": "lane-combat",
+        "audience": "all"
+      }
+    },
+    {
+      "uid": "widget-hp-strip",
+      "name": "Hit Points",
+      "area": {
+        "width": 240,
+        "height": 32
+      },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bar",
+      "maxVariable": "A6U9faRjhawqbvXQfNej",
+      "barColor": "#c62828",
+      "showValue": true,
+      "slot": {
+        "kind": "strip",
+        "weight": 0,
+        "visibility": "always",
+        "audience": "all"
+      }
+    },
+    {
+      "uid": "widget-hp-token",
+      "name": "Hit Points",
+      "area": {
+        "width": 240,
+        "height": 32
+      },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bar",
+      "maxVariable": "A6U9faRjhawqbvXQfNej",
+      "barColor": "#c62828",
+      "showValue": true,
+      "slot": {
+        "kind": "token",
+        "weight": 0,
+        "visibility": "always",
+        "audience": "all"
+      }
+    },
+    {
+      "uid": "widget-hp-portrait",
+      "name": "Hit Points",
+      "area": {
+        "width": 80,
+        "height": 80
+      },
+      "style": {
+        "color": "#c62828"
+      },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bigNumber",
+      "slot": {
+        "kind": "portrait",
+        "weight": 0,
+        "place": "main",
+        "audience": "all"
+      },
+      "icon": "heart"
+    },
+    {
+      "uid": "widget-hp-temp",
+      "name": "Temporary Hit Points",
+      "area": {
+        "width": 64,
+        "height": 64
+      },
+      "variableUid": "MqJlCigqTdgt34gIliuL",
+      "type": "bigNumber",
+      "unit": "hp",
+      "slot": {
+        "kind": "lane",
+        "weight": 0,
+        "laneUid": "lane-combat",
+        "audience": "controller"
+      }
+    },
+    {
+      "uid": "widget-ac-portrait",
+      "name": "Armor Class",
+      "area": {
+        "width": 48,
+        "height": 32
+      },
+      "variableUid": "IfvsKunDU4hcFPzt8WxP",
+      "type": "bigNumber",
+      "slot": {
+        "kind": "portrait",
+        "weight": 10,
+        "place": "top-left",
+        "audience": "all"
+      }
     }
   ],
   "sheets": [

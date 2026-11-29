@@ -991,6 +991,7 @@
       "targets": [
         "character"
       ],
+      "targetsSubtypes": [],
       "lanes": [
         {
           "uid": "lane-combat",
@@ -999,6 +1000,9 @@
       ],
       "widgetUids": [
         "widget-hp-lane",
+        "widget-hp-strip",
+        "widget-hp-token",
+        "widget-hp-portrait",
         "widget-hp-temp",
         "widget-ac-portrait"
       ]
@@ -1248,23 +1252,6 @@
       "type": "number",
       "defaultValue": 10,
       "maxVariable": "A6U9faRjhawqbvXQfNej",
-      "gameDisplay": {
-        "color": "#c62828",
-        "icon": "heart",
-        "audience": "all",
-        "strip": {
-          "kind": "bar",
-          "visibility": "always"
-        },
-        "token": {
-          "kind": "bar",
-          "visibility": "always"
-        },
-        "portrait": {
-          "kind": "value",
-          "place": "main"
-        }
-      },
       "categoryByDataset": {
         "IWNSh0lQb3fyqUgW1R9X": "heart"
       }
@@ -4292,8 +4279,65 @@
       "showValue": true,
       "slot": {
         "kind": "lane",
-        "laneUid": "lane-combat",
         "weight": 0,
+        "laneUid": "lane-combat",
+        "audience": "all"
+      }
+    },
+    {
+      "uid": "widget-hp-strip",
+      "name": "Hit Points",
+      "area": {
+        "width": 240,
+        "height": 32
+      },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bar",
+      "maxVariable": "A6U9faRjhawqbvXQfNej",
+      "barColor": "#c62828",
+      "showValue": true,
+      "slot": {
+        "kind": "strip",
+        "weight": 0,
+        "visibility": "always",
+        "audience": "all"
+      }
+    },
+    {
+      "uid": "widget-hp-token",
+      "name": "Hit Points",
+      "area": {
+        "width": 240,
+        "height": 32
+      },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bar",
+      "maxVariable": "A6U9faRjhawqbvXQfNej",
+      "barColor": "#c62828",
+      "showValue": true,
+      "slot": {
+        "kind": "token",
+        "weight": 0,
+        "visibility": "always",
+        "audience": "all"
+      }
+    },
+    {
+      "uid": "widget-hp-portrait",
+      "name": "Hit Points",
+      "area": {
+        "width": 80,
+        "height": 80
+      },
+      "style": {
+        "color": "#c62828"
+      },
+      "variableUid": "v1OSJdasGRBfMV3oxgj2",
+      "type": "bigNumber",
+      "slot": {
+        "kind": "portrait",
+        "weight": 0,
+        "place": "main",
         "audience": "all"
       }
     },
@@ -4309,8 +4353,8 @@
       "unit": "hp",
       "slot": {
         "kind": "lane",
-        "laneUid": "lane-combat",
         "weight": 0,
+        "laneUid": "lane-combat",
         "audience": "controller"
       }
     },
@@ -4325,8 +4369,8 @@
       "type": "bigNumber",
       "slot": {
         "kind": "portrait",
-        "place": "top-left",
         "weight": 10,
+        "place": "top-left",
         "audience": "all"
       }
     }

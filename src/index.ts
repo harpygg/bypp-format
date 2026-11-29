@@ -178,6 +178,10 @@ export {
   BeyondPaperV40Schema,
   type BeyondPaperV40,
 } from "./schemas/bypp.v40.schema";
+export {
+  BeyondPaperV41Schema,
+  type BeyondPaperV41,
+} from "./schemas/bypp.v41.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1298,6 +1302,22 @@ export {
   type WidgetActionRollV18,
   type WidgetEntityGridV18,
 } from "./models/widget.v18.schema";
+
+// v41: a number and a formula without `gameDisplay`; a big number's icon.
+export {
+  VariableV17Schema,
+  NumberVariableV17Schema,
+  FormulaVariableV17Schema,
+  type VariableV17,
+  type NumberVariableV17,
+  type FormulaVariableV17,
+} from "./models/variable.v17.schema";
+export {
+  WidgetV19Schema,
+  WidgetBigNumberV19Schema,
+  type WidgetV19,
+  type WidgetBigNumberV19,
+} from "./models/widget.v19.schema";
 export {
   VariableV14Schema,
   NumberVariableV14Schema,
@@ -1671,11 +1691,17 @@ export {
 // v36: a number, a formula and an entity spawn ref carry `gameDisplay`.
 // v37: a number carries `refresh`.
 // v38: every variant loses `icon` and carries `categoryByDataset`.
+// v41: a number and a formula lose `gameDisplay`.
 export {
-  VariableV16Schema as VariableSchema,
+  VariableV17Schema as VariableSchema,
+  NumberVariableV17Schema as NumberVariableSchema,
+  FormulaVariableV17Schema as FormulaVariableSchema,
+  type VariableV17 as Variable,
+  type NumberVariableV17 as NumberVariable,
+  type FormulaVariableV17 as FormulaVariable,
+} from "./models/variable.v17.schema";
+export {
   CategoryByDatasetV16Schema as CategoryByDatasetSchema,
-  NumberVariableV16Schema as NumberVariableSchema,
-  FormulaVariableV16Schema as FormulaVariableSchema,
   EntitySpawnRefVariableV16Schema as EntitySpawnRefVariableSchema,
   TextVariableV16Schema as TextVariableSchema,
   BooleanVariableV16Schema as BooleanVariableSchema,
@@ -1687,10 +1713,7 @@ export {
   DataTableDirectLookupVariableV16Schema as DataTableDirectLookupVariableSchema,
   EntityRefVariableV16Schema as EntityRefVariableSchema,
   EntityLookupVariableV16Schema as EntityLookupVariableSchema,
-  type VariableV16 as Variable,
   type CategoryByDatasetV16 as CategoryByDataset,
-  type NumberVariableV16 as NumberVariable,
-  type FormulaVariableV16 as FormulaVariable,
   type EntitySpawnRefVariableV16 as EntitySpawnRefVariable,
   type TextVariableV16 as TextVariable,
   type BooleanVariableV16 as BooleanVariable,
@@ -1704,16 +1727,8 @@ export {
   type EntityLookupVariableV16 as EntityLookupVariable,
 } from "./models/variable.v16.schema";
 export {
-  FormulaGameDisplayV14Schema as FormulaGameDisplaySchema,
-  NumberGameDisplayV14Schema as NumberGameDisplaySchema,
   SpawnRefGameDisplayV14Schema as SpawnRefGameDisplaySchema,
-  GameDisplayShapeV14Schema as GameDisplayShapeSchema,
-  GameDisplayPortraitV14Schema as GameDisplayPortraitSchema,
-  type FormulaGameDisplayV14 as FormulaGameDisplay,
-  type NumberGameDisplayV14 as NumberGameDisplay,
   type SpawnRefGameDisplayV14 as SpawnRefGameDisplay,
-  type GameDisplayShapeV14 as GameDisplayShape,
-  type GameDisplayPortraitV14 as GameDisplayPortrait,
 } from "./models/variable.v14.schema";
 export {
   SpawnOwnerV2Schema as SpawnOwnerSchema,
@@ -1766,7 +1781,6 @@ export {
 export {
   WidgetBaseV1Schema as WidgetBaseSchema,
   WidgetEmptyV1Schema as WidgetEmptySchema,
-  WidgetBigNumberV1Schema as WidgetBigNumberSchema,
   WidgetPlainTextV1Schema as WidgetPlainTextSchema,
   WidgetToggleV1Schema as WidgetToggleSchema,
   WidgetBulletListV1Schema as WidgetBulletListSchema,
@@ -1775,7 +1789,6 @@ export {
   BarOrientationV1Schema as BarOrientationSchema,
   type WidgetBaseV1 as WidgetBase,
   type WidgetEmptyV1 as WidgetEmpty,
-  type WidgetBigNumberV1 as WidgetBigNumber,
   type WidgetPlainTextV1 as WidgetPlainText,
   type WidgetToggleV1 as WidgetToggle,
   type WidgetBulletListV1 as WidgetBulletList,
@@ -1814,13 +1827,18 @@ export {
 // v18 shows a widget in play by its `slot`, an attributes set's; `lane` is
 // gone.
 export {
-  WidgetV18Schema as WidgetSchema,
   WidgetSlotV18Schema as WidgetSlotSchema,
   WidgetPipsV18Schema as WidgetPipsSchema,
-  type WidgetV18 as Widget,
   type WidgetSlotV18 as WidgetSlot,
   type WidgetPipsV18 as WidgetPips,
 } from "./models/widget.v18.schema";
+// v19 (v41): a big number's icon.
+export {
+  WidgetV19Schema as WidgetSchema,
+  WidgetBigNumberV19Schema as WidgetBigNumberSchema,
+  type WidgetV19 as Widget,
+  type WidgetBigNumberV19 as WidgetBigNumber,
+} from "./models/widget.v19.schema";
 export {
   WidgetEntityGridV14Schema as WidgetEntityGridSchema,
   type WidgetEntityGridV14 as WidgetEntityGrid,
@@ -2002,13 +2020,12 @@ export type { DatasetV8 as ByppDataset } from "./models/dataset.v8.schema";
 export type { AttributesSetV40 as ByppAttributesSet } from "./models/attributes-set.v40.schema";
 export type { DatasetCategoryV7 as ByppDatasetCategory } from "./models/dataset.v7.schema";
 export type { DatasetConditionV6 as ByppDatasetCondition } from "./models/dataset.v6.schema";
-export type { VariableV16 as ByppVariable } from "./models/variable.v16.schema";
-export type { NumberVariableV16 as ByppNumberVariable } from "./models/variable.v16.schema";
+export type { VariableV17 as ByppVariable } from "./models/variable.v17.schema";
+export type { NumberVariableV17 as ByppNumberVariable } from "./models/variable.v17.schema";
 export type { EntitySpawnRefVariableV16 as ByppEntitySpawnRefVariable } from "./models/variable.v16.schema";
-export type { NumberGameDisplayV14 as ByppNumberGameDisplay } from "./models/variable.v14.schema";
 export type { SpawnRefGameDisplayV14 as ByppSpawnRefGameDisplay } from "./models/variable.v14.schema";
 export type { VariableBaseV8 as ByppVariableBase } from "./models/variable.v8.schema";
-export type { WidgetV18 as ByppWidget } from "./models/widget.v18.schema";
+export type { WidgetV19 as ByppWidget } from "./models/widget.v19.schema";
 export type { WidgetSlotV18 as ByppWidgetSlot } from "./models/widget.v18.schema";
 export type { WidgetBaseV1 as ByppWidgetBase } from "./models/widget.v1.schema";
 export type { RandomTableV7 as ByppRandomTable } from "./models/random-table.v7.schema";

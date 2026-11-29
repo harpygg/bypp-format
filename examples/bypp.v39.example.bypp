@@ -1228,23 +1228,6 @@
       "type": "number",
       "defaultValue": 10,
       "maxVariable": "A6U9faRjhawqbvXQfNej",
-      "gameDisplay": {
-        "color": "#c62828",
-        "icon": "heart",
-        "audience": "all",
-        "strip": {
-          "kind": "bar",
-          "visibility": "always"
-        },
-        "token": {
-          "kind": "bar",
-          "visibility": "always"
-        },
-        "portrait": {
-          "kind": "value",
-          "place": "main"
-        }
-      },
       "categoryByDataset": {
         "IWNSh0lQb3fyqUgW1R9X": "heart"
       }

@@ -9,6 +9,53 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v41 — 2026-11
+
+### Removed
+
+- **A number's `gameDisplay`** (v36): on a `number` and a `formula`
+  (`src/models/variable.v17.schema.ts`). Where a number shows in play, to
+  whom and how it looks are its attributes set's widget's, and only that:
+  its `slot` (v40) and its own fields, a bar's `barColor`, pips' `icon` and
+  `style.color`, a big number's `style.color` and `icon`, and their `max` /
+  `maxVariable`.
+
+  Why: a number of a linked bundle can't be changed by the world that links
+  it. Kept on the number, its look could not be set there; on a set's
+  widget, the world's own set dresses it as it likes. An `entitySpawnRef`'s
+  `gameDisplay` (its spawns as states) is unchanged.
+
+### Added
+
+- **A big number's `icon`** (`src/models/widget.v19.schema.ts`): an icon
+  name drawn before its value, AC behind a shield.
+
+### Migrations
+
+- **v40 → v41**: lossless for what shows in play. Each number's look moves
+  onto every set's widget that shows it, where the widget says nothing of
+  its own: `color` to a bar's `barColor` or a widget's `style.color`,
+  `pipsIcon` to pips' `icon`, `icon` to a big number's `icon`, a formula's
+  `max` / `maxVariable` to its widget's. Then `gameDisplay` goes; its places
+  (`strip`, `token`, `portrait`, `audience`), which lived a day beside the
+  sets, with it. A sheet's widget is untouched.
+- **v41 → v40**: lossy. A big number loses `icon`; no number gets its
+  `gameDisplay` back.
+
+### Package
+
+- New frozen entry point `bypp-format/v41`.
+- The package root's `Variable`, `VariableSchema`, `NumberVariable`,
+  `FormulaVariable`, their schemas, `ByppVariable` and `ByppNumberVariable`
+  point at v17; `Widget`, `WidgetSchema`, `WidgetBigNumber`,
+  `WidgetBigNumberSchema` and `ByppWidget` at v19. `NumberGameDisplay`,
+  `FormulaGameDisplay`, `GameDisplayShape`, `GameDisplayPortrait`, their
+  schemas and `ByppNumberGameDisplay` are gone from the root (the v14 ones
+  stay, for readers pinned to v40).
+- The source example is now `examples/bypp.v41.example.bypp`: Hit Points'
+  red on its « Combat » bars and its heart on its portrait value.
+  `bypp.v38.example.bypp` leaves the shipped window.
+
 ## Format v40 — 2026-11
 
 ### Added
