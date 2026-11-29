@@ -1,4 +1,4 @@
-import { aJ as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a2 as EntitySubtypeUid, a as DatasetUid, S as SheetUid, P as PageUid, V as VariableUid, b as VariableChoiceUid, aI as EntityActionUid, _ as EntityModeUid, a0 as EntitySpawnUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, h as DataTableUid, i as DataTableColumnUid, j as DataTableRowUid, W as WidgetUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-C15G1bIt.js';
+import { aJ as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a2 as EntitySubtypeUid, a as DatasetUid, S as SheetUid, P as PageUid, V as VariableUid, b as VariableChoiceUid, aI as EntityActionUid, _ as EntityModeUid, a0 as EntitySpawnUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, h as DataTableUid, i as DataTableColumnUid, j as DataTableRowUid, W as WidgetUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-C15G1bIt.cjs';
 import { z } from 'zod';
 
 declare const BeyondPaperV34Schema: z.ZodObject<{
@@ -6876,6 +6876,7 @@ declare const BeyondPaperV34Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -6887,7 +6888,6 @@ declare const BeyondPaperV34Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
     }, {
         uid: string & {
             readonly __bypp_flavor?: "EntitySpawnUid" | undefined;
@@ -6905,6 +6905,7 @@ declare const BeyondPaperV34Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -6916,7 +6917,6 @@ declare const BeyondPaperV34Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
     }>, "many">>;
     pages: z.ZodDefault<z.ZodArray<z.ZodDiscriminatedUnion<"type", [z.ZodObject<{
         uid: z.ZodType<PageUid, z.ZodTypeDef, PageUid>;
@@ -15745,6 +15745,7 @@ declare const BeyondPaperV34Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -15756,7 +15757,6 @@ declare const BeyondPaperV34Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
     }[];
     image?: {
         originalUrl?: string | undefined;
@@ -18555,6 +18555,7 @@ declare const BeyondPaperV34Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -18566,7 +18567,6 @@ declare const BeyondPaperV34Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
     }[] | undefined;
 }>;
 type BeyondPaperV34 = z.infer<typeof BeyondPaperV34Schema>;

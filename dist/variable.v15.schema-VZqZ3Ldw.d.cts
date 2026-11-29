@@ -7994,6 +7994,7 @@ declare const BeyondPaperV37Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -8005,7 +8006,6 @@ declare const BeyondPaperV37Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
         choices?: Record<string, (VariableChoiceUid | DataTableRowUid)[]> | undefined;
     }, {
         uid: string & {
@@ -8024,6 +8024,7 @@ declare const BeyondPaperV37Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -8035,7 +8036,6 @@ declare const BeyondPaperV37Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
         choices?: Record<string, (VariableChoiceUid | DataTableRowUid)[]> | undefined;
     }>, "many">>;
     pages: z.ZodDefault<z.ZodArray<z.ZodDiscriminatedUnion<"type", [z.ZodObject<{
@@ -17835,6 +17835,7 @@ declare const BeyondPaperV37Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -17846,7 +17847,6 @@ declare const BeyondPaperV37Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
         choices?: Record<string, (VariableChoiceUid | DataTableRowUid)[]> | undefined;
     }[];
     image?: {
@@ -20961,6 +20961,7 @@ declare const BeyondPaperV37Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -20972,7 +20973,6 @@ declare const BeyondPaperV37Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
         choices?: Record<string, (VariableChoiceUid | DataTableRowUid)[]> | undefined;
     }[] | undefined;
 }>;

@@ -240,7 +240,23 @@
           "log": "<p>Took <span data-variable=\"system-action-result-dmg\">$Result</span> damage (<span data-variable=\"system-action-roll-dmg\">$Roll</span>) after <span data-variable=\"system-action-roll-atk\">$Roll</span>.</p>"
         }
       ],
-      "modes": [],
+      "modes": [
+        {
+          "uid": "olwen-veiled",
+          "label": {
+            "en": "Veiled",
+            "fr": "Voilée"
+          },
+          "icon": "eye-slash",
+          "arrival": "off",
+          "updates": [
+            {
+              "variableUid": "nl12DLRs3aJ1lB6Y2yv1",
+              "formula": "<p><span data-variable=\"nl12DLRs3aJ1lB6Y2yv1\" data-variable-scope=\"own\">$Dexterity</span> + 2</p>"
+            }
+          ]
+        }
+      ],
       "type": "character"
     },
     {

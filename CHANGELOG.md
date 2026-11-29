@@ -9,6 +9,36 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v39 — 2026-11
+
+### Added
+
+- **A character checks its own modes.** A character entity
+  (`src/models/entity.v12.schema.ts`) may carry `activeModes`, the uids of
+  its own `modes` checked on it: Beau's « Raging », `$Strength + 2`. A
+  character is never a copy, so its own modes act on itself. Every other type
+  acts through its spawns, each with its own `activeModes`, as before.
+  Absent: each mode in its arrival state.
+
+### Migrations
+
+- **v38 → v39**: non-lossy, a pure bump. A v38 character checks nothing:
+  its modes stay in their arrival state.
+- **v39 → v38**: lossy. Each character loses `activeModes`, its modes back
+  in their arrival state; the modes themselves are kept.
+
+### Package
+
+- New frozen entry point `bypp-format/v39`, which also names
+  `CharacterEntitySchema` and `CharacterEntity`.
+- The package root's `Entity`, `EntitySchema`, `CharacterEntity`,
+  `CharacterEntitySchema` and `ByppEntity` point at v12; `EntityV12Schema`,
+  `CharacterEntityV12Schema` and their types are exported. Every other
+  variant, and `EntityBase`, stay v11's.
+- The source example is now `examples/bypp.v39.example.bypp`: Olwen of the
+  Veil carries a « Veiled » mode, checked. `bypp.v36.example.bypp` leaves the
+  shipped window.
+
 ## Format v38 — 2026-11
 
 ### Added

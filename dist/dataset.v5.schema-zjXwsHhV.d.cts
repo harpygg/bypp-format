@@ -1,8 +1,8 @@
-import { aJ as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a2 as EntitySubtypeUid, V as VariableUid, b as VariableChoiceUid, P as PageUid, a as DatasetUid, S as SheetUid, aI as EntityActionUid, a0 as EntitySpawnUid, _ as EntityModeUid, j as DataTableRowUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, h as DataTableUid, i as DataTableColumnUid, W as WidgetUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-C15G1bIt.js';
+import { aJ as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a2 as EntitySubtypeUid, V as VariableUid, b as VariableChoiceUid, P as PageUid, a as DatasetUid, S as SheetUid, aI as EntityActionUid, a0 as EntitySpawnUid, _ as EntityModeUid, j as DataTableRowUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, W as WidgetUid, h as DataTableUid, i as DataTableColumnUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-C15G1bIt.cjs';
 import { z } from 'zod';
 
-declare const BeyondPaperV35Schema: z.ZodObject<{
-    version: z.ZodLiteral<35>;
+declare const BeyondPaperV36Schema: z.ZodObject<{
+    version: z.ZodLiteral<36>;
     format: z.ZodLiteral<"bypp">;
     name: z.ZodString;
     exportedAt: z.ZodString;
@@ -7994,6 +7994,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -8005,7 +8006,6 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
         choices?: Record<string, (VariableChoiceUid | DataTableRowUid)[]> | undefined;
     }, {
         uid: string & {
@@ -8024,6 +8024,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -8035,7 +8036,6 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
         choices?: Record<string, (VariableChoiceUid | DataTableRowUid)[]> | undefined;
     }>, "many">>;
     pages: z.ZodDefault<z.ZodArray<z.ZodDiscriminatedUnion<"type", [z.ZodObject<{
@@ -8225,6 +8225,8 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         icon: z.ZodOptional<z.ZodString>;
     } & {
         adminOnly: z.ZodOptional<z.ZodBoolean>;
+    } & {
+        laneWidgetUids: z.ZodOptional<z.ZodArray<z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>, "many">>;
     }, "strip", z.ZodTypeAny, {
         name: string;
         uid: string & {
@@ -8237,6 +8239,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         adminOnly?: boolean | undefined;
         targetTagsGroup?: "every" | "some" | undefined;
         sheetUid?: SheetUid | undefined;
+        laneWidgetUids?: WidgetUid[] | undefined;
     }, {
         name: string;
         uid: string & {
@@ -8249,6 +8252,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         targetTagsGroup?: "every" | "some" | undefined;
         sheetUid?: SheetUid | undefined;
         targetsSubtypes?: EntitySubtypeUid[] | undefined;
+        laneWidgetUids?: WidgetUid[] | undefined;
     }>, "many">>;
     variables: z.ZodDefault<z.ZodArray<z.ZodDiscriminatedUnion<"type", [z.ZodObject<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
@@ -8266,6 +8270,77 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     } & {
         maxVariable: z.ZodOptional<z.ZodNullable<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>>;
+    } & {
+        gameDisplay: z.ZodOptional<z.ZodObject<{
+            color: z.ZodString;
+            icon: z.ZodOptional<z.ZodString>;
+            audience: z.ZodOptional<z.ZodString>;
+            pipsIcon: z.ZodOptional<z.ZodString>;
+            strip: z.ZodOptional<z.ZodObject<{
+                kind: z.ZodString;
+                visibility: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                kind: string;
+                visibility: string;
+            }, {
+                kind: string;
+                visibility: string;
+            }>>;
+            token: z.ZodOptional<z.ZodObject<{
+                kind: z.ZodString;
+                visibility: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                kind: string;
+                visibility: string;
+            }, {
+                kind: string;
+                visibility: string;
+            }>>;
+            portrait: z.ZodOptional<z.ZodObject<{
+                kind: z.ZodString;
+                place: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                place: string;
+                kind: string;
+            }, {
+                place: string;
+                kind: string;
+            }>>;
+        }, "strip", z.ZodTypeAny, {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            icon?: string | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        }, {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            icon?: string | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "number";
         name: string;
@@ -8282,6 +8357,24 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         defaultValue?: number | undefined;
         maxVariable?: VariableUid | null | undefined;
         step?: number | undefined;
+        gameDisplay?: {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            icon?: string | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        } | undefined;
     }, {
         type: "number";
         name: string;
@@ -8298,6 +8391,24 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         defaultValue?: number | undefined;
         maxVariable?: VariableUid | null | undefined;
         step?: number | undefined;
+        gameDisplay?: {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            icon?: string | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        } | undefined;
     }>, z.ZodObject<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -8464,6 +8575,84 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         icon: z.ZodOptional<z.ZodString>;
     } & {
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+    } & {
+        gameDisplay: z.ZodOptional<z.ZodObject<{
+            color: z.ZodString;
+            icon: z.ZodOptional<z.ZodString>;
+            audience: z.ZodOptional<z.ZodString>;
+            pipsIcon: z.ZodOptional<z.ZodString>;
+            strip: z.ZodOptional<z.ZodObject<{
+                kind: z.ZodString;
+                visibility: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                kind: string;
+                visibility: string;
+            }, {
+                kind: string;
+                visibility: string;
+            }>>;
+            token: z.ZodOptional<z.ZodObject<{
+                kind: z.ZodString;
+                visibility: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                kind: string;
+                visibility: string;
+            }, {
+                kind: string;
+                visibility: string;
+            }>>;
+            portrait: z.ZodOptional<z.ZodObject<{
+                kind: z.ZodString;
+                place: z.ZodString;
+            }, "strip", z.ZodTypeAny, {
+                place: string;
+                kind: string;
+            }, {
+                place: string;
+                kind: string;
+            }>>;
+        } & {
+            max: z.ZodOptional<z.ZodNumber>;
+            maxVariable: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
+        }, "strip", z.ZodTypeAny, {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            max?: number | undefined;
+            icon?: string | undefined;
+            maxVariable?: VariableUid | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        }, {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            max?: number | undefined;
+            icon?: string | undefined;
+            maxVariable?: VariableUid | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "formula";
         name: string;
@@ -8477,6 +8666,26 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         isHiddenFromSheet?: boolean | undefined;
         formula?: string | undefined;
         depsVariablesUid?: VariableUid[] | undefined;
+        gameDisplay?: {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            max?: number | undefined;
+            icon?: string | undefined;
+            maxVariable?: VariableUid | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        } | undefined;
     }, {
         type: "formula";
         name: string;
@@ -8490,6 +8699,26 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         isHiddenFromSheet?: boolean | undefined;
         formula?: string | undefined;
         depsVariablesUid?: VariableUid[] | undefined;
+        gameDisplay?: {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            max?: number | undefined;
+            icon?: string | undefined;
+            maxVariable?: VariableUid | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        } | undefined;
     }>, z.ZodObject<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -8946,6 +9175,37 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     } & {
         type: z.ZodLiteral<"entitySpawnRef">;
+    } & {
+        gameDisplay: z.ZodOptional<z.ZodObject<{
+            places: z.ZodOptional<z.ZodObject<{
+                strip: z.ZodOptional<z.ZodString>;
+                token: z.ZodOptional<z.ZodString>;
+                portrait: z.ZodOptional<z.ZodBoolean>;
+            }, "strip", z.ZodTypeAny, {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            }, {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            }>>;
+            audience: z.ZodOptional<z.ZodString>;
+        }, "strip", z.ZodTypeAny, {
+            audience?: string | undefined;
+            places?: {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            } | undefined;
+        }, {
+            audience?: string | undefined;
+            places?: {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            } | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "entitySpawnRef";
         name: string;
@@ -8963,6 +9223,14 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         maxVariable?: VariableUid | null | undefined;
         targetsTypes?: string[] | undefined;
         targetsTags?: TagUid[] | undefined;
+        gameDisplay?: {
+            audience?: string | undefined;
+            places?: {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            } | undefined;
+        } | undefined;
     }, {
         type: "entitySpawnRef";
         name: string;
@@ -8980,6 +9248,14 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         maxVariable?: VariableUid | null | undefined;
         targetsTypes?: string[] | undefined;
         targetsTags?: TagUid[] | undefined;
+        gameDisplay?: {
+            audience?: string | undefined;
+            places?: {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            } | undefined;
+        } | undefined;
     }>]>, "many">>;
     widgets: z.ZodDefault<z.ZodArray<z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
@@ -9150,6 +9426,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "empty";
         name: string;
@@ -9207,6 +9500,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "empty";
         name: string;
@@ -9264,6 +9563,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -9437,6 +9742,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "bigNumber";
         name: string;
@@ -9498,6 +9820,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "bigNumber";
         name: string;
@@ -9559,6 +9887,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -9728,6 +10062,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "plainText";
         name: string;
@@ -9785,6 +10136,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "plainText";
         name: string;
@@ -9842,6 +10199,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -10012,6 +10375,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "toggle";
         name: string;
@@ -10070,6 +10450,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "toggle";
         name: string;
@@ -10128,6 +10514,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -10303,6 +10695,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "bulletList";
         name: string;
@@ -10366,6 +10775,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "bulletList";
         name: string;
@@ -10429,6 +10844,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -10601,6 +11022,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "inlineList";
         name: string;
@@ -10661,6 +11099,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "inlineList";
         name: string;
@@ -10721,6 +11165,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -10899,6 +11349,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "pips";
         name: string;
@@ -10965,6 +11432,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         curve?: number | undefined;
         startAngle?: number | undefined;
         closed?: boolean | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "pips";
         name: string;
@@ -11031,6 +11504,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         curve?: number | undefined;
         startAngle?: number | undefined;
         closed?: boolean | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -11208,6 +11687,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "bar";
         name: string;
@@ -11273,6 +11769,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "bar";
         name: string;
@@ -11338,6 +11840,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -11509,6 +12017,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "entityImage";
         name: string;
@@ -11568,6 +12093,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
         formatSlug?: "square" | "original" | "thumbnail" | "closeup" | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "entityImage";
         name: string;
@@ -11627,6 +12158,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
         formatSlug?: "square" | "original" | "thumbnail" | "closeup" | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -11799,6 +12336,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "wheel";
         name: string;
@@ -11859,6 +12413,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         labelOrientation?: string | undefined;
         radius?: number | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "wheel";
         name: string;
@@ -11919,6 +12479,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         labelOrientation?: string | undefined;
         radius?: number | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -12086,6 +12652,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "actionRoll";
         name: string;
@@ -12143,6 +12726,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "actionRoll";
         name: string;
@@ -12200,6 +12789,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -12372,6 +12967,23 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         }>>;
+    } & {
+        lane: z.ZodOptional<z.ZodObject<{
+            index: z.ZodNumber;
+            weight: z.ZodNumber;
+            audience: z.ZodOptional<z.ZodString>;
+            grow: z.ZodOptional<z.ZodNumber>;
+        }, "strip", z.ZodTypeAny, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }, {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        }>>;
     }, "strip", z.ZodTypeAny, {
         type: "entityGrid";
         name: string;
@@ -12432,6 +13044,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
         imageWidth?: number | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }, {
         type: "entityGrid";
         name: string;
@@ -12492,6 +13110,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
         imageWidth?: number | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     }>]>, "many">>;
     sheets: z.ZodDefault<z.ZodArray<z.ZodObject<Omit<{
         uid: z.ZodType<SheetUid, z.ZodTypeDef, SheetUid>;
@@ -14273,7 +14897,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
 }, "strip", z.ZodTypeAny, {
     name: string;
     license: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR";
-    version: 35;
+    version: 36;
     format: "bypp";
     exportedAt: string;
     bundleVersion: string;
@@ -15656,6 +16280,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         adminOnly?: boolean | undefined;
         targetTagsGroup?: "every" | "some" | undefined;
         sheetUid?: SheetUid | undefined;
+        laneWidgetUids?: WidgetUid[] | undefined;
     }[];
     variables: ({
         type: "text";
@@ -15705,19 +16330,6 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         hasNumericValue?: boolean | undefined;
         hasIcon?: boolean | undefined;
         defaultOptionUids?: VariableChoiceUid[] | undefined;
-    } | {
-        type: "formula";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        icon?: string | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        formula?: string | undefined;
-        depsVariablesUid?: VariableUid[] | undefined;
     } | {
         type: "roll";
         name: string;
@@ -15852,6 +16464,73 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         keyVariableUid?: VariableUid | undefined;
         labelVariableUid?: VariableUid | undefined;
     } | {
+        type: "number";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        min?: number | undefined;
+        max?: number | undefined;
+        label?: Record<string, string> | undefined;
+        icon?: string | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        defaultValue?: number | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        step?: number | undefined;
+        gameDisplay?: {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            icon?: string | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        } | undefined;
+    } | {
+        type: "formula";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        icon?: string | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        formula?: string | undefined;
+        depsVariablesUid?: VariableUid[] | undefined;
+        gameDisplay?: {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            max?: number | undefined;
+            icon?: string | undefined;
+            maxVariable?: VariableUid | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        } | undefined;
+    } | {
         type: "entitySpawnRef";
         name: string;
         uid: string & {
@@ -15868,22 +16547,14 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         maxVariable?: VariableUid | null | undefined;
         targetsTypes?: string[] | undefined;
         targetsTags?: TagUid[] | undefined;
-    } | {
-        type: "number";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        min?: number | undefined;
-        max?: number | undefined;
-        label?: Record<string, string> | undefined;
-        icon?: string | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        defaultValue?: number | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        step?: number | undefined;
+        gameDisplay?: {
+            audience?: string | undefined;
+            places?: {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            } | undefined;
+        } | undefined;
     })[];
     widgets: ({
         type: "pips";
@@ -15951,6 +16622,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         curve?: number | undefined;
         startAngle?: number | undefined;
         closed?: boolean | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "actionRoll";
         name: string;
@@ -16008,6 +16685,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "entityGrid";
         name: string;
@@ -16068,6 +16751,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
         imageWidth?: number | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "empty";
         name: string;
@@ -16125,6 +16814,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "bigNumber";
         name: string;
@@ -16186,6 +16881,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "plainText";
         name: string;
@@ -16243,6 +16944,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "toggle";
         name: string;
@@ -16301,6 +17008,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "bulletList";
         name: string;
@@ -16364,6 +17077,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "inlineList";
         name: string;
@@ -16424,6 +17143,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "bar";
         name: string;
@@ -16489,6 +17214,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "entityImage";
         name: string;
@@ -16548,6 +17279,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
         formatSlug?: "square" | "original" | "thumbnail" | "closeup" | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "wheel";
         name: string;
@@ -16608,6 +17345,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         labelOrientation?: string | undefined;
         radius?: number | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     })[];
     sheets: {
         uid: string & {
@@ -17054,6 +17797,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -17065,7 +17809,6 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
         choices?: Record<string, (VariableChoiceUid | DataTableRowUid)[]> | undefined;
     }[];
     image?: {
@@ -17172,7 +17915,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
 }, {
     name: string;
     license: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR";
-    version: 35;
+    version: 36;
     format: "bypp";
     exportedAt: string;
     bundleVersion: string;
@@ -18578,6 +19321,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         targetTagsGroup?: "every" | "some" | undefined;
         sheetUid?: SheetUid | undefined;
         targetsSubtypes?: EntitySubtypeUid[] | undefined;
+        laneWidgetUids?: WidgetUid[] | undefined;
     }[] | undefined;
     variables?: ({
         type: "text";
@@ -18627,19 +19371,6 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         hasNumericValue?: boolean | undefined;
         hasIcon?: boolean | undefined;
         defaultOptionUids?: VariableChoiceUid[] | undefined;
-    } | {
-        type: "formula";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        icon?: string | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        formula?: string | undefined;
-        depsVariablesUid?: VariableUid[] | undefined;
     } | {
         type: "roll";
         name: string;
@@ -18774,6 +19505,73 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         keyVariableUid?: VariableUid | undefined;
         labelVariableUid?: VariableUid | undefined;
     } | {
+        type: "number";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        min?: number | undefined;
+        max?: number | undefined;
+        label?: Record<string, string> | undefined;
+        icon?: string | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        defaultValue?: number | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        step?: number | undefined;
+        gameDisplay?: {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            icon?: string | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        } | undefined;
+    } | {
+        type: "formula";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        icon?: string | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        formula?: string | undefined;
+        depsVariablesUid?: VariableUid[] | undefined;
+        gameDisplay?: {
+            color: string;
+            strip?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            max?: number | undefined;
+            icon?: string | undefined;
+            maxVariable?: VariableUid | undefined;
+            audience?: string | undefined;
+            pipsIcon?: string | undefined;
+            token?: {
+                kind: string;
+                visibility: string;
+            } | undefined;
+            portrait?: {
+                place: string;
+                kind: string;
+            } | undefined;
+        } | undefined;
+    } | {
         type: "entitySpawnRef";
         name: string;
         uid: string & {
@@ -18790,22 +19588,14 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         maxVariable?: VariableUid | null | undefined;
         targetsTypes?: string[] | undefined;
         targetsTags?: TagUid[] | undefined;
-    } | {
-        type: "number";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        min?: number | undefined;
-        max?: number | undefined;
-        label?: Record<string, string> | undefined;
-        icon?: string | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        defaultValue?: number | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        step?: number | undefined;
+        gameDisplay?: {
+            audience?: string | undefined;
+            places?: {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            } | undefined;
+        } | undefined;
     })[] | undefined;
     widgets?: ({
         type: "pips";
@@ -18873,6 +19663,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         curve?: number | undefined;
         startAngle?: number | undefined;
         closed?: boolean | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "actionRoll";
         name: string;
@@ -18930,6 +19726,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "entityGrid";
         name: string;
@@ -18990,6 +19792,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
         imageWidth?: number | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "empty";
         name: string;
@@ -19047,6 +19855,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "bigNumber";
         name: string;
@@ -19108,6 +19922,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "plainText";
         name: string;
@@ -19165,6 +19985,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "toggle";
         name: string;
@@ -19223,6 +20049,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "bulletList";
         name: string;
@@ -19286,6 +20118,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "inlineList";
         name: string;
@@ -19346,6 +20184,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "bar";
         name: string;
@@ -19411,6 +20255,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "entityImage";
         name: string;
@@ -19470,6 +20320,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
         formatSlug?: "square" | "original" | "thumbnail" | "closeup" | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     } | {
         type: "wheel";
         name: string;
@@ -19530,6 +20386,12 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
         labelOrientation?: string | undefined;
         radius?: number | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
+        lane?: {
+            weight: number;
+            index: number;
+            audience?: string | undefined;
+            grow?: number | undefined;
+        } | undefined;
     })[] | undefined;
     sheets?: {
         uid: string & {
@@ -20054,6 +20916,7 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -20065,10 +20928,55 @@ declare const BeyondPaperV35Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
         choices?: Record<string, (VariableChoiceUid | DataTableRowUid)[]> | undefined;
     }[] | undefined;
 }>;
-type BeyondPaperV35 = z.infer<typeof BeyondPaperV35Schema>;
+type BeyondPaperV36 = z.infer<typeof BeyondPaperV36Schema>;
 
-export { type BeyondPaperV35 as B, BeyondPaperV35Schema as a };
+declare const DatasetV5Schema: z.ZodObject<{
+    uid: z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>;
+} & {
+    name: z.ZodString;
+} & {
+    weight: z.ZodOptional<z.ZodNumber>;
+    targets: z.ZodDefault<z.ZodArray<z.ZodUnion<[z.ZodEnum<["character", "creature", "place", "group", "item", "ability", "event", "story", "note"]>, z.ZodType<TagUid, z.ZodTypeDef, TagUid>]>, "many">>;
+    targetTagsGroup: z.ZodOptional<z.ZodEnum<["every", "some"]>>;
+    sheetUid: z.ZodOptional<z.ZodType<SheetUid, z.ZodTypeDef, SheetUid>>;
+} & {
+    targetsSubtypes: z.ZodDefault<z.ZodArray<z.ZodType<EntitySubtypeUid, z.ZodTypeDef, EntitySubtypeUid>, "many">>;
+} & {
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    adminOnly: z.ZodOptional<z.ZodBoolean>;
+} & {
+    laneWidgetUids: z.ZodOptional<z.ZodArray<z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>, "many">>;
+}, "strip", z.ZodTypeAny, {
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "DatasetUid" | undefined;
+    };
+    targets: (TagUid | "note" | "character" | "creature" | "place" | "group" | "item" | "ability" | "event" | "story")[];
+    targetsSubtypes: EntitySubtypeUid[];
+    icon?: string | undefined;
+    weight?: number | undefined;
+    adminOnly?: boolean | undefined;
+    targetTagsGroup?: "every" | "some" | undefined;
+    sheetUid?: SheetUid | undefined;
+    laneWidgetUids?: WidgetUid[] | undefined;
+}, {
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "DatasetUid" | undefined;
+    };
+    icon?: string | undefined;
+    weight?: number | undefined;
+    adminOnly?: boolean | undefined;
+    targets?: (TagUid | "note" | "character" | "creature" | "place" | "group" | "item" | "ability" | "event" | "story")[] | undefined;
+    targetTagsGroup?: "every" | "some" | undefined;
+    sheetUid?: SheetUid | undefined;
+    targetsSubtypes?: EntitySubtypeUid[] | undefined;
+    laneWidgetUids?: WidgetUid[] | undefined;
+}>;
+type DatasetV5 = z.infer<typeof DatasetV5Schema>;
+
+export { type BeyondPaperV36 as B, type DatasetV5 as D, BeyondPaperV36Schema as a, DatasetV5Schema as b };

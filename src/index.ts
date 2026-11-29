@@ -170,6 +170,10 @@ export {
   BeyondPaperV38Schema,
   type BeyondPaperV38,
 } from "./schemas/bypp.v38.schema";
+export {
+  BeyondPaperV39Schema,
+  type BeyondPaperV39,
+} from "./schemas/bypp.v39.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1223,6 +1227,13 @@ export {
   type GroupEntityV11,
   type PlaceEntityV11,
 } from "./models/entity.v11.schema";
+// v39: a character's own modes checked on itself.
+export {
+  EntityV12Schema,
+  CharacterEntityV12Schema,
+  type EntityV12,
+  type CharacterEntityV12,
+} from "./models/entity.v12.schema";
 export {
   EntityModeV35Schema,
   ModeListUpdateV35Schema,
@@ -1473,12 +1484,16 @@ export {
   type DialectV3 as Dialect,
 } from "./models/dialect.v3.schema";
 
-// Current entity aliases point at v11 — v11's modes carry lines on list
-// attributes (`entity-mode.v35`).
+// Current entity aliases point at v12 — a character carries `activeModes`
+// (v39); every other variant, and the base, are v11's.
 export {
-  EntityV11Schema as EntitySchema,
+  EntityV12Schema as EntitySchema,
+  CharacterEntityV12Schema as CharacterEntitySchema,
+  type EntityV12 as Entity,
+  type CharacterEntityV12 as CharacterEntity,
+} from "./models/entity.v12.schema";
+export {
   EntityBaseV11Schema as EntityBaseSchema,
-  CharacterEntityV11Schema as CharacterEntitySchema,
   CreatureEntityV11Schema as CreatureEntitySchema,
   GroupEntityV11Schema as GroupEntitySchema,
   PlaceEntityV11Schema as PlaceEntitySchema,
@@ -1487,9 +1502,7 @@ export {
   AbilityEntityV11Schema as AbilityEntitySchema,
   StoryEntityV11Schema as StoryEntitySchema,
   EventEntityV11Schema as EventEntitySchema,
-  type EntityV11 as Entity,
   type EntityBaseV11 as EntityBase,
-  type CharacterEntityV11 as CharacterEntity,
   type CreatureEntityV11 as CreatureEntity,
   type GroupEntityV11 as GroupEntity,
   type PlaceEntityV11 as PlaceEntity,
@@ -1926,7 +1939,7 @@ export { WithLocalizedNameV2Schema as WithLocalizedNameSchema } from "./mixins/w
 // For consumers (like Harpy) that have their own types with the same
 // names and want to avoid `import { Entity as ByppEntity }` aliasing.
 
-export type { EntityV11 as ByppEntity } from "./models/entity.v11.schema";
+export type { EntityV12 as ByppEntity } from "./models/entity.v12.schema";
 export type { EntityModeV35 as ByppEntityMode } from "./models/entity-mode.v35.schema";
 export type { ModeListUpdateV35 as ByppModeListUpdate } from "./models/entity-mode.v35.schema";
 export type { StackOrderEntryV31 as ByppStackOrderEntry } from "./models/entity-mode.v31.schema";

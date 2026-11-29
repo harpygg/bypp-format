@@ -1,8 +1,8 @@
 import { A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a2 as EntitySubtypeUid, a as DatasetUid, S as SheetUid, P as PageUid, V as VariableUid, b as VariableChoiceUid, aI as EntityActionUid, _ as EntityModeUid, a0 as EntitySpawnUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, h as DataTableUid, i as DataTableColumnUid, j as DataTableRowUid, W as WidgetUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-C15G1bIt.cjs';
 import { z } from 'zod';
 
-declare const BeyondPaperV32Schema: z.ZodObject<{
-    version: z.ZodLiteral<32>;
+declare const BeyondPaperV31Schema: z.ZodObject<{
+    version: z.ZodLiteral<31>;
     format: z.ZodLiteral<"bypp">;
     name: z.ZodString;
     exportedAt: z.ZodString;
@@ -6628,6 +6628,7 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -6639,7 +6640,6 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
     }, {
         uid: string & {
             readonly __bypp_flavor?: "EntitySpawnUid" | undefined;
@@ -6657,6 +6657,7 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -6668,7 +6669,6 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
     }>, "many">>;
     pages: z.ZodDefault<z.ZodArray<z.ZodDiscriminatedUnion<"type", [z.ZodObject<{
         uid: z.ZodType<PageUid, z.ZodTypeDef, PageUid>;
@@ -9281,10 +9281,6 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
         gapY: z.ZodOptional<z.ZodNumber>;
         max: z.ZodOptional<z.ZodNumber>;
         maxVariable: z.ZodOptional<z.ZodNullable<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>>;
-        layout: z.ZodOptional<z.ZodEnum<["wrap", "path"]>>;
-        curve: z.ZodOptional<z.ZodNumber>;
-        startAngle: z.ZodOptional<z.ZodNumber>;
-        closed: z.ZodOptional<z.ZodBoolean>;
     } & {
         style: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             justifyContent: z.ZodOptional<z.ZodString>;
@@ -9475,10 +9471,6 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
-        layout?: "path" | "wrap" | undefined;
-        curve?: number | undefined;
-        startAngle?: number | undefined;
-        closed?: boolean | undefined;
     }, {
         type: "pips";
         name: string;
@@ -9540,10 +9532,6 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
-        layout?: "path" | "wrap" | undefined;
-        curve?: number | undefined;
-        startAngle?: number | undefined;
-        closed?: boolean | undefined;
     }>, z.ZodObject<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
         name: z.ZodString;
@@ -12531,7 +12519,7 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
 }, "strip", z.ZodTypeAny, {
     name: string;
     license: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR";
-    version: 32;
+    version: 31;
     format: "bypp";
     exportedAt: string;
     bundleVersion: string;
@@ -14337,6 +14325,67 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
     } | {
+        type: "pips";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "WidgetUid" | undefined;
+        };
+        max?: number | undefined;
+        icon?: string | undefined;
+        area?: {
+            width: number;
+            height: number;
+        } | null | undefined;
+        position?: {
+            left: number;
+            top: number;
+        } | null | undefined;
+        style?: {
+            color?: string | undefined;
+            justifyContent?: string | undefined;
+            alignItems?: string | undefined;
+            flexDirection?: string | undefined;
+            lineHeight?: number | undefined;
+            fontFamilyId?: string | undefined;
+            fontScale?: number | undefined;
+            paddingTop?: number | undefined;
+            paddingRight?: number | undefined;
+            paddingBottom?: number | undefined;
+            paddingLeft?: number | undefined;
+            borderWidth?: number | number[] | undefined;
+            borderStyle?: string | undefined;
+            borderColor?: string | undefined;
+            borderRadius?: string | undefined;
+            background?: {
+                assetUid: string & {
+                    readonly __bypp_flavor?: "AssetUid" | undefined;
+                };
+                objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
+            } | undefined;
+            rotation?: number | undefined;
+            fontWeight?: string | undefined;
+            fontStyle?: string | undefined;
+            marginTop?: number | undefined;
+            marginRight?: number | undefined;
+            marginBottom?: number | undefined;
+            marginLeft?: number | undefined;
+            backgroundColor?: string | undefined;
+            textDecoration?: string | undefined;
+            backgroundRepeat?: boolean | undefined;
+            margin?: number | number[] | undefined;
+            padding?: number | number[] | undefined;
+        } | null | undefined;
+        variableUid?: VariableUid | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        gapX?: number | undefined;
+        gapY?: number | undefined;
+        credit?: {
+            name: string;
+            url?: string | undefined;
+            license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
+        } | undefined;
+        actionsVariablesUids?: VariableUid[] | undefined;
+    } | {
         type: "bar";
         name: string;
         uid: string & {
@@ -14573,71 +14622,6 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
-    } | {
-        type: "pips";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "WidgetUid" | undefined;
-        };
-        max?: number | undefined;
-        icon?: string | undefined;
-        area?: {
-            width: number;
-            height: number;
-        } | null | undefined;
-        position?: {
-            left: number;
-            top: number;
-        } | null | undefined;
-        style?: {
-            color?: string | undefined;
-            justifyContent?: string | undefined;
-            alignItems?: string | undefined;
-            flexDirection?: string | undefined;
-            lineHeight?: number | undefined;
-            fontFamilyId?: string | undefined;
-            fontScale?: number | undefined;
-            paddingTop?: number | undefined;
-            paddingRight?: number | undefined;
-            paddingBottom?: number | undefined;
-            paddingLeft?: number | undefined;
-            borderWidth?: number | number[] | undefined;
-            borderStyle?: string | undefined;
-            borderColor?: string | undefined;
-            borderRadius?: string | undefined;
-            background?: {
-                assetUid: string & {
-                    readonly __bypp_flavor?: "AssetUid" | undefined;
-                };
-                objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-            } | undefined;
-            rotation?: number | undefined;
-            fontWeight?: string | undefined;
-            fontStyle?: string | undefined;
-            marginTop?: number | undefined;
-            marginRight?: number | undefined;
-            marginBottom?: number | undefined;
-            marginLeft?: number | undefined;
-            backgroundColor?: string | undefined;
-            textDecoration?: string | undefined;
-            backgroundRepeat?: boolean | undefined;
-            margin?: number | number[] | undefined;
-            padding?: number | number[] | undefined;
-        } | null | undefined;
-        variableUid?: VariableUid | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        gapX?: number | undefined;
-        gapY?: number | undefined;
-        credit?: {
-            name: string;
-            url?: string | undefined;
-            license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-        } | undefined;
-        actionsVariablesUids?: VariableUid[] | undefined;
-        layout?: "path" | "wrap" | undefined;
-        curve?: number | undefined;
-        startAngle?: number | undefined;
-        closed?: boolean | undefined;
     })[];
     sheets: {
         uid: string & {
@@ -15066,6 +15050,7 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -15077,7 +15062,6 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
     }[];
     image?: {
         originalUrl?: string | undefined;
@@ -15182,7 +15166,7 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
 }, {
     name: string;
     license: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR";
-    version: 32;
+    version: 31;
     format: "bypp";
     exportedAt: string;
     bundleVersion: string;
@@ -17010,6 +16994,67 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
     } | {
+        type: "pips";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "WidgetUid" | undefined;
+        };
+        max?: number | undefined;
+        icon?: string | undefined;
+        area?: {
+            width: number;
+            height: number;
+        } | null | undefined;
+        position?: {
+            left: number;
+            top: number;
+        } | null | undefined;
+        style?: {
+            color?: string | undefined;
+            justifyContent?: string | undefined;
+            alignItems?: string | undefined;
+            flexDirection?: string | undefined;
+            lineHeight?: number | undefined;
+            fontFamilyId?: string | undefined;
+            fontScale?: number | undefined;
+            paddingTop?: number | undefined;
+            paddingRight?: number | undefined;
+            paddingBottom?: number | undefined;
+            paddingLeft?: number | undefined;
+            borderWidth?: number | number[] | undefined;
+            borderStyle?: string | undefined;
+            borderColor?: string | undefined;
+            borderRadius?: string | undefined;
+            background?: {
+                assetUid: string & {
+                    readonly __bypp_flavor?: "AssetUid" | undefined;
+                };
+                objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
+            } | undefined;
+            rotation?: number | undefined;
+            fontWeight?: string | undefined;
+            fontStyle?: string | undefined;
+            marginTop?: number | undefined;
+            marginRight?: number | undefined;
+            marginBottom?: number | undefined;
+            marginLeft?: number | undefined;
+            backgroundColor?: string | undefined;
+            textDecoration?: string | undefined;
+            backgroundRepeat?: boolean | undefined;
+            margin?: number | number[] | undefined;
+            padding?: number | number[] | undefined;
+        } | null | undefined;
+        variableUid?: VariableUid | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        gapX?: number | undefined;
+        gapY?: number | undefined;
+        credit?: {
+            name: string;
+            url?: string | undefined;
+            license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
+        } | undefined;
+        actionsVariablesUids?: VariableUid[] | undefined;
+    } | {
         type: "bar";
         name: string;
         uid: string & {
@@ -17246,71 +17291,6 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
             license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
         } | undefined;
         actionsVariablesUids?: VariableUid[] | undefined;
-    } | {
-        type: "pips";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "WidgetUid" | undefined;
-        };
-        max?: number | undefined;
-        icon?: string | undefined;
-        area?: {
-            width: number;
-            height: number;
-        } | null | undefined;
-        position?: {
-            left: number;
-            top: number;
-        } | null | undefined;
-        style?: {
-            color?: string | undefined;
-            justifyContent?: string | undefined;
-            alignItems?: string | undefined;
-            flexDirection?: string | undefined;
-            lineHeight?: number | undefined;
-            fontFamilyId?: string | undefined;
-            fontScale?: number | undefined;
-            paddingTop?: number | undefined;
-            paddingRight?: number | undefined;
-            paddingBottom?: number | undefined;
-            paddingLeft?: number | undefined;
-            borderWidth?: number | number[] | undefined;
-            borderStyle?: string | undefined;
-            borderColor?: string | undefined;
-            borderRadius?: string | undefined;
-            background?: {
-                assetUid: string & {
-                    readonly __bypp_flavor?: "AssetUid" | undefined;
-                };
-                objectFit?: "fill" | "none" | "cover" | "contain" | "scale-down" | undefined;
-            } | undefined;
-            rotation?: number | undefined;
-            fontWeight?: string | undefined;
-            fontStyle?: string | undefined;
-            marginTop?: number | undefined;
-            marginRight?: number | undefined;
-            marginBottom?: number | undefined;
-            marginLeft?: number | undefined;
-            backgroundColor?: string | undefined;
-            textDecoration?: string | undefined;
-            backgroundRepeat?: boolean | undefined;
-            margin?: number | number[] | undefined;
-            padding?: number | number[] | undefined;
-        } | null | undefined;
-        variableUid?: VariableUid | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        gapX?: number | undefined;
-        gapY?: number | undefined;
-        credit?: {
-            name: string;
-            url?: string | undefined;
-            license?: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR" | undefined;
-        } | undefined;
-        actionsVariablesUids?: VariableUid[] | undefined;
-        layout?: "path" | "wrap" | undefined;
-        curve?: number | undefined;
-        startAngle?: number | undefined;
-        closed?: boolean | undefined;
     })[] | undefined;
     sheets?: {
         uid: string & {
@@ -17817,6 +17797,7 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
                 readonly __bypp_flavor?: "EntityModeUid" | undefined;
             };
         }[] | undefined;
+        activeModes?: EntityModeUid[] | undefined;
         owner?: {
             uid: string & {
                 readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -17828,9 +17809,8 @@ declare const BeyondPaperV32Schema: z.ZodObject<{
             };
             kind: "spawn";
         } | undefined;
-        activeModes?: EntityModeUid[] | undefined;
     }[] | undefined;
 }>;
-type BeyondPaperV32 = z.infer<typeof BeyondPaperV32Schema>;
+type BeyondPaperV31 = z.infer<typeof BeyondPaperV31Schema>;
 
-export { type BeyondPaperV32 as B, BeyondPaperV32Schema as a };
+export { type BeyondPaperV31 as B, BeyondPaperV31Schema as a };

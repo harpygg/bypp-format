@@ -138,6 +138,7 @@ describe("versioned examples", () => {
     { field: "refresh", since: 37, on: "variables" },
     { field: "categories", since: 38, on: "datasets" },
     { field: "categoryByDataset", since: 38, on: "variables" },
+    { field: "activeModes", since: 39, on: "entities" },
   ];
 
   it.each(DERIVED)("v%i carries no field newer than itself", (version) => {

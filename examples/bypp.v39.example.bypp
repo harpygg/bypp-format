@@ -1,5 +1,5 @@
 {
-  "version": 36,
+  "version": 39,
   "format": "bypp",
   "name": "Shattered Reach [D&D 2024]",
   "exportedAt": "2026-07-22T10:43:17.949Z",
@@ -240,8 +240,27 @@
           "log": "<p>Took <span data-variable=\"system-action-result-dmg\">$Result</span> damage (<span data-variable=\"system-action-roll-dmg\">$Roll</span>) after <span data-variable=\"system-action-roll-atk\">$Roll</span>.</p>"
         }
       ],
-      "modes": [],
-      "type": "character"
+      "modes": [
+        {
+          "uid": "olwen-veiled",
+          "label": {
+            "en": "Veiled",
+            "fr": "Voilée"
+          },
+          "icon": "eye-slash",
+          "arrival": "off",
+          "updates": [
+            {
+              "variableUid": "nl12DLRs3aJ1lB6Y2yv1",
+              "formula": "<p><span data-variable=\"nl12DLRs3aJ1lB6Y2yv1\" data-variable-scope=\"own\">$Dexterity</span> + 2</p>"
+            }
+          ]
+        }
+      ],
+      "type": "character",
+      "activeModes": [
+        "olwen-veiled"
+      ]
     },
     {
       "uid": "36szNG9RdIFpwt05IH2N",
@@ -925,6 +944,28 @@
       "laneWidgetUids": [
         "widget-hp-lane",
         "widget-hp-temp"
+      ],
+      "categories": [
+        {
+          "uid": "heart",
+          "name": "Vitals",
+          "icon": "heart"
+        },
+        {
+          "uid": "hand-fist",
+          "name": "Ability scores",
+          "icon": "hand-fist"
+        },
+        {
+          "uid": "sword",
+          "name": "Weapons",
+          "icon": "sword"
+        },
+        {
+          "uid": "shield",
+          "name": "Saving throws",
+          "icon": "shield"
+        }
       ]
     },
     {
@@ -936,7 +977,15 @@
       ],
       "targetTagsGroup": "some",
       "targetsSubtypes": [],
-      "icon": "fist"
+      "icon": "fist",
+      "onlyIf": [
+        {
+          "variableUid": "rj7ANYqyqPR4y3M0RHnS",
+          "values": [
+            "j7EkURaH5HkI6OE684XD"
+          ]
+        }
+      ]
     }
   ],
   "variables": [
@@ -1182,7 +1231,6 @@
       },
       "type": "number",
       "defaultValue": 10,
-      "icon": "heart",
       "maxVariable": "A6U9faRjhawqbvXQfNej",
       "gameDisplay": {
         "color": "#c62828",
@@ -1200,6 +1248,9 @@
           "kind": "value",
           "place": "main"
         }
+      },
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "heart"
       }
     },
     {
@@ -1229,7 +1280,9 @@
       },
       "type": "number",
       "defaultValue": 10,
-      "icon": "hand-fist"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "hand-fist"
+      }
     },
     {
       "uid": "BFJF5hXMD6wBeUxJLNUW",
@@ -1242,7 +1295,9 @@
         "en": "Weapon 2 (name)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "1P7hSxbSskHGXT5TB0d9",
@@ -1255,7 +1310,9 @@
         "en": "Weapon 1 (bonus)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "0FUQZyTXyJLhI2YnKXsp",
@@ -1429,7 +1486,9 @@
       },
       "type": "number",
       "defaultValue": 10,
-      "icon": "hand-fist"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "hand-fist"
+      }
     },
     {
       "uid": "04vuxqyy2bG4udQVwRAw",
@@ -1444,7 +1503,9 @@
       },
       "type": "number",
       "defaultValue": 10,
-      "icon": "hand-fist"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "hand-fist"
+      }
     },
     {
       "uid": "rj7ANYqyqPR4y3M0RHnS",
@@ -1479,7 +1540,9 @@
       },
       "type": "number",
       "defaultValue": 10,
-      "icon": "hand-fist"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "hand-fist"
+      }
     },
     {
       "uid": "LJSKOaSsHkfnF9vUsOTU",
@@ -1531,7 +1594,9 @@
       },
       "type": "number",
       "defaultValue": 10,
-      "icon": "hand-fist"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "hand-fist"
+      }
     },
     {
       "uid": "Yl0t5DgflBpPGdxk5tJT",
@@ -1577,7 +1642,9 @@
       },
       "type": "number",
       "defaultValue": 10,
-      "icon": "heart"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "heart"
+      }
     },
     {
       "uid": "ElU1hkuUgdsQzp9tmdQB",
@@ -1590,7 +1657,9 @@
         "en": "Weapon Proficiencies"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "hwPS7lbUYOsSv8KKNfPg",
@@ -1605,7 +1674,9 @@
       },
       "type": "boolean",
       "defaultValue": false,
-      "icon": "shield"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "shield"
+      }
     },
     {
       "uid": "11st8AJbF7Kb1AOtY5wf",
@@ -1638,7 +1709,9 @@
         "en": "Weapon 1 (damage)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "AudSdODZVhENNIykIga1",
@@ -1731,7 +1804,9 @@
         "en": "Weapon 1 (notes)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "A6U9faRjhawqbvXQfNej",
@@ -1746,7 +1821,9 @@
       },
       "type": "number",
       "defaultValue": 10,
-      "icon": "heart"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "heart"
+      }
     },
     {
       "uid": "o2kThRNm9lol5G1fPb40",
@@ -1775,7 +1852,9 @@
       },
       "type": "number",
       "defaultValue": 10,
-      "icon": "hand-fist"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "hand-fist"
+      }
     },
     {
       "uid": "MhtcM0nTPwqjYxxWNQit",
@@ -1914,7 +1993,9 @@
       },
       "type": "boolean",
       "defaultValue": false,
-      "icon": "shield"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "shield"
+      }
     },
     {
       "uid": "nRBRwxQzuOUQzvw2IZfw",
@@ -1927,7 +2008,9 @@
         "en": "Weapon 1 (name)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "8OA7YlB22BrDGJCnj2hl",
@@ -2027,7 +2110,9 @@
       },
       "type": "number",
       "defaultValue": 0,
-      "icon": "heart"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "heart"
+      }
     },
     {
       "uid": "eNSG6IgiY0Vx8lGfZ5GM",
@@ -2102,7 +2187,9 @@
       },
       "type": "boolean",
       "defaultValue": false,
-      "icon": "shield"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "shield"
+      }
     },
     {
       "uid": "YBPwCWw2GyBOOkjnmBQS",
@@ -2173,7 +2260,9 @@
       },
       "type": "boolean",
       "defaultValue": false,
-      "icon": "shield"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "shield"
+      }
     },
     {
       "uid": "kEn0BCicmYs1euKaHXYq",
@@ -2231,7 +2320,9 @@
       },
       "type": "boolean",
       "defaultValue": false,
-      "icon": "shield"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "shield"
+      }
     },
     {
       "uid": "OSkj42vrIstXiThlY3eb",
@@ -2246,7 +2337,9 @@
       },
       "type": "boolean",
       "defaultValue": false,
-      "icon": "shield"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "shield"
+      }
     },
     {
       "uid": "ctJoYszcDzDMhKcheBkO",
@@ -2274,7 +2367,9 @@
         "en": "Weapon 6 (notes)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "2K5M43INr2uiCWaIJNl6",
@@ -2287,7 +2382,9 @@
         "en": "Weapon 2 (damage)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "2oa6NDxl11R5QTBTQtaD",
@@ -2300,7 +2397,9 @@
         "en": "Weapon 5 (damage)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "3LHNJJqt0VX9ZWibUuCg",
@@ -2547,7 +2646,9 @@
         "en": "Weapon 4 (notes)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "AmT9mzROklUoLyYq17UA",
@@ -2573,7 +2674,9 @@
         "en": "Weapon 3 (damage)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "CCrcA8uF07Z8cJiDrglL",
@@ -2813,7 +2916,9 @@
         "en": "Weapon 3 (notes)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "KRG7foyxyWgLx3MC3GZ7",
@@ -2852,7 +2957,9 @@
         "en": "Weapon 2 (bonus)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "Lk7eZ8Oh97eEgcgJkEpg",
@@ -2926,7 +3033,9 @@
         "en": "Weapon 3 (name)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "Nh1xZSntP39atjsLG02o",
@@ -2939,7 +3048,9 @@
         "en": "Weapon 6 (damage)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "NybJzAyzaPmMuU35YsHS",
@@ -2954,7 +3065,9 @@
       },
       "type": "number",
       "defaultValue": 30,
-      "icon": "heart"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "heart"
+      }
     },
     {
       "uid": "reaction-per-round",
@@ -2970,7 +3083,8 @@
       "type": "number",
       "defaultValue": 1,
       "min": 0,
-      "max": 1
+      "max": 1,
+      "refresh": "fill"
     },
     {
       "uid": "Okv3S1uPAvSwtH0eFuuM",
@@ -2983,7 +3097,9 @@
         "en": "Weapon 2 (notes)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "OsyIeOd611Ek3HqGfIP2",
@@ -2996,7 +3112,9 @@
         "en": "Weapon 4 (damage)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "Pdve15mL6rrvsiFBddrT",
@@ -3179,7 +3297,9 @@
         "en": "Weapon 5 (bonus)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "TnvtbzZASMQDALM0gLKN",
@@ -3236,7 +3356,9 @@
         "en": "Weapon 5 (notes)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "WNycODVqJyQ9WmAT2god",
@@ -3249,7 +3371,9 @@
         "en": "Weapon 4 (name)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "XGhMoqEYlOw0avT58RNP",
@@ -3324,7 +3448,9 @@
       },
       "type": "formula",
       "formula": "<p><span class=\"mceNonEditable\" data-variable=\"6Db2v59dLYgrKQhX8xW5\">$Dexterité (mod)</span> </p>",
-      "icon": "heart"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "heart"
+      }
     },
     {
       "uid": "ZXdtJv0yc9SVlKyg1Bnt",
@@ -3558,7 +3684,9 @@
         "en": "Weapon 3 (bonus)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "jGPIJvvQXWcu9wrgp6Uh",
@@ -3571,7 +3699,9 @@
         "en": "Weapon 5 (name)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "jnVtU4SvClym6t0MkO2M",
@@ -3675,7 +3805,9 @@
         "en": "Weapon 4 (bonus)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "niXHqgJct6Bqh1XVEXnt",
@@ -3778,7 +3910,9 @@
         "en": "Weapon 6 (bonus)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "sr6F4tWmSUEq24Me9O7f",
@@ -4074,7 +4208,9 @@
         "en": "Weapon 6 (name)"
       },
       "type": "text",
-      "icon": "sword"
+      "categoryByDataset": {
+        "IWNSh0lQb3fyqUgW1R9X": "sword"
+      }
     },
     {
       "uid": "var0-roll-hurt-0001",

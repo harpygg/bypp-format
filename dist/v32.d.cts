@@ -1,5 +1,5 @@
 export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-C15G1bIt.cjs';
-export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v32.schema-QXb49BjL.cjs';
+export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v32.schema-DWSQs9tS.cjs';
 export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-BH2yCi0G.cjs';
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-BOHnpUur.cjs';
 export { C as Credit, a as CreditSchema, W as WithCreditSchema } from './with-credit.v1.schema-C6nr9B3h.cjs';
@@ -9,7 +9,7 @@ export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as Actio
 export { C as ChoiceOption, c as ChoiceOptionSchema, d as ChoiceVariable, e as ChoiceVariableSchema, b as DataTableColumn, o as DataTableSchema, E as EntityLookupVariable, q as EntityRefVariable, R as RollVariable, v as RollVariableSchema } from './data-table.v4.schema-pKbQin0R.cjs';
 export { E as EntitySpawnRefVariable, a as EntitySpawnRefVariableSchema } from './variable.v12.schema-D5FNuXIA.cjs';
 export { a as DatasetSchema, V as Variable, c as VariableSchema } from './dataset.v4.schema-pqxr7DMd.cjs';
-export { o as Entity, E as EntityAction, e as EntityActionSchema, h as EntityMode, i as EntityModeSchema, p as EntitySchema, j as EntityShortcut, a as EntityShortcutRow, k as EntityShortcutRowSchema, l as EntityShortcutSchema, m as EntitySpawn, n as EntitySpawnSchema, I as ItemKind, t as ItemKindSchema, v as ShortcutActionFrom, w as ShortcutActionFromSchema, x as SpawnOwner, y as SpawnOwnerSchema, S as StackOrderEntry, z as StackOrderEntrySchema, D as SystemVariableUid, F as SystemVariableUidSchema } from './entity-action.v3.schema-67r4tEej.cjs';
+export { o as Entity, E as EntityAction, e as EntityActionSchema, h as EntityMode, i as EntityModeSchema, p as EntitySchema, j as EntityShortcut, a as EntityShortcutRow, k as EntityShortcutRowSchema, l as EntityShortcutSchema, m as EntitySpawn, n as EntitySpawnSchema, I as ItemKind, t as ItemKindSchema, v as ShortcutActionFrom, w as ShortcutActionFromSchema, x as SpawnOwner, y as SpawnOwnerSchema, S as StackOrderEntry, z as StackOrderEntrySchema, D as SystemVariableUid, F as SystemVariableUidSchema } from './entity-action.v3.schema-N3uON1xt.cjs';
 export { S as Sheet, a as SheetSchema, W as WidgetEntityGrid } from './widget.v14.schema-CvIffl5a.cjs';
 export { P as PipsLayout, a as PipsLayoutSchema, c as Widget, W as WidgetPips, b as WidgetPipsSchema, d as WidgetSchema } from './widget.v15.schema-Cj6E2b4p.cjs';
 export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-HEqrZS5O.cjs';

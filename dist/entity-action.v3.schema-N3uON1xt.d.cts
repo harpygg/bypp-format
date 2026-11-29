@@ -1,4 +1,4 @@
-import { a0 as EntitySpawnUid, E as EntityUid, _ as EntityModeUid, V as VariableUid, b as VariableChoiceUid, T as TagUid, a as DatasetUid, S as SheetUid, P as PageUid, A as AssetUid, a2 as EntitySubtypeUid, aI as EntityActionUid, c as SceneUid } from './scene.v2.schema-C15G1bIt.js';
+import { a0 as EntitySpawnUid, E as EntityUid, _ as EntityModeUid, V as VariableUid, b as VariableChoiceUid, T as TagUid, a as DatasetUid, S as SheetUid, P as PageUid, A as AssetUid, a2 as EntitySubtypeUid, aI as EntityActionUid, c as SceneUid } from './scene.v2.schema-C15G1bIt.cjs';
 import { z } from 'zod';
 
 declare const SpawnOwnerV2Schema: z.ZodDiscriminatedUnion<"kind", [z.ZodObject<{
@@ -98,6 +98,7 @@ declare const EntitySpawnV2Schema: z.ZodObject<{
             readonly __bypp_flavor?: "EntityModeUid" | undefined;
         };
     }[] | undefined;
+    activeModes?: EntityModeUid[] | undefined;
     owner?: {
         uid: string & {
             readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -109,7 +110,6 @@ declare const EntitySpawnV2Schema: z.ZodObject<{
         };
         kind: "spawn";
     } | undefined;
-    activeModes?: EntityModeUid[] | undefined;
 }, {
     uid: string & {
         readonly __bypp_flavor?: "EntitySpawnUid" | undefined;
@@ -127,6 +127,7 @@ declare const EntitySpawnV2Schema: z.ZodObject<{
             readonly __bypp_flavor?: "EntityModeUid" | undefined;
         };
     }[] | undefined;
+    activeModes?: EntityModeUid[] | undefined;
     owner?: {
         uid: string & {
             readonly __bypp_flavor?: "EntityUid" | undefined;
@@ -138,7 +139,6 @@ declare const EntitySpawnV2Schema: z.ZodObject<{
         };
         kind: "spawn";
     } | undefined;
-    activeModes?: EntityModeUid[] | undefined;
 }>;
 type EntitySpawnV2 = z.infer<typeof EntitySpawnV2Schema>;
 
