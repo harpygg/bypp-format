@@ -21,6 +21,8 @@ export type EntityUid = Flavor<"EntityUid">;
 export type PageUid = Flavor<"PageUid">;
 export type ChunkUid = Flavor<"ChunkUid">;
 export type DatasetUid = Flavor<"DatasetUid">;
+/** One of a dataset's categories (v38), unique within its dataset. */
+export type DatasetCategoryUid = Flavor<"DatasetCategoryUid">;
 export type VariableUid = Flavor<"VariableUid">;
 export type WidgetUid = Flavor<"WidgetUid">;
 export type RandomTableUid = Flavor<"RandomTableUid">;
@@ -89,4 +91,6 @@ export const EntitySubtypeUidSchema =
   z.string() as unknown as z.ZodType<EntitySubtypeUid>;
 export const EntityModeUidSchema =
   z.string() as unknown as z.ZodType<EntityModeUid>;
+export const DatasetCategoryUidSchema =
+  z.string() as unknown as z.ZodType<DatasetCategoryUid>;
 export const ArtistUidSchema = z.string() as unknown as z.ZodType<ArtistUid>;

@@ -32,6 +32,7 @@ export default defineConfig({
     "src/v35.ts",
     "src/v36.ts",
     "src/v37.ts",
+    "src/v38.ts",
     "src/icons.ts",
   ],
   format: ["esm", "cjs"],

@@ -166,6 +166,10 @@ export {
   BeyondPaperV37Schema,
   type BeyondPaperV37,
 } from "./schemas/bypp.v37.schema";
+export {
+  BeyondPaperV38Schema,
+  type BeyondPaperV38,
+} from "./schemas/bypp.v38.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1292,6 +1296,46 @@ export {
   type VariableV15,
   type NumberVariableV15,
 } from "./models/variable.v15.schema";
+
+// v38: a dataset's categories; a variable ranked by dataset, its icon gone.
+export {
+  DatasetV7Schema,
+  DatasetCategoryV7Schema,
+  type DatasetV7,
+  type DatasetCategoryV7,
+} from "./models/dataset.v7.schema";
+export {
+  VariableV16Schema,
+  CategoryByDatasetV16Schema,
+  NumberVariableV16Schema,
+  TextVariableV16Schema,
+  BooleanVariableV16Schema,
+  ChoiceVariableV16Schema,
+  FormulaVariableV16Schema,
+  RollVariableV16Schema,
+  DataTableRefVariableV16Schema,
+  DataTableLookupVariableV16Schema,
+  ImageVariableV16Schema,
+  DataTableDirectLookupVariableV16Schema,
+  EntityRefVariableV16Schema,
+  EntityLookupVariableV16Schema,
+  EntitySpawnRefVariableV16Schema,
+  type VariableV16,
+  type CategoryByDatasetV16,
+  type NumberVariableV16,
+  type TextVariableV16,
+  type BooleanVariableV16,
+  type ChoiceVariableV16,
+  type FormulaVariableV16,
+  type RollVariableV16,
+  type DataTableRefVariableV16,
+  type DataTableLookupVariableV16,
+  type ImageVariableV16,
+  type DataTableDirectLookupVariableV16,
+  type EntityRefVariableV16,
+  type EntityLookupVariableV16,
+  type EntitySpawnRefVariableV16,
+} from "./models/variable.v16.schema";
 export {
   SceneMapV5Schema,
   CustomImageSceneMapV5Schema,
@@ -1408,13 +1452,17 @@ export {
   type ChunkHeadingLevelV1 as ChunkHeadingLevel,
 } from "./models/chunk.v1.schema";
 
-// Current dataset aliases point at v6 — v6 adds `onlyIf`.
+// Current dataset aliases point at v7 — v7 adds `categories`.
 export {
-  DatasetV6Schema as DatasetSchema,
   DatasetConditionV6Schema as DatasetConditionSchema,
-  type DatasetV6 as Dataset,
   type DatasetConditionV6 as DatasetCondition,
 } from "./models/dataset.v6.schema";
+export {
+  DatasetV7Schema as DatasetSchema,
+  DatasetCategoryV7Schema as DatasetCategorySchema,
+  type DatasetV7 as Dataset,
+  type DatasetCategoryV7 as DatasetCategory,
+} from "./models/dataset.v7.schema";
 export { DatasetTargetV2Schema as DatasetTargetSchema } from "./models/dataset.v2.schema";
 
 // v15 dropped the `font` object for a bare `fontFamily`, so there is no
@@ -1577,23 +1625,46 @@ export {
 // `dataTableDirectLookup` are carried forward by that fork, not undone.)
 // v36: a number, a formula and an entity spawn ref carry `gameDisplay`.
 // v37: a number carries `refresh`.
+// v38: every variant loses `icon` and carries `categoryByDataset`.
 export {
-  VariableV15Schema as VariableSchema,
-  NumberVariableV15Schema as NumberVariableSchema,
-  type VariableV15 as Variable,
-  type NumberVariableV15 as NumberVariable,
-} from "./models/variable.v15.schema";
+  VariableV16Schema as VariableSchema,
+  CategoryByDatasetV16Schema as CategoryByDatasetSchema,
+  NumberVariableV16Schema as NumberVariableSchema,
+  FormulaVariableV16Schema as FormulaVariableSchema,
+  EntitySpawnRefVariableV16Schema as EntitySpawnRefVariableSchema,
+  TextVariableV16Schema as TextVariableSchema,
+  BooleanVariableV16Schema as BooleanVariableSchema,
+  ChoiceVariableV16Schema as ChoiceVariableSchema,
+  RollVariableV16Schema as RollVariableSchema,
+  DataTableRefVariableV16Schema as DataTableRefVariableSchema,
+  DataTableLookupVariableV16Schema as DataTableLookupVariableSchema,
+  ImageVariableV16Schema as ImageVariableSchema,
+  DataTableDirectLookupVariableV16Schema as DataTableDirectLookupVariableSchema,
+  EntityRefVariableV16Schema as EntityRefVariableSchema,
+  EntityLookupVariableV16Schema as EntityLookupVariableSchema,
+  type VariableV16 as Variable,
+  type CategoryByDatasetV16 as CategoryByDataset,
+  type NumberVariableV16 as NumberVariable,
+  type FormulaVariableV16 as FormulaVariable,
+  type EntitySpawnRefVariableV16 as EntitySpawnRefVariable,
+  type TextVariableV16 as TextVariable,
+  type BooleanVariableV16 as BooleanVariable,
+  type ChoiceVariableV16 as ChoiceVariable,
+  type RollVariableV16 as RollVariable,
+  type DataTableRefVariableV16 as DataTableRefVariable,
+  type DataTableLookupVariableV16 as DataTableLookupVariable,
+  type ImageVariableV16 as ImageVariable,
+  type DataTableDirectLookupVariableV16 as DataTableDirectLookupVariable,
+  type EntityRefVariableV16 as EntityRefVariable,
+  type EntityLookupVariableV16 as EntityLookupVariable,
+} from "./models/variable.v16.schema";
 export {
-  FormulaVariableV14Schema as FormulaVariableSchema,
   FormulaGameDisplayV14Schema as FormulaGameDisplaySchema,
-  EntitySpawnRefVariableV14Schema as EntitySpawnRefVariableSchema,
   NumberGameDisplayV14Schema as NumberGameDisplaySchema,
   SpawnRefGameDisplayV14Schema as SpawnRefGameDisplaySchema,
   GameDisplayShapeV14Schema as GameDisplayShapeSchema,
   GameDisplayPortraitV14Schema as GameDisplayPortraitSchema,
-  type FormulaVariableV14 as FormulaVariable,
   type FormulaGameDisplayV14 as FormulaGameDisplay,
-  type EntitySpawnRefVariableV14 as EntitySpawnRefVariable,
   type NumberGameDisplayV14 as NumberGameDisplay,
   type SpawnRefGameDisplayV14 as SpawnRefGameDisplay,
   type GameDisplayShapeV14 as GameDisplayShape,
@@ -1609,27 +1680,7 @@ export {
 } from "./models/entity-spawn.v3.schema";
 export {
   ChoiceOptionV27Schema as ChoiceOptionSchema,
-  TextVariableV11Schema as TextVariableSchema,
-  BooleanVariableV11Schema as BooleanVariableSchema,
-  ChoiceVariableV11Schema as ChoiceVariableSchema,
-  RollVariableV11Schema as RollVariableSchema,
-  DataTableRefVariableV11Schema as DataTableRefVariableSchema,
-  DataTableLookupVariableV11Schema as DataTableLookupVariableSchema,
-  ImageVariableV11Schema as ImageVariableSchema,
-  DataTableDirectLookupVariableV11Schema as DataTableDirectLookupVariableSchema,
-  EntityRefVariableV11Schema as EntityRefVariableSchema,
-  EntityLookupVariableV11Schema as EntityLookupVariableSchema,
   type ChoiceOptionV27 as ChoiceOption,
-  type TextVariableV11 as TextVariable,
-  type BooleanVariableV11 as BooleanVariable,
-  type ChoiceVariableV11 as ChoiceVariable,
-  type RollVariableV11 as RollVariable,
-  type DataTableRefVariableV11 as DataTableRefVariable,
-  type DataTableLookupVariableV11 as DataTableLookupVariable,
-  type ImageVariableV11 as ImageVariable,
-  type DataTableDirectLookupVariableV11 as DataTableDirectLookupVariable,
-  type EntityRefVariableV11 as EntityRefVariable,
-  type EntityLookupVariableV11 as EntityLookupVariable,
 } from "./models/variable.v11.schema";
 export {
   ActionSectionsV26Schema as ActionSectionsSchema,
@@ -1901,11 +1952,12 @@ export type { ChunkBaseV2 as ByppChunkBase } from "./models/chunk.v2.schema";
 export type { ChunkTextV11 as ByppChunkText } from "./models/chunk.v11.schema";
 export type { ChunkGalleryV2 as ByppChunkGallery } from "./models/chunk.v2.schema";
 export type { ChunkRandomV2 as ByppChunkRandom } from "./models/chunk.v2.schema";
-export type { DatasetV6 as ByppDataset } from "./models/dataset.v6.schema";
+export type { DatasetV7 as ByppDataset } from "./models/dataset.v7.schema";
+export type { DatasetCategoryV7 as ByppDatasetCategory } from "./models/dataset.v7.schema";
 export type { DatasetConditionV6 as ByppDatasetCondition } from "./models/dataset.v6.schema";
-export type { VariableV15 as ByppVariable } from "./models/variable.v15.schema";
-export type { NumberVariableV15 as ByppNumberVariable } from "./models/variable.v15.schema";
-export type { EntitySpawnRefVariableV14 as ByppEntitySpawnRefVariable } from "./models/variable.v14.schema";
+export type { VariableV16 as ByppVariable } from "./models/variable.v16.schema";
+export type { NumberVariableV16 as ByppNumberVariable } from "./models/variable.v16.schema";
+export type { EntitySpawnRefVariableV16 as ByppEntitySpawnRefVariable } from "./models/variable.v16.schema";
 export type { NumberGameDisplayV14 as ByppNumberGameDisplay } from "./models/variable.v14.schema";
 export type { SpawnRefGameDisplayV14 as ByppSpawnRefGameDisplay } from "./models/variable.v14.schema";
 export type { VariableBaseV8 as ByppVariableBase } from "./models/variable.v8.schema";
@@ -1928,8 +1980,8 @@ export type { SheetV9 as ByppSheet } from "./models/sheet.v9.schema";
 export type { DataTableV4 as ByppDataTable } from "./models/data-table.v4.schema";
 export type { DataTableColumnV4 as ByppDataTableColumn } from "./models/data-table.v4.schema";
 export type { DataTableRowV2 as ByppDataTableRow } from "./models/data-table.v2.schema";
-export type { DataTableRefVariableV11 as ByppDataTableRefVariable } from "./models/variable.v11.schema";
-export type { DataTableLookupVariableV11 as ByppDataTableLookupVariable } from "./models/variable.v11.schema";
+export type { DataTableRefVariableV16 as ByppDataTableRefVariable } from "./models/variable.v16.schema";
+export type { DataTableLookupVariableV16 as ByppDataTableLookupVariable } from "./models/variable.v16.schema";
 export type { CreditV1 as ByppCredit } from "./mixins/with-credit.v1.schema";
 export type { BundleImageV15 as ByppBundleImage } from "./models/bundle-image.v15.schema";
 export type { ArtistV33 as ByppArtist } from "./models/artist.v33.schema";

@@ -1,11 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { BeyondPaperSchema, type BeyondPaper } from "./bypp.schema";
 import { BeyondPaperV32Schema } from "./schemas/bypp.v32.schema";
+import { BeyondPaperV37Schema } from "./schemas/bypp.v37.schema";
 import { isByppIconName } from "./icons";
 
 describe("BeyondPaperSchema", () => {
   const validMinimal: BeyondPaper = {
-    version: 37,
+    version: 38,
     format: "bypp",
     name: "Test Bundle",
     exportedAt: "2026-03-22T12:00:00.000Z",
@@ -39,7 +40,7 @@ describe("BeyondPaperSchema", () => {
 
   it("parses a bundle that omits every content array", () => {
     const result = BeyondPaperSchema.safeParse({
-      version: 37,
+      version: 38,
       format: "bypp",
       name: "Empty Bundle",
       exportedAt: "2026-03-22T12:00:00.000Z",
@@ -842,11 +843,12 @@ describe("BeyondPaperSchema", () => {
     expect(result.success).toBe(false);
   });
 
-  // ─── v16 variable icon ────────────────────────────────────────────────
+  // ─── v16 variable icon, until v37 (v38 groups by dataset category) ────
 
   it("parses a variable that names an icon, on every kind of variant (v16)", () => {
-    const result = BeyondPaperSchema.safeParse({
+    const result = BeyondPaperV37Schema.safeParse({
       ...validMinimal,
+      version: 37,
       variables: [
         {
           uid: "v-1",
@@ -890,8 +892,9 @@ describe("BeyondPaperSchema", () => {
   });
 
   it("lets variables share an icon — that is the grouping key (v16)", () => {
-    const result = BeyondPaperSchema.safeParse({
+    const result = BeyondPaperV37Schema.safeParse({
       ...validMinimal,
+      version: 37,
       variables: [
         {
           uid: "v-1",
@@ -927,8 +930,9 @@ describe("BeyondPaperSchema", () => {
   });
 
   it("rejects a variable whose icon is not a string (v16)", () => {
-    const result = BeyondPaperSchema.safeParse({
+    const result = BeyondPaperV37Schema.safeParse({
       ...validMinimal,
+      version: 37,
       variables: [
         {
           uid: "v-1",

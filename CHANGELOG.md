@@ -9,6 +9,61 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v38 — 2026-11
+
+### Added
+
+- **A sheet's categories travel.** A dataset
+  (`src/models/dataset.v7.schema.ts`) may carry
+  `categories: [{ uid, name, icon }]`, the named groups its variables are
+  ranked in, in the order they show: Character's « Saving throws », « Ability
+  checks », « Skills ». A category's `uid` is unique within its dataset;
+  `icon` is a loose string, like every icon of the format. Absent or empty:
+  the dataset ranks nothing.
+
+- **A variable says where each dataset ranks it.** Every variable variant
+  (`src/models/variable.v16.schema.ts`) may carry
+  `categoryByDataset: { [datasetUid]: categoryUid }`. A variable shared by two
+  datasets may sit in a different category in each. A dataset it is not in,
+  or a category its dataset does not have, ranks nothing: the variable shows
+  uncategorised there.
+
+### Removed
+
+- **A variable's `icon`.** Up to v37 it was also the variable's group: two
+  variables with the same icon were one category, nameless, the same in
+  every dataset. An action keeps its own look in `visual`.
+
+  Why: an author could not name a group (« Saving throws »), nor rank a
+  shared variable differently in two sheets.
+
+### Migrations
+
+- **v37 → v38**: non-lossy for every variable in a dataset. Each icon the
+  variables of a dataset share becomes one of its categories, in the order
+  the variables first show it, its uid the icon itself, its name the icon's
+  made readable (« shield-halved » → « Shield halved »). Each variable is
+  ranked in the category of its icon in every dataset it is in, and loses
+  `icon`. A variable in no dataset loses its icon with nowhere to keep it.
+- **v38 → v37**: lossy. Each variable takes the icon of its category in the
+  first of its datasets that ranks it; categories' names, and a variable
+  ranked differently by two datasets, are lost. Datasets lose `categories`.
+
+### Package
+
+- New frozen entry point `bypp-format/v38`.
+- The package root's `Dataset` (and `ByppDataset`) points at `DatasetV7`;
+  `DatasetV7Schema`, `DatasetCategoryV7Schema` and their types are exported,
+  with the new aliases `DatasetCategory`, `DatasetCategorySchema` (and
+  `ByppDatasetCategory`).
+- `Variable` and every variant alias (`NumberVariable`, `ChoiceVariable`,
+  `RollVariable`, `FormulaVariable`, `EntitySpawnRefVariable`…, and their
+  `Bypp*` names) point at the v16 variants, with `CategoryByDataset` and
+  `CategoryByDatasetSchema`.
+- The source example is now `examples/bypp.v38.example.bypp`; its Character
+  sheet ranks its variables in « Vitals », « Ability scores », « Weapons » and
+  « Saving throws ». `bypp.v35.example.bypp` leaves the shipped window.
+
 ## Format v37 — 2026-11
 
 ### Added
