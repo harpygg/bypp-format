@@ -941,10 +941,6 @@
       "targetTagsGroup": "some",
       "targetsSubtypes": [],
       "icon": "scroll",
-      "laneWidgetUids": [
-        "widget-hp-lane",
-        "widget-hp-temp"
-      ],
       "categories": [
         {
           "uid": "heart",
@@ -4261,40 +4257,6 @@
       "maxVariable": "A6U9faRjhawqbvXQfNej",
       "barColor": "#c62828",
       "showValue": true
-    },
-    {
-      "uid": "widget-hp-lane",
-      "name": "Hit Points",
-      "area": {
-        "width": 240,
-        "height": 32
-      },
-      "variableUid": "v1OSJdasGRBfMV3oxgj2",
-      "type": "bar",
-      "maxVariable": "A6U9faRjhawqbvXQfNej",
-      "barColor": "#c62828",
-      "showValue": true,
-      "lane": {
-        "index": 0,
-        "weight": 0,
-        "audience": "all"
-      }
-    },
-    {
-      "uid": "widget-hp-temp",
-      "name": "Temporary Hit Points",
-      "area": {
-        "width": 64,
-        "height": 64
-      },
-      "variableUid": "MqJlCigqTdgt34gIliuL",
-      "type": "bigNumber",
-      "unit": "hp",
-      "lane": {
-        "index": 1,
-        "weight": 0,
-        "audience": "controller"
-      }
     }
   ],
   "sheets": [

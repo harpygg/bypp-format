@@ -9,6 +9,60 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v40 — 2026-11
+
+### Added
+
+- **What a bundle shows in play: its attributes sets.** A new
+  `attributesSets[]` (`src/models/attributes-set.v40.schema.ts`), apart from
+  its datasets. A set is aimed exactly as a dataset (`targets`,
+  `targetsSubtypes`, `targetTagsGroup`, `onlyIf`), has its own `lanes` (a
+  `uid` and a `weight` each; every set's lanes show together, lightest
+  first, never shared) and lists the widgets it shows (`widgetUids`): the
+  preset's « Combat », HP as a bar on its lane and AC on the round
+  portrait's top-left arc. A reader shows nothing of a widget whose
+  attribute the entity lacks.
+
+- **A widget's `slot`.** Every widget variant (`src/models/widget.v18.schema.ts`)
+  may carry `slot`, where it shows in play: on one of its set's lanes
+  (`laneUid`), on the round portrait (`place`: its band `main`, or an arc),
+  under a present's square in the strip, or by the token (`visibility`:
+  `always` or `hover`); with its `weight` among everything in the same slot
+  and its `audience`. `kind` is a loose string: a reader skips what it does
+  not know.
+
+### Removed
+
+- **A dataset's lanes** (v36): `datasets[].laneWidgetUids`, and `lane` on
+  every widget. What shows in play is now an attributes set's.
+
+  Why: a lane on a dataset could not be set by a world that links the
+  bundle, and mixed every dataset's widgets in one row.
+
+### Migrations
+
+- **v39 → v40**: lossy, on purpose, for a dataset's lanes only. They lived
+  barely a day before v40 and no document is known to use them: their
+  widgets are dropped, not turned into a set. Every other widget loses a
+  stray `lane`; datasets lose `laneWidgetUids`. No set is synthesized.
+- **v40 → v39**: lossy. Every attributes set goes, with the widgets it
+  lists; every other widget loses `slot`.
+
+### Package
+
+- New frozen entry point `bypp-format/v40`, with `AttributesSetSchema`,
+  `AttributesSetLaneSchema`, `WidgetSlotSchema` and their types.
+- The package root's `Widget`, `WidgetSchema`, `WidgetPips`, `ByppWidget`
+  point at v18; `Dataset`, `DatasetSchema`, `ByppDataset` at v8. New
+  aliases `AttributesSet`, `AttributesSetSchema`, `AttributesSetLane`,
+  `WidgetSlot`, `WidgetSlotSchema`, `ByppAttributesSet`, `ByppWidgetSlot`.
+  `WidgetLane`, `WidgetLaneSchema` and `ByppWidgetLane` are gone from the
+  root (`WidgetLaneV17` stays, for readers pinned to v39).
+- The source example is now `examples/bypp.v40.example.bypp`: its Character
+  sheet's lane widgets moved to a « Combat » set, AC added on the
+  portrait's top-left arc. `bypp.v37.example.bypp` leaves the shipped
+  window.
+
 ## Format v39 — 2026-11
 
 ### Added

@@ -45,6 +45,10 @@ export type EntitySpawnUid = Flavor<"EntitySpawnUid">;
 export type EntitySubtypeUid = Flavor<"EntitySubtypeUid">;
 export type EntityModeUid = Flavor<"EntityModeUid">;
 export type ArtistUid = Flavor<"ArtistUid">;
+/** What a world or a bundle shows in play (v40). */
+export type AttributesSetUid = Flavor<"AttributesSetUid">;
+/** One of an attributes set's own lanes (v40), unique within its set. */
+export type AttributesSetLaneUid = Flavor<"AttributesSetLaneUid">;
 
 // ─── Zod schemas for branded UIDs ───────────────────────────────────
 // At runtime these are just z.string(). The `as` cast gives us the
@@ -94,3 +98,7 @@ export const EntityModeUidSchema =
 export const DatasetCategoryUidSchema =
   z.string() as unknown as z.ZodType<DatasetCategoryUid>;
 export const ArtistUidSchema = z.string() as unknown as z.ZodType<ArtistUid>;
+export const AttributesSetUidSchema =
+  z.string() as unknown as z.ZodType<AttributesSetUid>;
+export const AttributesSetLaneUidSchema =
+  z.string() as unknown as z.ZodType<AttributesSetLaneUid>;

@@ -174,6 +174,10 @@ export {
   BeyondPaperV39Schema,
   type BeyondPaperV39,
 } from "./schemas/bypp.v39.schema";
+export {
+  BeyondPaperV40Schema,
+  type BeyondPaperV40,
+} from "./schemas/bypp.v40.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1273,6 +1277,27 @@ export {
   type WidgetActionRollV17,
   type WidgetEntityGridV17,
 } from "./models/widget.v17.schema";
+// v40: what a bundle shows in play, its attributes sets; a widget's `slot`;
+// a dataset without lanes.
+export {
+  AttributesSetV40Schema,
+  AttributesSetLaneV40Schema,
+  type AttributesSetV40,
+  type AttributesSetLaneV40,
+} from "./models/attributes-set.v40.schema";
+export { DatasetV8Schema, type DatasetV8 } from "./models/dataset.v8.schema";
+export {
+  WidgetV18Schema,
+  WidgetSlotV18Schema,
+  WidgetPipsV18Schema,
+  WidgetActionRollV18Schema,
+  WidgetEntityGridV18Schema,
+  type WidgetV18,
+  type WidgetSlotV18,
+  type WidgetPipsV18,
+  type WidgetActionRollV18,
+  type WidgetEntityGridV18,
+} from "./models/widget.v18.schema";
 export {
   VariableV14Schema,
   NumberVariableV14Schema,
@@ -1463,17 +1488,24 @@ export {
   type ChunkHeadingLevelV1 as ChunkHeadingLevel,
 } from "./models/chunk.v1.schema";
 
-// Current dataset aliases point at v7 — v7 adds `categories`.
+// Current dataset aliases point at v8 — v7 adds `categories`, v8 drops
+// `laneWidgetUids`.
 export {
   DatasetConditionV6Schema as DatasetConditionSchema,
   type DatasetConditionV6 as DatasetCondition,
 } from "./models/dataset.v6.schema";
+export { DatasetV8Schema as DatasetSchema, type DatasetV8 as Dataset } from "./models/dataset.v8.schema";
 export {
-  DatasetV7Schema as DatasetSchema,
   DatasetCategoryV7Schema as DatasetCategorySchema,
-  type DatasetV7 as Dataset,
   type DatasetCategoryV7 as DatasetCategory,
 } from "./models/dataset.v7.schema";
+// What a bundle shows in play (v40).
+export {
+  AttributesSetV40Schema as AttributesSetSchema,
+  AttributesSetLaneV40Schema as AttributesSetLaneSchema,
+  type AttributesSetV40 as AttributesSet,
+  type AttributesSetLaneV40 as AttributesSetLane,
+} from "./models/attributes-set.v40.schema";
 export { DatasetTargetV2Schema as DatasetTargetSchema } from "./models/dataset.v2.schema";
 
 // v15 dropped the `font` object for a bare `fontFamily`, so there is no
@@ -1779,15 +1811,16 @@ export {
   PipsLayoutV15Schema as PipsLayoutSchema,
   type PipsLayoutV15 as PipsLayout,
 } from "./models/widget.v15.schema";
-// v17 lets every widget show in play, in a lane (`lane`).
+// v18 shows a widget in play by its `slot`, an attributes set's; `lane` is
+// gone.
 export {
-  WidgetV17Schema as WidgetSchema,
-  WidgetLaneV17Schema as WidgetLaneSchema,
-  WidgetPipsV17Schema as WidgetPipsSchema,
-  type WidgetV17 as Widget,
-  type WidgetLaneV17 as WidgetLane,
-  type WidgetPipsV17 as WidgetPips,
-} from "./models/widget.v17.schema";
+  WidgetV18Schema as WidgetSchema,
+  WidgetSlotV18Schema as WidgetSlotSchema,
+  WidgetPipsV18Schema as WidgetPipsSchema,
+  type WidgetV18 as Widget,
+  type WidgetSlotV18 as WidgetSlot,
+  type WidgetPipsV18 as WidgetPips,
+} from "./models/widget.v18.schema";
 export {
   WidgetEntityGridV14Schema as WidgetEntityGridSchema,
   type WidgetEntityGridV14 as WidgetEntityGrid,
@@ -1965,7 +1998,8 @@ export type { ChunkBaseV2 as ByppChunkBase } from "./models/chunk.v2.schema";
 export type { ChunkTextV11 as ByppChunkText } from "./models/chunk.v11.schema";
 export type { ChunkGalleryV2 as ByppChunkGallery } from "./models/chunk.v2.schema";
 export type { ChunkRandomV2 as ByppChunkRandom } from "./models/chunk.v2.schema";
-export type { DatasetV7 as ByppDataset } from "./models/dataset.v7.schema";
+export type { DatasetV8 as ByppDataset } from "./models/dataset.v8.schema";
+export type { AttributesSetV40 as ByppAttributesSet } from "./models/attributes-set.v40.schema";
 export type { DatasetCategoryV7 as ByppDatasetCategory } from "./models/dataset.v7.schema";
 export type { DatasetConditionV6 as ByppDatasetCondition } from "./models/dataset.v6.schema";
 export type { VariableV16 as ByppVariable } from "./models/variable.v16.schema";
@@ -1974,8 +2008,8 @@ export type { EntitySpawnRefVariableV16 as ByppEntitySpawnRefVariable } from "./
 export type { NumberGameDisplayV14 as ByppNumberGameDisplay } from "./models/variable.v14.schema";
 export type { SpawnRefGameDisplayV14 as ByppSpawnRefGameDisplay } from "./models/variable.v14.schema";
 export type { VariableBaseV8 as ByppVariableBase } from "./models/variable.v8.schema";
-export type { WidgetV17 as ByppWidget } from "./models/widget.v17.schema";
-export type { WidgetLaneV17 as ByppWidgetLane } from "./models/widget.v17.schema";
+export type { WidgetV18 as ByppWidget } from "./models/widget.v18.schema";
+export type { WidgetSlotV18 as ByppWidgetSlot } from "./models/widget.v18.schema";
 export type { WidgetBaseV1 as ByppWidgetBase } from "./models/widget.v1.schema";
 export type { RandomTableV7 as ByppRandomTable } from "./models/random-table.v7.schema";
 export type { RandomTableRowV7 as ByppRandomTableRow } from "./models/random-table.v7.schema";
