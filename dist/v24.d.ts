@@ -1,22 +1,22 @@
-export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-CHlA_Vcm.js';
-export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v24.schema-Bs9eAlUc.js';
-export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-BH2yCi0G.js';
-export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-D_ifSu2K.js';
-export { C as Credit, a as CreditSchema, W as WithCreditSchema } from './with-credit.v1.schema-C6nr9B3h.js';
-export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-XGIKtTTi.js';
-export { E as EntityLookupVariable, b as EntityRefVariable, V as Variable, d as VariableSchema } from './variable.v9.schema-BNOHWGke.js';
-export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-CDirr9JV.js';
-export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-_f_Dv5VN.js';
-export { b as DatasetSchema } from './dataset.v2.schema-4NEPhOWF.js';
-export { a as DialectSchema } from './dialect.v3.schema-DfVGeWUR.js';
-export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-Bt5RDeuR.js';
-export { B as BundleImage, a as BundleImageSchema } from './bundle-image.v14.schema-BtlIaYQx.js';
-export { b as Asset, c as AssetSchema, S as SceneBackground, q as SceneBackgroundSchema, r as SceneMap, s as SceneMapSchema, W as WidgetActionRoll } from './widget.v9.schema-CbS6rZHJ.js';
-export { g as Entity, E as EntityAction, d as EntityActionSchema, h as EntitySchema } from './entity-action.v1.schema-CRR8h_LZ.js';
-export { S as Sheet, a as SheetSchema } from './sheet.v7.schema-wGBcTUKQ.js';
-export { W as WidgetEntityGrid } from './widget.v10.schema-BeNOVtLb.js';
-export { W as Widget, a as WidgetSchema } from './widget.v13.schema-ne2MbTh-.js';
-import 'zod';
+export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-BlaGs4B2.js';
+export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v24.schema-DsnuiOM8.js';
+export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-DvNha3ez.js';
+export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-B0KxIfTE.js';
+export { C as Credit, a as CreditSchema, W as WithCreditSchema } from './with-credit.v1.schema-D1l0L-xc.js';
+export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-Cu0en7n6.js';
+export { E as EntityLookupVariable, b as EntityRefVariable, V as Variable, d as VariableSchema } from './variable.v9.schema-B1OHpKXM.js';
+export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-DqDNWNur.js';
+export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-D2vFKCsA.js';
+export { b as DatasetSchema } from './dataset.v2.schema-C1LTqfK0.js';
+export { a as DialectSchema } from './dialect.v3.schema-DNA7NtrN.js';
+export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-QDHF69U-.js';
+export { B as BundleImage, a as BundleImageSchema } from './bundle-image.v14.schema-DwRmLG_N.js';
+export { b as Asset, c as AssetSchema, S as SceneBackground, q as SceneBackgroundSchema, r as SceneMap, s as SceneMapSchema, W as WidgetActionRoll } from './widget.v9.schema-B2Ppg1Gy.js';
+export { g as Entity, E as EntityAction, d as EntityActionSchema, h as EntitySchema } from './entity-action.v1.schema-BDaY-X0H.js';
+export { S as Sheet, a as SheetSchema } from './sheet.v7.schema-CDsI77n6.js';
+export { W as WidgetEntityGrid } from './widget.v10.schema-DIDcMbKN.js';
+export { W as Widget, a as WidgetSchema } from './widget.v13.schema-CxtJQtdK.js';
+import 'zod/v3';
 
 /**
  * Frozen entry point for bypp format **v24**, imported as `bypp-format/v24`.

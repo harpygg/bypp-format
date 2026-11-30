@@ -3,19 +3,19 @@ var BYPP_FORMAT_VERSION = 41;
 var BYPP_FORMAT_EXT = "bypp";
 
 // src/schemas/bypp.v41.schema.ts
-import { z as z129 } from "zod";
+import { z as z129 } from "zod/v3";
 
 // src/models/artist.v33.schema.ts
-import { z as z34 } from "zod";
+import { z as z34 } from "zod/v3";
 
 // src/schemas/bypp.v3.schema.ts
-import { z as z33 } from "zod";
+import { z as z33 } from "zod/v3";
 
 // src/models/asset.v1.schema.ts
-import { z as z6 } from "zod";
+import { z as z6 } from "zod/v3";
 
 // src/mixins/with-audio-urls.v1.schema.ts
-import { z } from "zod";
+import { z } from "zod/v3";
 var WithAudioUrlsV1Schema = z.object({
   audioUrl: z.string().optional(),
   audioDurationSeconds: z.number().optional(),
@@ -23,7 +23,7 @@ var WithAudioUrlsV1Schema = z.object({
 });
 
 // src/mixins/with-images-urls.v1.schema.ts
-import { z as z2 } from "zod";
+import { z as z2 } from "zod/v3";
 var WithImagesUrlsV1Schema = z2.object({
   originalUrl: z2.string().optional(),
   thumbnailUrl: z2.string().optional(),
@@ -32,13 +32,13 @@ var WithImagesUrlsV1Schema = z2.object({
 });
 
 // src/mixins/with-name.v1.schema.ts
-import { z as z3 } from "zod";
+import { z as z3 } from "zod/v3";
 var WithNameV1Schema = z3.object({
   name: z3.string()
 });
 
 // src/mixins/with-video-urls.v1.schema.ts
-import { z as z4 } from "zod";
+import { z as z4 } from "zod/v3";
 var ImageDimensionsV1Schema = z4.object({
   width: z4.number(),
   height: z4.number()
@@ -49,7 +49,7 @@ var WithVideoUrlsV1Schema = z4.object({
 });
 
 // src/uid.ts
-import { z as z5 } from "zod";
+import { z as z5 } from "zod/v3";
 var EntityUidSchema = z5.string();
 var PageUidSchema = z5.string();
 var ChunkUidSchema = z5.string();
@@ -118,7 +118,7 @@ var AssetV1Schema = z6.discriminatedUnion("type", [
 ]);
 
 // src/models/chunk.v1.schema.ts
-import { z as z7 } from "zod";
+import { z as z7 } from "zod/v3";
 var ChunkBlockStyleV1Schema = z7.enum([
   "gm-tips",
   "more-info",
@@ -170,20 +170,20 @@ var ChunkV1Schema = z7.discriminatedUnion("type", [
 ]);
 
 // src/models/data-table.v2.schema.ts
-import { z as z11 } from "zod";
+import { z as z11 } from "zod/v3";
 
 // src/mixins/translatable-text.v2.schema.ts
-import { z as z8 } from "zod";
+import { z as z8 } from "zod/v3";
 var TranslatableTextV2Schema = z8.record(z8.string(), z8.string());
 
 // src/mixins/with-localized-name.v2.schema.ts
-import { z as z9 } from "zod";
+import { z as z9 } from "zod/v3";
 var WithLocalizedNameV2Schema = z9.object({
   name: TranslatableTextV2Schema
 });
 
 // src/models/variable.v1.schema.ts
-import { z as z10 } from "zod";
+import { z as z10 } from "zod/v3";
 var ChoiceOptionV1Schema = z10.object({
   uid: VariableChoiceUidSchema,
   label: z10.string(),
@@ -341,25 +341,25 @@ var DataTableV2Schema = z11.object({ uid: DataTableUidSchema }).merge(WithLocali
 });
 
 // src/models/dataset.v1.schema.ts
-import { z as z18 } from "zod";
+import { z as z18 } from "zod/v3";
 
 // src/models/entity.v1.schema.ts
-import { z as z17 } from "zod";
+import { z as z17 } from "zod/v3";
 
 // src/mixins/with-archive.v1.schema.ts
-import { z as z12 } from "zod";
+import { z as z12 } from "zod/v3";
 var WithArchiveV1Schema = z12.object({
   isArchived: z12.boolean()
 });
 
 // src/mixins/with-assets.v1.schema.ts
-import { z as z13 } from "zod";
+import { z as z13 } from "zod/v3";
 var WithAssetsV1Schema = z13.object({
   assetUids: z13.array(AssetUidSchema).optional()
 });
 
 // src/mixins/with-data.v1.schema.ts
-import { z as z14 } from "zod";
+import { z as z14 } from "zod/v3";
 var VariableDataValueV1Schema = z14.union([
   z14.string(),
   z14.number(),
@@ -376,13 +376,13 @@ var WithDataV1Schema = z14.object({
 });
 
 // src/mixins/with-pages.v1.schema.ts
-import { z as z15 } from "zod";
+import { z as z15 } from "zod/v3";
 var WithPagesV1Schema = z15.object({
   pagesOrder: z15.array(PageUidSchema)
 });
 
 // src/mixins/with-scenes.v1.schema.ts
-import { z as z16 } from "zod";
+import { z as z16 } from "zod/v3";
 var WithScenesV1Schema = z16.object({
   scenesUids: z16.array(SceneUidSchema)
 });
@@ -468,7 +468,7 @@ var DatasetV1Schema = z18.object({ uid: DatasetUidSchema }).merge(WithNameV1Sche
 });
 
 // src/models/dialect.v1.schema.ts
-import { z as z19 } from "zod";
+import { z as z19 } from "zod/v3";
 var DialectFontV1Schema = z19.object({
   fontFamily: z19.string(),
   fontUrl: z19.string()
@@ -482,7 +482,7 @@ var DialectV1Schema = z19.object({
 });
 
 // src/models/page.v1.schema.ts
-import { z as z20 } from "zod";
+import { z as z20 } from "zod/v3";
 var PageStandardV1Schema = z20.object({ uid: PageUidSchema }).merge(WithNameV1Schema).extend({
   type: z20.literal("standard"),
   chunksOrder: z20.array(ChunkUidSchema)
@@ -498,7 +498,7 @@ var PageV1Schema = z20.discriminatedUnion("type", [
 ]);
 
 // src/models/random-table.v1.schema.ts
-import { z as z21 } from "zod";
+import { z as z21 } from "zod/v3";
 var RandomTableRowV1Schema = z21.object({
   uid: RandomTableRowUidSchema,
   range: z21.number(),
@@ -512,7 +512,7 @@ var RandomTableV1Schema = z21.object({
 });
 
 // src/models/scene.v1.schema.ts
-import { z as z22 } from "zod";
+import { z as z22 } from "zod/v3";
 var SceneGameModeV1Schema = z22.enum(["2d_vtt", "3d_vtt", "totm"]);
 var SceneV1Schema = z22.object({ uid: SceneUidSchema }).merge(WithNameV1Schema).extend({
   mapUid: SceneMapUidSchema.nullable().optional(),
@@ -529,7 +529,7 @@ var SceneV1Schema = z22.object({ uid: SceneUidSchema }).merge(WithNameV1Schema).
 });
 
 // src/models/scene-background.v1.schema.ts
-import { z as z23 } from "zod";
+import { z as z23 } from "zod/v3";
 var SceneBackgroundBaseV1Schema = z23.object({ uid: SceneBackgroundUidSchema }).merge(WithNameV1Schema).extend({
   opacity: z23.number().optional()
 });
@@ -545,7 +545,7 @@ var SceneBackgroundV1Schema = z23.discriminatedUnion("type", [
 ]);
 
 // src/models/scene-map.v1.schema.ts
-import { z as z24 } from "zod";
+import { z as z24 } from "zod/v3";
 var GridDataV1Schema = z24.object({
   type: z24.enum(["square", "hexv", "hexh"]),
   size: z24.number(),
@@ -580,7 +580,7 @@ var SceneMapV1Schema = z24.discriminatedUnion("type", [
 ]);
 
 // src/models/sheet.v2.schema.ts
-import { z as z25 } from "zod";
+import { z as z25 } from "zod/v3";
 var SheetV2Schema = z25.object({ uid: SheetUidSchema }).merge(WithImagesUrlsV1Schema).extend({
   name: z25.string().nullable().optional(),
   widgetUids: z25.array(WidgetUidSchema),
@@ -588,18 +588,18 @@ var SheetV2Schema = z25.object({ uid: SheetUidSchema }).merge(WithImagesUrlsV1Sc
 });
 
 // src/models/tag.v1.schema.ts
-import { z as z26 } from "zod";
+import { z as z26 } from "zod/v3";
 var TagV1Schema = z26.object({ uid: TagUidSchema }).merge(WithNameV1Schema).extend({
   categoryUid: TagCategoryUidSchema.nullable(),
   useAsFolder: z26.boolean()
 });
 
 // src/models/tag-category.v1.schema.ts
-import { z as z27 } from "zod";
+import { z as z27 } from "zod/v3";
 var TagCategoryV1Schema = z27.object({ uid: TagCategoryUidSchema }).merge(WithNameV1Schema);
 
 // src/models/variable.v2.schema.ts
-import { z as z28 } from "zod";
+import { z as z28 } from "zod/v3";
 var DataTableRefVariableV2Schema = VariableBaseV1Schema.extend({
   type: z28.literal("dataTableRef"),
   dataTableUid: DataTableUidSchema.optional(),
@@ -630,10 +630,10 @@ var VariableV2Schema = z28.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v1.schema.ts
-import { z as z32 } from "zod";
+import { z as z32 } from "zod/v3";
 
 // src/mixins/with-area.v1.schema.ts
-import { z as z29 } from "zod";
+import { z as z29 } from "zod/v3";
 var WithAreaV1Schema = z29.object({
   area: z29.object({
     width: z29.number(),
@@ -642,7 +642,7 @@ var WithAreaV1Schema = z29.object({
 });
 
 // src/mixins/with-position.v1.schema.ts
-import { z as z30 } from "zod";
+import { z as z30 } from "zod/v3";
 var WithPositionV1Schema = z30.object({
   position: z30.object({
     left: z30.number(),
@@ -651,7 +651,7 @@ var WithPositionV1Schema = z30.object({
 });
 
 // src/mixins/with-style.v1.schema.ts
-import { z as z31 } from "zod";
+import { z as z31 } from "zod/v3";
 var StyleV1Schema = z31.object({
   justifyContent: z31.string().optional(),
   alignItems: z31.string().optional(),
@@ -800,10 +800,10 @@ var ArtistV33Schema = z34.object({
 });
 
 // src/models/asset.v4.schema.ts
-import { z as z42 } from "zod";
+import { z as z42 } from "zod/v3";
 
 // src/mixins/with-artist-credit.v1.schema.ts
-import { z as z35 } from "zod";
+import { z as z35 } from "zod/v3";
 var ArtistCreditV1Schema = z35.object({
   artistUid: ArtistUidSchema,
   license: CcLicenseV3Schema.optional()
@@ -813,10 +813,10 @@ var WithArtistCreditV1Schema = z35.object({
 });
 
 // src/models/asset.v3.schema.ts
-import { z as z41 } from "zod";
+import { z as z41 } from "zod/v3";
 
 // src/mixins/with-credit.v1.schema.ts
-import { z as z36 } from "zod";
+import { z as z36 } from "zod/v3";
 var CreditV1Schema = z36.object({
   name: z36.string().min(1),
   url: z36.string().url().optional(),
@@ -827,10 +827,10 @@ var WithCreditV1Schema = z36.object({
 });
 
 // src/models/asset.v2.schema.ts
-import { z as z40 } from "zod";
+import { z as z40 } from "zod/v3";
 
 // src/mixins/with-audio-urls.v2.schema.ts
-import { z as z37 } from "zod";
+import { z as z37 } from "zod/v3";
 var KNOWN_AUDIO_EXTS = [
   "mp3",
   "ogg",
@@ -848,7 +848,7 @@ var WithAudioUrlsV2Schema = z37.object({
 });
 
 // src/mixins/with-images-urls.v2.schema.ts
-import { z as z38 } from "zod";
+import { z as z38 } from "zod/v3";
 var WithImagesUrlsV2Schema = z38.object({
   originalUrl: z38.string().url().optional(),
   thumbnailUrl: z38.string().url().optional(),
@@ -857,7 +857,7 @@ var WithImagesUrlsV2Schema = z38.object({
 });
 
 // src/mixins/with-video-urls.v2.schema.ts
-import { z as z39 } from "zod";
+import { z as z39 } from "zod/v3";
 var WithVideoUrlsV2Schema = z39.object({
   videoUrl: z39.string().url().optional(),
   videoDimensions: ImageDimensionsV1Schema.optional()
@@ -954,7 +954,7 @@ var AssetV4Schema = z42.discriminatedUnion("type", [
 ]);
 
 // src/models/bundle-credit.v29.schema.ts
-import { z as z43 } from "zod";
+import { z as z43 } from "zod/v3";
 var BundleCreditV29Schema = CreditV1Schema.extend({
   role: z43.string().min(1).optional()
 });
@@ -970,10 +970,10 @@ var BundleImageV15Schema = WithImagesUrlsV3Schema.merge(
 );
 
 // src/models/chunk.v12.schema.ts
-import { z as z46 } from "zod";
+import { z as z46 } from "zod/v3";
 
 // src/models/chunk.v2.schema.ts
-import { z as z44 } from "zod";
+import { z as z44 } from "zod/v3";
 var ChunkBaseV2Schema = z44.object({
   uid: ChunkUidSchema,
   name: z44.string().optional(),
@@ -1008,7 +1008,7 @@ var ChunkV2Schema = z44.discriminatedUnion("type", [
 ]);
 
 // src/models/chunk.v11.schema.ts
-import { z as z45 } from "zod";
+import { z as z45 } from "zod/v3";
 var ChunkTextV11Schema = ChunkBaseV2Schema.extend({
   type: z45.literal("text"),
   content: z45.string(),
@@ -1034,10 +1034,10 @@ var ChunkV12Schema = z46.discriminatedUnion("type", [
 ]);
 
 // src/models/data-table.v4.schema.ts
-import { z as z56 } from "zod";
+import { z as z56 } from "zod/v3";
 
 // src/models/data-table.v3.schema.ts
-import { z as z47 } from "zod";
+import { z as z47 } from "zod/v3";
 var DataTableRowV3Schema = z47.object({
   uid: DataTableRowUidSchema,
   data: z47.record(DataTableColumnUidSchema, DataTableCellValueV2Schema).optional()
@@ -1052,19 +1052,19 @@ var DataTableV3Schema = z47.object({ uid: DataTableUidSchema }).merge(WithLocali
 });
 
 // src/models/variable.v11.schema.ts
-import { z as z55 } from "zod";
+import { z as z55 } from "zod/v3";
 
 // src/models/variable.v8.schema.ts
-import { z as z52 } from "zod";
+import { z as z52 } from "zod/v3";
 
 // src/mixins/with-icon.v1.schema.ts
-import { z as z48 } from "zod";
+import { z as z48 } from "zod/v3";
 var WithIconV1Schema = z48.object({
   icon: z48.string().optional()
 });
 
 // src/models/variable.v5.schema.ts
-import { z as z49 } from "zod";
+import { z as z49 } from "zod/v3";
 var ImageVariableV5Schema = VariableBaseV1Schema.extend({
   type: z49.literal("image")
 });
@@ -1081,7 +1081,7 @@ var VariableV5Schema = z49.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v6.schema.ts
-import { z as z50 } from "zod";
+import { z as z50 } from "zod/v3";
 var DataTableDirectLookupVariableV6Schema = VariableBaseV1Schema.extend(
   {
     type: z50.literal("dataTableDirectLookup"),
@@ -1107,7 +1107,7 @@ var VariableV6Schema = z50.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v7.schema.ts
-import { z as z51 } from "zod";
+import { z as z51 } from "zod/v3";
 var NumberVariableV2Schema = NumberVariableV1Schema.extend({
   min: z51.number().optional(),
   max: z51.number().optional(),
@@ -1152,7 +1152,7 @@ var VariableV8Schema = z52.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v9.schema.ts
-import { z as z53 } from "zod";
+import { z as z53 } from "zod/v3";
 var EntityRefVariableV9Schema = VariableBaseV8Schema.extend({
   type: z53.literal("entityRef"),
   sourceVariableUid: VariableUidSchema.optional(),
@@ -1186,7 +1186,7 @@ var VariableV9Schema = z53.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v10.schema.ts
-import { z as z54 } from "zod";
+import { z as z54 } from "zod/v3";
 var VariableUpdateV26Schema = z54.object({
   variableUid: VariableUidSchema,
   formula: z54.string()
@@ -1299,10 +1299,10 @@ var DataTableV4Schema = z56.object({ uid: DataTableUidSchema }).merge(WithLocali
 });
 
 // src/models/attributes-set.v40.schema.ts
-import { z as z62 } from "zod";
+import { z as z62 } from "zod/v3";
 
 // src/models/dataset.v2.schema.ts
-import { z as z57 } from "zod";
+import { z as z57 } from "zod/v3";
 var DatasetTargetV2Schema = z57.union([
   EntityTypeV1Schema,
   TagUidSchema
@@ -1315,16 +1315,16 @@ var DatasetV2Schema = z57.object({ uid: DatasetUidSchema }).merge(WithNameV1Sche
 });
 
 // src/models/dataset.v6.schema.ts
-import { z as z61 } from "zod";
+import { z as z61 } from "zod/v3";
 
 // src/models/dataset.v5.schema.ts
-import { z as z60 } from "zod";
+import { z as z60 } from "zod/v3";
 
 // src/models/dataset.v4.schema.ts
-import { z as z59 } from "zod";
+import { z as z59 } from "zod/v3";
 
 // src/models/dataset.v3.schema.ts
-import { z as z58 } from "zod";
+import { z as z58 } from "zod/v3";
 var DatasetV3Schema = DatasetV2Schema.extend({
   targetsSubtypes: z58.array(EntitySubtypeUidSchema).default([])
 });
@@ -1367,7 +1367,7 @@ var AttributesSetV40Schema = z62.object({
 });
 
 // src/models/dataset.v7.schema.ts
-import { z as z63 } from "zod";
+import { z as z63 } from "zod/v3";
 var DatasetCategoryV7Schema = z63.object({
   uid: DatasetCategoryUidSchema,
   name: z63.string(),
@@ -1381,7 +1381,7 @@ var DatasetV7Schema = DatasetV6Schema.extend({
 var DatasetV8Schema = DatasetV7Schema.omit({ laneWidgetUids: true });
 
 // src/models/dialect.v3.schema.ts
-import { z as z64 } from "zod";
+import { z as z64 } from "zod/v3";
 var DialectV3Schema = z64.object({
   uid: DialectUidSchema,
   name: z64.string(),
@@ -1391,22 +1391,22 @@ var DialectV3Schema = z64.object({
 });
 
 // src/models/entity.v12.schema.ts
-import { z as z81 } from "zod";
+import { z as z81 } from "zod/v3";
 
 // src/models/entity.v11.schema.ts
-import { z as z80 } from "zod";
+import { z as z80 } from "zod/v3";
 
 // src/mixins/with-scenes.v2.schema.ts
-import { z as z65 } from "zod";
+import { z as z65 } from "zod/v3";
 var WithScenesV2Schema = z65.object({
   scenesUids: z65.array(SceneUidSchema).default([])
 });
 
 // src/models/entity-mode.v35.schema.ts
-import { z as z67 } from "zod";
+import { z as z67 } from "zod/v3";
 
 // src/models/entity-mode.v31.schema.ts
-import { z as z66 } from "zod";
+import { z as z66 } from "zod/v3";
 var EntityModeV31Schema = z66.object({
   uid: EntityModeUidSchema,
   label: TranslatableTextV2Schema,
@@ -1450,19 +1450,19 @@ var EntityModeV35Schema = EntityModeV31Schema.extend({
 });
 
 // src/models/entity.v10.schema.ts
-import { z as z79 } from "zod";
+import { z as z79 } from "zod/v3";
 
 // src/models/entity.v9.schema.ts
-import { z as z78 } from "zod";
+import { z as z78 } from "zod/v3";
 
 // src/models/entity.v8.schema.ts
-import { z as z77 } from "zod";
+import { z as z77 } from "zod/v3";
 
 // src/models/entity-action.v3.schema.ts
-import { z as z69 } from "zod";
+import { z as z69 } from "zod/v3";
 
 // src/models/entity-action.v2.schema.ts
-import { z as z68 } from "zod";
+import { z as z68 } from "zod/v3";
 var EntityActionV2Schema = z68.object({
   uid: EntityActionUidSchema,
   label: TranslatableTextV2Schema,
@@ -1478,7 +1478,7 @@ var EntityActionV3Schema = EntityActionV2Schema.extend({
 });
 
 // src/models/entity-shortcut.v31.schema.ts
-import { z as z70 } from "zod";
+import { z as z70 } from "zod/v3";
 var ShortcutActionFromV31Schema = z70.discriminatedUnion("kind", [
   z70.object({ kind: z70.literal("subject") }),
   z70.object({ kind: z70.literal("linked"), entityUid: EntityUidSchema }),
@@ -1497,25 +1497,25 @@ var EntityShortcutRowV31Schema = z70.object({
 });
 
 // src/models/entity.v7.schema.ts
-import { z as z76 } from "zod";
+import { z as z76 } from "zod/v3";
 
 // src/models/entity.v6.schema.ts
-import { z as z75 } from "zod";
+import { z as z75 } from "zod/v3";
 
 // src/models/entity.v4.schema.ts
-import { z as z74 } from "zod";
+import { z as z74 } from "zod/v3";
 
 // src/models/entity.v3.schema.ts
-import { z as z73 } from "zod";
+import { z as z73 } from "zod/v3";
 
 // src/mixins/with-archive.v2.schema.ts
-import { z as z71 } from "zod";
+import { z as z71 } from "zod/v3";
 var WithArchiveV2Schema = z71.object({
   isArchived: z71.boolean().default(false)
 });
 
 // src/mixins/with-pages.v2.schema.ts
-import { z as z72 } from "zod";
+import { z as z72 } from "zod/v3";
 var WithPagesV2Schema = z72.object({
   pagesOrder: z72.array(PageUidSchema).default([])
 });
@@ -1913,7 +1913,7 @@ var EntityV12Schema = z81.discriminatedUnion("type", [
 ]);
 
 // src/models/entity-subtype.v30.schema.ts
-import { z as z82 } from "zod";
+import { z as z82 } from "zod/v3";
 var EntitySubtypeV30Schema = z82.object({
   uid: EntitySubtypeUidSchema,
   name: TranslatableTextV2Schema,
@@ -1924,10 +1924,10 @@ var EntitySubtypeV30Schema = z82.object({
 });
 
 // src/models/entity-spawn.v3.schema.ts
-import { z as z84 } from "zod";
+import { z as z84 } from "zod/v3";
 
 // src/models/entity-spawn.v2.schema.ts
-import { z as z83 } from "zod";
+import { z as z83 } from "zod/v3";
 var SpawnOwnerV2Schema = z83.discriminatedUnion("kind", [
   z83.object({ kind: z83.literal("entity"), uid: EntityUidSchema }),
   z83.object({ kind: z83.literal("spawn"), uid: EntitySpawnUidSchema })
@@ -1947,7 +1947,7 @@ var EntitySpawnV3Schema = EntitySpawnV2Schema.extend({
 });
 
 // src/models/random-table.v7.schema.ts
-import { z as z85 } from "zod";
+import { z as z85 } from "zod/v3";
 var RandomTableRowV7Schema = z85.object({
   uid: RandomTableRowUidSchema,
   range: z85.number().default(1),
@@ -1962,7 +1962,7 @@ var RandomTableV7Schema = z85.object({
 });
 
 // src/models/requirement.v1.schema.ts
-import { z as z86 } from "zod";
+import { z as z86 } from "zod/v3";
 var ByppFileUrlV1Schema = z86.string().url().refine(
   (url) => {
     try {
@@ -1986,7 +1986,7 @@ var RequirementV1Schema = z86.object({
 });
 
 // src/models/scene.v2.schema.ts
-import { z as z87 } from "zod";
+import { z as z87 } from "zod/v3";
 var SceneV2Schema = z87.object({ uid: SceneUidSchema }).merge(WithNameV1Schema).extend({
   mapUid: SceneMapUidSchema.optional(),
   backgroundUid: SceneBackgroundUidSchema.optional(),
@@ -2000,16 +2000,16 @@ var SceneV2Schema = z87.object({ uid: SceneUidSchema }).merge(WithNameV1Schema).
 });
 
 // src/models/scene-background.v5.schema.ts
-import { z as z91 } from "zod";
+import { z as z91 } from "zod/v3";
 
 // src/models/scene-background.v4.schema.ts
-import { z as z90 } from "zod";
+import { z as z90 } from "zod/v3";
 
 // src/models/scene-background.v3.schema.ts
-import { z as z89 } from "zod";
+import { z as z89 } from "zod/v3";
 
 // src/models/scene-background.v2.schema.ts
-import { z as z88 } from "zod";
+import { z as z88 } from "zod/v3";
 var SceneBackgroundBaseV2Schema = z88.object({ uid: SceneBackgroundUidSchema }).merge(WithNameV1Schema).extend({
   opacity: z88.number().optional()
 });
@@ -2057,16 +2057,16 @@ var SceneBackgroundV5Schema = z91.discriminatedUnion("type", [
 ]);
 
 // src/models/scene-map.v5.schema.ts
-import { z as z95 } from "zod";
+import { z as z95 } from "zod/v3";
 
 // src/models/scene-map.v4.schema.ts
-import { z as z94 } from "zod";
+import { z as z94 } from "zod/v3";
 
 // src/models/scene-map.v3.schema.ts
-import { z as z93 } from "zod";
+import { z as z93 } from "zod/v3";
 
 // src/models/scene-map.v2.schema.ts
-import { z as z92 } from "zod";
+import { z as z92 } from "zod/v3";
 var KNOWN_VTT_SOURCE_FORMATS = ["dd2vtt", "uvtt", "fvtt"];
 var SceneMapBaseV2Schema = z92.object({ uid: SceneMapUidSchema }).merge(WithNameV1Schema).extend({
   grid: GridDataV1Schema,
@@ -2128,16 +2128,16 @@ var SceneMapV5Schema = z95.discriminatedUnion("type", [
 ]);
 
 // src/models/sheet.v8.schema.ts
-import { z as z101 } from "zod";
+import { z as z101 } from "zod/v3";
 
 // src/models/sheet.v5.schema.ts
-import { z as z100 } from "zod";
+import { z as z100 } from "zod/v3";
 
 // src/mixins/with-style.v3.schema.ts
-import { z as z97 } from "zod";
+import { z as z97 } from "zod/v3";
 
 // src/mixins/with-style.v2.schema.ts
-import { z as z96 } from "zod";
+import { z as z96 } from "zod/v3";
 var ObjectFitV6Schema = z96.enum([
   "cover",
   "contain",
@@ -2181,10 +2181,10 @@ var WithStyleV3Schema = z97.object({
 });
 
 // src/models/sheet.v4.schema.ts
-import { z as z99 } from "zod";
+import { z as z99 } from "zod/v3";
 
 // src/models/sheet.v3.schema.ts
-import { z as z98 } from "zod";
+import { z as z98 } from "zod/v3";
 var SheetV3Schema = z98.object({ uid: SheetUidSchema }).merge(WithImagesUrlsV2Schema).extend({
   name: z98.string().optional(),
   widgetUids: z98.array(WidgetUidSchema).default([]),
@@ -2218,7 +2218,7 @@ var SheetV9Schema = SheetV8Schema.omit({ credit: true }).merge(
 );
 
 // src/models/tag.v2.schema.ts
-import { z as z102 } from "zod";
+import { z as z102 } from "zod/v3";
 var TagV2Schema = z102.object({ uid: TagUidSchema }).merge(WithNameV1Schema).extend({
   categoryUid: TagCategoryUidSchema.optional(),
   useAsFolder: z102.boolean().default(false)
@@ -2231,16 +2231,16 @@ var TagV3Schema = TagV2Schema.merge(WithIconV1Schema);
 var TagCategoryV2Schema = TagCategoryV1Schema.merge(WithIconV1Schema);
 
 // src/models/theme.v25.schema.ts
-import { z as z106 } from "zod";
+import { z as z106 } from "zod/v3";
 
 // src/mixins/with-style.v6.schema.ts
-import { z as z105 } from "zod";
+import { z as z105 } from "zod/v3";
 
 // src/mixins/with-style.v5.schema.ts
-import { z as z104 } from "zod";
+import { z as z104 } from "zod/v3";
 
 // src/mixins/with-style.v4.schema.ts
-import { z as z103 } from "zod";
+import { z as z103 } from "zod/v3";
 var StyleV4Schema = StyleV3Schema.unwrap().unwrap().extend({
   fontWeight: z103.string().optional(),
   fontStyle: z103.string().optional()
@@ -2293,16 +2293,16 @@ var ThemeV25Schema = z106.object({
 });
 
 // src/models/variable.v17.schema.ts
-import { z as z112 } from "zod";
+import { z as z112 } from "zod/v3";
 
 // src/models/variable.v16.schema.ts
-import { z as z111 } from "zod";
+import { z as z111 } from "zod/v3";
 
 // src/models/variable.v14.schema.ts
-import { z as z109 } from "zod";
+import { z as z109 } from "zod/v3";
 
 // src/models/variable.v12.schema.ts
-import { z as z107 } from "zod";
+import { z as z107 } from "zod/v3";
 var EntitySpawnRefVariableV12Schema = EntityRefVariableV9Schema.merge(
   VariableLabelV27Schema
 ).extend({
@@ -2325,7 +2325,7 @@ var VariableV12Schema = z107.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v13.schema.ts
-import { z as z108 } from "zod";
+import { z as z108 } from "zod/v3";
 var NumberVariableV13Schema = NumberVariableV11Schema.extend({
   maxVariable: VariableUidSchema.nullable().optional()
 });
@@ -2401,7 +2401,7 @@ var VariableV14Schema = z109.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v15.schema.ts
-import { z as z110 } from "zod";
+import { z as z110 } from "zod/v3";
 var NumberVariableV15Schema = NumberVariableV14Schema.extend({
   refresh: z110.string().optional()
 });
@@ -2498,28 +2498,28 @@ var VariableV17Schema = z112.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v19.schema.ts
-import { z as z124 } from "zod";
+import { z as z124 } from "zod/v3";
 
 // src/models/widget.v18.schema.ts
-import { z as z123 } from "zod";
+import { z as z123 } from "zod/v3";
 
 // src/models/widget.v17.schema.ts
-import { z as z122 } from "zod";
+import { z as z122 } from "zod/v3";
 
 // src/models/widget.v16.schema.ts
-import { z as z121 } from "zod";
+import { z as z121 } from "zod/v3";
 
 // src/models/widget.v15.schema.ts
-import { z as z120 } from "zod";
+import { z as z120 } from "zod/v3";
 
 // src/models/widget.v6.schema.ts
-import { z as z115 } from "zod";
+import { z as z115 } from "zod/v3";
 
 // src/models/widget.v5.schema.ts
-import { z as z114 } from "zod";
+import { z as z114 } from "zod/v3";
 
 // src/models/entity-image-format.v5.schema.ts
-import { z as z113 } from "zod";
+import { z as z113 } from "zod/v3";
 var ENTITY_IMAGE_RENDITIONS = [
   "original",
   "thumbnail",
@@ -2576,7 +2576,7 @@ var WidgetV6Schema = z115.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v7.schema.ts
-import { z as z116 } from "zod";
+import { z as z116 } from "zod/v3";
 var WidgetWheelV7Schema = WidgetBaseV1Schema.merge(
   WithStyleV3Schema
 ).extend({
@@ -2599,7 +2599,7 @@ var WidgetV7Schema = z116.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v8.schema.ts
-import { z as z117 } from "zod";
+import { z as z117 } from "zod/v3";
 var WithWidgetActionsV8Schema = z117.object({
   actionsVariablesUids: z117.array(VariableUidSchema).optional()
 });
@@ -2635,7 +2635,7 @@ var WidgetV8Schema = z117.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v9.schema.ts
-import { z as z118 } from "zod";
+import { z as z118 } from "zod/v3";
 var WidgetActionRollV9Schema = WidgetActionRollV8Schema.merge(WithCreditV1Schema);
 var WidgetV9Schema = z118.discriminatedUnion("type", [
   WidgetEmptyV6Schema.merge(WithStyleV3Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
@@ -2654,7 +2654,7 @@ var WidgetV9Schema = z118.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v14.schema.ts
-import { z as z119 } from "zod";
+import { z as z119 } from "zod/v3";
 var WidgetEntityGridV14Schema = WidgetBaseV1Schema.extend({
   type: z119.literal("entityGrid"),
   gapX: z119.number().optional(),
@@ -2848,10 +2848,10 @@ var WidgetV19Schema = z124.discriminatedUnion("type", [
 ]);
 
 // src/schemas/bypp.v4.schema.ts
-import { z as z128 } from "zod";
+import { z as z128 } from "zod/v3";
 
 // src/models/dialect.v2.schema.ts
-import { z as z125 } from "zod";
+import { z as z125 } from "zod/v3";
 var DialectFontV2Schema = z125.object({
   fontFamily: z125.string(),
   fontUrl: z125.string().url()
@@ -2865,7 +2865,7 @@ var DialectV2Schema = z125.object({
 });
 
 // src/models/entity.v2.schema.ts
-import { z as z126 } from "zod";
+import { z as z126 } from "zod/v3";
 var EntityBaseV2Schema = z126.object({
   uid: EntityUidSchema,
   displayName: z126.string().optional(),
@@ -2915,7 +2915,7 @@ var EntityV2Schema = z126.discriminatedUnion("type", [
 ]);
 
 // src/models/random-table.v2.schema.ts
-import { z as z127 } from "zod";
+import { z as z127 } from "zod/v3";
 var RandomTableRowV2Schema = z127.object({
   uid: RandomTableRowUidSchema,
   range: z127.number().default(1),
@@ -3030,7 +3030,7 @@ var BeyondPaperV41Schema = z129.object({
 });
 
 // src/schemas/bypp.v1.schema.ts
-import { z as z130 } from "zod";
+import { z as z130 } from "zod/v3";
 var BeyondPaperV1Schema = z130.object({
   // Format metadata
   version: z130.literal(1),
@@ -3057,7 +3057,7 @@ var BeyondPaperV1Schema = z130.object({
 });
 
 // src/schemas/bypp.v2.schema.ts
-import { z as z131 } from "zod";
+import { z as z131 } from "zod/v3";
 var BeyondPaperV2Schema = z131.object({
   // Format metadata
   version: z131.literal(2),
@@ -3086,7 +3086,7 @@ var BeyondPaperV2Schema = z131.object({
 });
 
 // src/schemas/bypp.v5.schema.ts
-import { z as z132 } from "zod";
+import { z as z132 } from "zod/v3";
 var BeyondPaperV5Schema = z132.object({
   // Format metadata
   version: z132.literal(5),
@@ -3122,7 +3122,7 @@ var BeyondPaperV5Schema = z132.object({
 });
 
 // src/schemas/bypp.v6.schema.ts
-import { z as z133 } from "zod";
+import { z as z133 } from "zod/v3";
 var BeyondPaperV6Schema = z133.object({
   // Format metadata
   version: z133.literal(6),
@@ -3158,7 +3158,7 @@ var BeyondPaperV6Schema = z133.object({
 });
 
 // src/schemas/bypp.v7.schema.ts
-import { z as z134 } from "zod";
+import { z as z134 } from "zod/v3";
 var BeyondPaperV7Schema = z134.object({
   // Format metadata
   version: z134.literal(7),
@@ -3194,7 +3194,7 @@ var BeyondPaperV7Schema = z134.object({
 });
 
 // src/schemas/bypp.v8.schema.ts
-import { z as z135 } from "zod";
+import { z as z135 } from "zod/v3";
 var BeyondPaperV8Schema = z135.object({
   // Format metadata
   version: z135.literal(8),
@@ -3230,7 +3230,7 @@ var BeyondPaperV8Schema = z135.object({
 });
 
 // src/schemas/bypp.v9.schema.ts
-import { z as z136 } from "zod";
+import { z as z136 } from "zod/v3";
 var BeyondPaperV9Schema = z136.object({
   // Format metadata
   version: z136.literal(9),
@@ -3266,7 +3266,7 @@ var BeyondPaperV9Schema = z136.object({
 });
 
 // src/schemas/bypp.v10.schema.ts
-import { z as z137 } from "zod";
+import { z as z137 } from "zod/v3";
 var BeyondPaperV10Schema = z137.object({
   // Format metadata
   version: z137.literal(10),
@@ -3302,7 +3302,7 @@ var BeyondPaperV10Schema = z137.object({
 });
 
 // src/schemas/bypp.v11.schema.ts
-import { z as z138 } from "zod";
+import { z as z138 } from "zod/v3";
 var BeyondPaperV11Schema = z138.object({
   // Format metadata
   version: z138.literal(11),
@@ -3338,7 +3338,7 @@ var BeyondPaperV11Schema = z138.object({
 });
 
 // src/schemas/bypp.v12.schema.ts
-import { z as z139 } from "zod";
+import { z as z139 } from "zod/v3";
 var BeyondPaperV12Schema = z139.object({
   // Format metadata
   version: z139.literal(12),
@@ -3374,7 +3374,7 @@ var BeyondPaperV12Schema = z139.object({
 });
 
 // src/schemas/bypp.v13.schema.ts
-import { z as z140 } from "zod";
+import { z as z140 } from "zod/v3";
 var BeyondPaperV13Schema = z140.object({
   // Format metadata
   version: z140.literal(13),
@@ -3410,7 +3410,7 @@ var BeyondPaperV13Schema = z140.object({
 });
 
 // src/schemas/bypp.v14.schema.ts
-import { z as z141 } from "zod";
+import { z as z141 } from "zod/v3";
 
 // src/models/bundle-image.v14.schema.ts
 var BundleImageV14Schema = WithImagesUrlsV3Schema.merge(WithCreditV1Schema);
@@ -3454,7 +3454,7 @@ var BeyondPaperV14Schema = z141.object({
 });
 
 // src/schemas/bypp.v15.schema.ts
-import { z as z142 } from "zod";
+import { z as z142 } from "zod/v3";
 var BeyondPaperV15Schema = z142.object({
   // Format metadata
   version: z142.literal(15),
@@ -3493,7 +3493,7 @@ var BeyondPaperV15Schema = z142.object({
 });
 
 // src/schemas/bypp.v16.schema.ts
-import { z as z143 } from "zod";
+import { z as z143 } from "zod/v3";
 var BeyondPaperV16Schema = z143.object({
   // Format metadata
   version: z143.literal(16),
@@ -3532,7 +3532,7 @@ var BeyondPaperV16Schema = z143.object({
 });
 
 // src/schemas/bypp.v17.schema.ts
-import { z as z144 } from "zod";
+import { z as z144 } from "zod/v3";
 var BeyondPaperV17Schema = z144.object({
   // Format metadata
   version: z144.literal(17),
@@ -3571,7 +3571,7 @@ var BeyondPaperV17Schema = z144.object({
 });
 
 // src/schemas/bypp.v18.schema.ts
-import { z as z145 } from "zod";
+import { z as z145 } from "zod/v3";
 var BeyondPaperV18Schema = z145.object({
   // Format metadata
   version: z145.literal(18),
@@ -3613,10 +3613,10 @@ var BeyondPaperV18Schema = z145.object({
 });
 
 // src/schemas/bypp.v19.schema.ts
-import { z as z147 } from "zod";
+import { z as z147 } from "zod/v3";
 
 // src/models/widget.v10.schema.ts
-import { z as z146 } from "zod";
+import { z as z146 } from "zod/v3";
 var WidgetEntityGridV10Schema = WidgetBaseV1Schema.extend({
   type: z146.literal("entityGrid"),
   gapX: z146.number().optional(),
@@ -3674,13 +3674,13 @@ var BeyondPaperV19Schema = z147.object({
 });
 
 // src/schemas/bypp.v20.schema.ts
-import { z as z150 } from "zod";
+import { z as z150 } from "zod/v3";
 
 // src/models/entity.v5.schema.ts
-import { z as z149 } from "zod";
+import { z as z149 } from "zod/v3";
 
 // src/models/entity-action.v1.schema.ts
-import { z as z148 } from "zod";
+import { z as z148 } from "zod/v3";
 var EntityActionV1Schema = z148.object({
   uid: EntityActionUidSchema,
   label: TranslatableTextV2Schema,
@@ -3777,7 +3777,7 @@ var BeyondPaperV20Schema = z150.object({
 });
 
 // src/schemas/bypp.v21.schema.ts
-import { z as z151 } from "zod";
+import { z as z151 } from "zod/v3";
 var BeyondPaperV21Schema = z151.object({
   // Format metadata
   version: z151.literal(21),
@@ -3819,10 +3819,10 @@ var BeyondPaperV21Schema = z151.object({
 });
 
 // src/schemas/bypp.v22.schema.ts
-import { z as z153 } from "zod";
+import { z as z153 } from "zod/v3";
 
 // src/models/widget.v11.schema.ts
-import { z as z152 } from "zod";
+import { z as z152 } from "zod/v3";
 var WidgetV11Schema = z152.discriminatedUnion("type", [
   WidgetEmptyV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
   WidgetBigNumberV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
@@ -3880,10 +3880,10 @@ var BeyondPaperV22Schema = z153.object({
 });
 
 // src/schemas/bypp.v23.schema.ts
-import { z as z155 } from "zod";
+import { z as z155 } from "zod/v3";
 
 // src/models/widget.v12.schema.ts
-import { z as z154 } from "zod";
+import { z as z154 } from "zod/v3";
 var WidgetV12Schema = z154.discriminatedUnion("type", [
   WidgetEmptyV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
   WidgetBigNumberV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
@@ -3941,10 +3941,10 @@ var BeyondPaperV23Schema = z155.object({
 });
 
 // src/schemas/bypp.v24.schema.ts
-import { z as z157 } from "zod";
+import { z as z157 } from "zod/v3";
 
 // src/models/widget.v13.schema.ts
-import { z as z156 } from "zod";
+import { z as z156 } from "zod/v3";
 var WidgetV13Schema = z156.discriminatedUnion("type", [
   WidgetEmptyV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
   WidgetBigNumberV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
@@ -4002,7 +4002,7 @@ var BeyondPaperV24Schema = z157.object({
 });
 
 // src/schemas/bypp.v25.schema.ts
-import { z as z158 } from "zod";
+import { z as z158 } from "zod/v3";
 var BeyondPaperV25Schema = z158.object({
   // Format metadata
   version: z158.literal(25),
@@ -4048,7 +4048,7 @@ var BeyondPaperV25Schema = z158.object({
 });
 
 // src/schemas/bypp.v26.schema.ts
-import { z as z159 } from "zod";
+import { z as z159 } from "zod/v3";
 var BeyondPaperV26Schema = z159.object({
   // Format metadata
   version: z159.literal(26),
@@ -4093,7 +4093,7 @@ var BeyondPaperV26Schema = z159.object({
 });
 
 // src/schemas/bypp.v27.schema.ts
-import { z as z160 } from "zod";
+import { z as z160 } from "zod/v3";
 var BeyondPaperV27Schema = z160.object({
   // Format metadata
   version: z160.literal(27),
@@ -4138,10 +4138,10 @@ var BeyondPaperV27Schema = z160.object({
 });
 
 // src/schemas/bypp.v28.schema.ts
-import { z as z162 } from "zod";
+import { z as z162 } from "zod/v3";
 
 // src/models/entity-spawn.v1.schema.ts
-import { z as z161 } from "zod";
+import { z as z161 } from "zod/v3";
 var EntitySpawnV1Schema = z161.object({
   uid: EntitySpawnUidSchema,
   entityUid: EntityUidSchema,
@@ -4197,7 +4197,7 @@ var BeyondPaperV28Schema = z162.object({
 });
 
 // src/schemas/bypp.v29.schema.ts
-import { z as z163 } from "zod";
+import { z as z163 } from "zod/v3";
 var BeyondPaperV29Schema = z163.object({
   // Format metadata
   version: z163.literal(29),
@@ -4248,7 +4248,7 @@ var BeyondPaperV29Schema = z163.object({
 });
 
 // src/schemas/bypp.v30.schema.ts
-import { z as z164 } from "zod";
+import { z as z164 } from "zod/v3";
 var BeyondPaperV30Schema = z164.object({
   // Format metadata
   version: z164.literal(30),
@@ -4302,7 +4302,7 @@ var BeyondPaperV30Schema = z164.object({
 });
 
 // src/schemas/bypp.v31.schema.ts
-import { z as z165 } from "zod";
+import { z as z165 } from "zod/v3";
 var BeyondPaperV31Schema = z165.object({
   // Format metadata
   version: z165.literal(31),
@@ -4356,7 +4356,7 @@ var BeyondPaperV31Schema = z165.object({
 });
 
 // src/schemas/bypp.v32.schema.ts
-import { z as z166 } from "zod";
+import { z as z166 } from "zod/v3";
 var BeyondPaperV32Schema = z166.object({
   // Format metadata
   version: z166.literal(32),
@@ -4410,7 +4410,7 @@ var BeyondPaperV32Schema = z166.object({
 });
 
 // src/schemas/bypp.v33.schema.ts
-import { z as z167 } from "zod";
+import { z as z167 } from "zod/v3";
 var BeyondPaperV33Schema = z167.object({
   // Format metadata
   version: z167.literal(33),
@@ -4468,7 +4468,7 @@ var BeyondPaperV33Schema = z167.object({
 });
 
 // src/schemas/bypp.v34.schema.ts
-import { z as z168 } from "zod";
+import { z as z168 } from "zod/v3";
 var BeyondPaperV34Schema = z168.object({
   // Format metadata
   version: z168.literal(34),
@@ -4526,7 +4526,7 @@ var BeyondPaperV34Schema = z168.object({
 });
 
 // src/schemas/bypp.v35.schema.ts
-import { z as z169 } from "zod";
+import { z as z169 } from "zod/v3";
 var BeyondPaperV35Schema = z169.object({
   // Format metadata
   version: z169.literal(35),
@@ -4584,7 +4584,7 @@ var BeyondPaperV35Schema = z169.object({
 });
 
 // src/schemas/bypp.v36.schema.ts
-import { z as z170 } from "zod";
+import { z as z170 } from "zod/v3";
 var BeyondPaperV36Schema = z170.object({
   // Format metadata
   version: z170.literal(36),
@@ -4642,7 +4642,7 @@ var BeyondPaperV36Schema = z170.object({
 });
 
 // src/schemas/bypp.v37.schema.ts
-import { z as z171 } from "zod";
+import { z as z171 } from "zod/v3";
 var BeyondPaperV37Schema = z171.object({
   // Format metadata
   version: z171.literal(37),
@@ -4700,7 +4700,7 @@ var BeyondPaperV37Schema = z171.object({
 });
 
 // src/schemas/bypp.v38.schema.ts
-import { z as z172 } from "zod";
+import { z as z172 } from "zod/v3";
 var BeyondPaperV38Schema = z172.object({
   // Format metadata
   version: z172.literal(38),
@@ -4758,7 +4758,7 @@ var BeyondPaperV38Schema = z172.object({
 });
 
 // src/schemas/bypp.v39.schema.ts
-import { z as z173 } from "zod";
+import { z as z173 } from "zod/v3";
 var BeyondPaperV39Schema = z173.object({
   // Format metadata
   version: z173.literal(39),
@@ -4816,7 +4816,7 @@ var BeyondPaperV39Schema = z173.object({
 });
 
 // src/schemas/bypp.v40.schema.ts
-import { z as z174 } from "zod";
+import { z as z174 } from "zod/v3";
 var BeyondPaperV40Schema = z174.object({
   // Format metadata
   version: z174.literal(40),
@@ -6488,7 +6488,7 @@ var validateStep = (current, version) => {
 };
 
 // src/models/system-variable.v31.schema.ts
-import { z as z175 } from "zod";
+import { z as z175 } from "zod/v3";
 var SystemVariableUidV31Schema = z175.enum([
   "system-name",
   "system-description",

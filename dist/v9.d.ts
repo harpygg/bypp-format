@@ -1,15 +1,15 @@
-export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-CHlA_Vcm.js';
-export { B as BeyondPaper, a as BeyondPaperSchema, o as Entity, p as EntitySchema, v as SceneBackground, w as SceneBackgroundSchema, z as SceneMapSchema, D as Sheet, F as SheetSchema } from './sheet.v5.schema-BjOXbQGF.js';
-export { S as Style, a as StyleSchema } from './with-style.v3.schema-CRS9RH_7.js';
-export { a as TagCategorySchema, c as TagSchema } from './tag.v2.schema-cp-MWEmd.js';
-export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-CDirr9JV.js';
-export { j as Chunk, k as ChunkSchema } from './chunk.v2.schema-Cq-0Zwj9.js';
-export { b as DatasetSchema } from './dataset.v2.schema-4NEPhOWF.js';
-export { c as DialectSchema } from './dialect.v2.schema-CzdS9gNw.js';
-export { b as Asset, c as AssetSchema } from './asset.v2.schema-BSH35ozj.js';
-export { V as Variable, b as VariableSchema } from './variable.v7.schema-C8nZt-w4.js';
-export { W as Widget, a as WidgetSchema } from './widget.v7.schema-BzL5KGjn.js';
-import 'zod';
+export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-BlaGs4B2.js';
+export { B as BeyondPaper, a as BeyondPaperSchema, o as Entity, p as EntitySchema, v as SceneBackground, w as SceneBackgroundSchema, z as SceneMapSchema, D as Sheet, F as SheetSchema } from './sheet.v5.schema-DEXiZn4m.js';
+export { S as Style, a as StyleSchema } from './with-style.v3.schema-C8Na9bib.js';
+export { a as TagCategorySchema, c as TagSchema } from './tag.v2.schema-B-wRPwOT.js';
+export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-DqDNWNur.js';
+export { j as Chunk, k as ChunkSchema } from './chunk.v2.schema-DiziokR2.js';
+export { b as DatasetSchema } from './dataset.v2.schema-C1LTqfK0.js';
+export { c as DialectSchema } from './dialect.v2.schema-DYqUh7yw.js';
+export { b as Asset, c as AssetSchema } from './asset.v2.schema-C5IAL5Pr.js';
+export { V as Variable, b as VariableSchema } from './variable.v7.schema-DrmP2weV.js';
+export { W as Widget, a as WidgetSchema } from './widget.v7.schema-DnnQ8RoR.js';
+import 'zod/v3';
 
 /**
  * Frozen entry point for bypp format **v9**, imported as `bypp-format/v9`.
