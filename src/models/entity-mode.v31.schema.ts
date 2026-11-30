@@ -21,7 +21,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { TranslatableTextV2Schema } from "../mixins/translatable-text.v2.schema";
 import { EntityModeUidSchema, EntitySpawnUidSchema } from "../uid";
 import { VariableUpdateV26Schema } from "./variable.v10.schema";

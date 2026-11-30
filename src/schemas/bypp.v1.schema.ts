@@ -10,7 +10,7 @@
  * were introduced in v2.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { AssetV1Schema } from "../models/asset.v1.schema";
 import { ChunkV1Schema } from "../models/chunk.v1.schema";
 import { DatasetV1Schema } from "../models/dataset.v1.schema";

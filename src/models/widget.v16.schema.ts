@@ -5,7 +5,7 @@
  * is v15's, its `credit` swapped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithArtistCreditV1Schema } from "../mixins/with-artist-credit.v1.schema";
 import { WidgetPipsV15Schema, WidgetV15Schema } from "./widget.v15.schema";
 

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { StyleV2Schema } from "./with-style.v2.schema";
 
 /**

@@ -13,7 +13,7 @@
  * what to show without it.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithIconV1Schema } from "../mixins/with-icon.v1.schema";
 import { WithScenesV2Schema } from "../mixins/with-scenes.v2.schema";
 import { EntityUidSchema } from "../uid";

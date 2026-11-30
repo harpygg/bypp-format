@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithArchiveV1Schema } from "../mixins/with-archive.v1.schema";
 import { WithAssetsV1Schema } from "../mixins/with-assets.v1.schema";
 import { WithDataV1Schema } from "../mixins/with-data.v1.schema";

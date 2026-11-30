@@ -4,7 +4,7 @@
  * instead of v8's written-out `credit`. Nothing else changes.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithArtistCreditV1Schema } from "../mixins/with-artist-credit.v1.schema";
 import { WithScenesV2Schema } from "../mixins/with-scenes.v2.schema";
 import { EntityUidSchema } from "../uid";

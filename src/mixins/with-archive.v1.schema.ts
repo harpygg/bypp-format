@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 
 /**
  * Mixin: a single boolean flag indicating whether an item is archived.

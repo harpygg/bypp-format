@@ -13,7 +13,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import {
   WidgetActionRollV18Schema,
   WidgetEntityGridV18Schema,

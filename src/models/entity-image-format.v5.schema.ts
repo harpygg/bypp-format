@@ -18,7 +18,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithImagesUrlsV2Schema } from "../mixins/with-images-urls.v2.schema";
 
 /** The canonical entity image renditions. Order is not significant. */

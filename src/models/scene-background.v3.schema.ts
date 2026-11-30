@@ -9,7 +9,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithImagesUrlsV3Schema } from "../mixins/with-images-urls.v3.schema";
 import { WithVideoUrlsV2Schema } from "../mixins/with-video-urls.v2.schema";
 import { SceneBackgroundBaseV2Schema } from "./scene-background.v2.schema";

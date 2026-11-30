@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 
 /**
  * Mixin: optional 2D size (width × height) for items laid out on a

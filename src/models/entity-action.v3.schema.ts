@@ -9,7 +9,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { EntityActionV2Schema } from "./entity-action.v2.schema";
 
 export const EntityActionV3Schema = EntityActionV2Schema.extend({

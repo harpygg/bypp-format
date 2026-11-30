@@ -26,7 +26,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 
 export const SystemVariableUidV31Schema = z.enum([
   "system-name",

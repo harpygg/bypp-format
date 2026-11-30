@@ -24,7 +24,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithStyleV3Schema } from "../mixins/with-style.v3.schema";
 import { VariableUidSchema } from "../uid";
 import { WidgetBaseV1Schema } from "./widget.v1.schema";

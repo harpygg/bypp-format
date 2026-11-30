@@ -16,7 +16,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithScenesV2Schema } from "../mixins/with-scenes.v2.schema";
 import { EntityUidSchema } from "../uid";
 import { EntityActionV1Schema } from "./entity-action.v1.schema";

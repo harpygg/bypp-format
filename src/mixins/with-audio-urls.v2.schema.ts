@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 
 /**
  * Well-known audio file extensions producers commonly emit. Use this as

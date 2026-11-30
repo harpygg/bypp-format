@@ -11,7 +11,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithCreditV1Schema } from "../mixins/with-credit.v1.schema";
 import {
   CustomImageSceneBackgroundV3Schema,

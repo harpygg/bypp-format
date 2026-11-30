@@ -22,7 +22,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { EntityRefVariableV9Schema } from "./variable.v9.schema";
 import {
   BooleanVariableV11Schema,

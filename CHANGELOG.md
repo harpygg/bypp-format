@@ -9,6 +9,27 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Package 41.1.0 — 2026-11
+
+The format is unchanged (still v41). Only the package moves.
+
+### Changed
+
+- **Schemas import `zod/v3`** instead of `zod`. That path exists in zod
+  3.25+ and in zod 4, and is the same zod 3 API in both: the schemas
+  behave exactly as before, whichever zod the reader installed. A reader
+  can move to zod 4 without this package breaking.
+- **The `zod` peer dependency is `^3.25.0 || ^4.0.0`** (was `^3.22.0`). A
+  reader on zod 3.22 to 3.24 must upgrade to 3.25 or later.
+
+### Package version
+
+- **The package's major version is the format version again.** It
+  followed the format up to 20.0.0, then stayed there while the format
+  went on to v41: hence the jump from 20.0.0 to 41.1.0. From now on, a
+  format version N ships as package N.0.0, and a change to the package
+  alone bumps the minor.
+
 ## Format v41 — 2026-11
 
 ### Removed

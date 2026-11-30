@@ -22,7 +22,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { EntityImageFormatV5Schema } from "./entity-image-format.v5.schema";
 import {
   WidgetBarV1Schema,

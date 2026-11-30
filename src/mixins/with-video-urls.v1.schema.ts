@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 
 /**
  * Pixel dimensions for any rasterized asset (image, video). Carried

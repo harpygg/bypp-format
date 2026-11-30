@@ -6,7 +6,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import type { z } from "zod";
+import type { z } from "zod/v3";
 import { DatasetV7Schema } from "./dataset.v7.schema";
 
 export const DatasetV8Schema = DatasetV7Schema.omit({ laneWidgetUids: true });

@@ -4,7 +4,7 @@
  * instead of v4's written-out `credit`.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithArtistCreditV1Schema } from "../mixins/with-artist-credit.v1.schema";
 import {
   CustomImageSceneMapV4Schema,

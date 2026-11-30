@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 
 /**
  * Mixin: optional 2D position on a canvas, in pixels from the top-left

@@ -13,7 +13,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { StyleV2Schema } from "../mixins/with-style.v2.schema";
 import { SheetV3Schema } from "./sheet.v3.schema";
 

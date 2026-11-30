@@ -20,7 +20,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { TranslatableTextV2Schema } from "../mixins/translatable-text.v2.schema";
 import { ChoiceOptionV1Schema } from "./variable.v1.schema";
 import {

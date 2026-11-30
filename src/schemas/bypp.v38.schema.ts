@@ -20,7 +20,7 @@
  * for the rules around forking a sub-schema for future versions.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ArtistV33Schema } from "../models/artist.v33.schema";
 import { AssetV4Schema } from "../models/asset.v4.schema";
 import { BundleCreditV29Schema } from "../models/bundle-credit.v29.schema";

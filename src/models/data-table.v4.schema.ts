@@ -9,7 +9,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithLocalizedNameV2Schema } from "../mixins/with-localized-name.v2.schema";
 import { DataTableUidSchema } from "../uid";
 import {

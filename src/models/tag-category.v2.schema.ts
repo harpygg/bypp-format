@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithIconV1Schema } from "../mixins/with-icon.v1.schema";
 import { TagCategoryV1Schema } from "./tag-category.v1.schema";
 

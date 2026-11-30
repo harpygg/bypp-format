@@ -16,7 +16,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { DatasetCategoryUidSchema } from "../uid";
 import { DatasetV6Schema } from "./dataset.v6.schema";
 

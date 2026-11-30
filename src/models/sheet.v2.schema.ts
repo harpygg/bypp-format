@@ -22,7 +22,7 @@
  *    itself.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithImagesUrlsV1Schema } from "../mixins/with-images-urls.v1.schema";
 import { DatasetUidSchema, SheetUidSchema, WidgetUidSchema } from "../uid";
 

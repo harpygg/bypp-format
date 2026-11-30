@@ -15,7 +15,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithNameV1Schema } from "../mixins/with-name.v1.schema";
 import {
   DatasetUidSchema,

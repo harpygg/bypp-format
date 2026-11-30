@@ -1,4 +1,4 @@
-import type { z } from "zod";
+import type { z } from "zod/v3";
 import { BeyondPaperV1Schema } from "../schemas/bypp.v1.schema";
 import { BeyondPaperV2Schema } from "../schemas/bypp.v2.schema";
 import { BeyondPaperV3Schema } from "../schemas/bypp.v3.schema";

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithAreaV1Schema } from "../mixins/with-area.v1.schema";
 import { WithNameV1Schema } from "../mixins/with-name.v1.schema";
 import { WithPositionV1Schema } from "../mixins/with-position.v1.schema";

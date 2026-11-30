@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { TranslatableTextV2Schema } from "./translatable-text.v2.schema";
 
 /**

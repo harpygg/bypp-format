@@ -16,7 +16,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithCreditV1Schema } from "../mixins/with-credit.v1.schema";
 import { WithStyleV3Schema } from "../mixins/with-style.v3.schema";
 import { EntityImageFormatV5Schema } from "./entity-image-format.v5.schema";

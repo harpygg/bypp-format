@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithImagesUrlsV2Schema } from "../mixins/with-images-urls.v2.schema";
 import { DatasetUidSchema, SheetUidSchema, WidgetUidSchema } from "../uid";
 

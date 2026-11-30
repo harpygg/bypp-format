@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 
 /**
  * Mixin: archive flag. In v2, `isArchived` defaults to `false` — most

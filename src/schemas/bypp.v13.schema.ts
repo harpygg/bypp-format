@@ -27,7 +27,7 @@
  * for the rules around forking a sub-schema for future versions.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { AssetV3Schema } from "../models/asset.v3.schema";
 import { ChunkV11Schema } from "../models/chunk.v11.schema";
 import { DataTableV3Schema } from "../models/data-table.v3.schema";

@@ -19,7 +19,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithDataV1Schema } from "../mixins/with-data.v1.schema";
 import {
   EntityModeUidSchema,

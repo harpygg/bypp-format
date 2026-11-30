@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithImagesUrlsV2Schema } from "./with-images-urls.v2.schema";
 import { ImageDimensionsV1Schema } from "./with-video-urls.v1.schema";
 

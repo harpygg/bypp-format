@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithNameV1Schema } from "../mixins/with-name.v1.schema";
 import { DatasetUidSchema, SheetUidSchema, TagUidSchema } from "../uid";
 import { EntityTypeV1Schema } from "./entity.v1.schema";

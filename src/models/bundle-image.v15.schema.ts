@@ -4,7 +4,7 @@
  * v14's written-out `credit`.
  */
 
-import type { z } from "zod";
+import type { z } from "zod/v3";
 import { WithArtistCreditV1Schema } from "../mixins/with-artist-credit.v1.schema";
 import { WithImagesUrlsV3Schema } from "../mixins/with-images-urls.v3.schema";
 

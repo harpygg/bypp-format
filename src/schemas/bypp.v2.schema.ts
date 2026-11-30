@@ -20,7 +20,7 @@
  *      `Migrator<BeyondPaperV2, BeyondPaperV3>`.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { AssetV1Schema } from "../models/asset.v1.schema";
 import { ChunkV1Schema } from "../models/chunk.v1.schema";
 import { DataTableV2Schema } from "../models/data-table.v2.schema";

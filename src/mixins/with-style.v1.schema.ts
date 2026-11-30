@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 
 /**
  * CSS-like styling for a widget (or any item that supports inline style).

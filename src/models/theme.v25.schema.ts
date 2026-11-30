@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { StyleV6Schema } from "../mixins/with-style.v6.schema";
 import { TagUidSchema } from "../uid";
 

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import {
   ChunkBaseV2Schema,
   ChunkGalleryV2Schema,

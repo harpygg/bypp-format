@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { CcLicenseV3Schema } from "../schemas/bypp.v3.schema";
 
 /**

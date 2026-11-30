@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 
 /**
  * A record of locale-keyed strings. Used for content shipped across languages

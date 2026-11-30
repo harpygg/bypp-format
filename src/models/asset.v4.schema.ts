@@ -4,7 +4,7 @@
  * instead of v3's written-out `credit`. Nothing else changes.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithArtistCreditV1Schema } from "../mixins/with-artist-credit.v1.schema";
 import {
   AssetBaseV3Schema,

@@ -19,7 +19,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { SheetV7Schema } from "./sheet.v7.schema";
 
 export const SheetV8Schema = SheetV7Schema.extend({

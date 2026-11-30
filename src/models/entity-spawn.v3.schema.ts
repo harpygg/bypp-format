@@ -10,7 +10,7 @@
  * This file MUST NOT be modified once shipped.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ListOptionV35Schema } from "./entity-mode.v35.schema";
 import { EntitySpawnV2Schema } from "./entity-spawn.v2.schema";
 

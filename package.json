@@ -1,6 +1,6 @@
 {
   "name": "bypp-format",
-  "version": "20.0.0",
+  "version": "41.1.0",
   "description": "Beyond Paper format \u2014 open schema for tabletop RPG content",
   "type": "module",
   "main": "dist/index.cjs",
@@ -374,7 +374,7 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
-    "zod": "^3.22.0"
+    "zod": "^3.25.0 || ^4.0.0"
   },
   "dependencies": {
     "tsup": "^8.5.1",
@@ -382,7 +382,7 @@
   },
   "devDependencies": {
     "vitest": "^1.4.0",
-    "zod": "^3.22.4"
+    "zod": "3.25.76"
   },
   "license": "MIT"
 }

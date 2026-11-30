@@ -354,7 +354,10 @@ needs a new variant:
      3: BeyondPaperV3Schema,
    };
    ```
-6. **Bump** `BYPP_FORMAT_VERSION` in `version.ts` from `2` to `3`.
+6. **Bump** `BYPP_FORMAT_VERSION` in `version.ts` from `2` to `3`, and
+   the package's `version` in `package.json` to `3.0.0` (the package's
+   major is the format version; a change to the package alone bumps the
+   minor).
 7. **Update** `src/index.ts`:
    - Add `BeyondPaperV3Schema` / `BeyondPaperV3` to the per-version exports.
    - Add the `WidgetV3*` exports under "Versioned sub-schemas".

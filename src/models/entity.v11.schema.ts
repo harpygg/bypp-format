@@ -4,7 +4,7 @@
  * and CON to its bearer's saving throws. Nothing else changes.
  */
 
-import { z } from "zod";
+import { z } from "zod/v3";
 import { WithScenesV2Schema } from "../mixins/with-scenes.v2.schema";
 import { EntityUidSchema } from "../uid";
 import { GroupRankV1Schema } from "./entity.v1.schema";
