@@ -1,5 +1,5 @@
-export { B as BeyondPaper, a as BeyondPaperSchema, N as NumberVariable, c as NumberVariableSchema, V as Variable, d as VariableSchema, W as Widget, e as WidgetBigNumber, f as WidgetBigNumberSchema, g as WidgetSchema } from './widget.v19.schema-BhI3KBlL.js';
 export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-BlaGs4B2.js';
+export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v41.schema-CuSbzLNb.js';
 export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-DvNha3ez.js';
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-B0KxIfTE.js';
 export { C as Credit, a as CreditSchema } from './with-credit.v1.schema-D1l0L-xc.js';
@@ -7,7 +7,8 @@ export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-Cu0en7
 export { f as EntityType, T as Theme, p as ThemeSchema, q as ThemeStyle, r as ThemeStyleSchema, s as ThemeTagStyle, t as ThemeTagStyleSchema } from './theme.v25.schema-vmiWplwa.js';
 export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as ActionSectionsSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-BaoHYox9.js';
 export { C as ChoiceOption, c as ChoiceOptionSchema, b as DataTableColumn, o as DataTableSchema } from './data-table.v4.schema-C7GvViTo.js';
-export { E as EntityAction, e as EntityActionSchema, j as EntityShortcut, a as EntityShortcutRow, k as EntityShortcutRowSchema, l as EntityShortcutSchema, I as ItemKind, t as ItemKindSchema, v as ShortcutActionFrom, w as ShortcutActionFromSchema, x as SpawnOwner, y as SpawnOwnerSchema, S as StackOrderEntry, z as StackOrderEntrySchema, D as SystemVariableUid, F as SystemVariableUidSchema } from './entity-action.v3.schema-Bsa5Uu0C.js';
+export { h as EntityShortcut, E as EntityShortcutRow, i as EntityShortcutRowSchema, j as EntityShortcutSchema, I as ItemKind, r as ItemKindSchema, t as ShortcutActionFrom, u as ShortcutActionFromSchema, v as SpawnOwner, w as SpawnOwnerSchema, S as StackOrderEntry, x as StackOrderEntrySchema, z as SystemVariableUid, B as SystemVariableUidSchema } from './entity.v8.schema-BpvJgEw2.js';
+export { E as EntityAction, a as EntityActionSchema } from './entity-action.v3.schema-BZmcvaQp.js';
 export { P as PipsLayout, a as PipsLayoutSchema } from './widget.v15.schema-Dn3T3QPE.js';
 export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-D2vFKCsA.js';
 export { a as DialectSchema } from './dialect.v3.schema-DNA7NtrN.js';
@@ -18,6 +19,7 @@ export { A as Artist, a as ArtistCredit, b as ArtistCreditSchema, c as ArtistSch
 export { C as CharacterEntity, a as CharacterEntitySchema, E as Entity, b as EntitySchema } from './entity.v12.schema-C6Y6hM6c.js';
 export { E as EntityMode, b as EntityModeSchema, a as EntitySpawn, c as EntitySpawnSchema, L as ListOption, d as ListOptionSchema, M as ModeListUpdate, e as ModeListUpdateSchema } from './entity-spawn.v3.schema-Dq3cB3hk.js';
 export { A as AttributesSet, a as AttributesSetLane, b as AttributesSetLaneSchema, c as AttributesSetSchema, D as Dataset, d as DatasetSchema, e as WidgetActionRoll, g as WidgetEntityGrid, i as WidgetPips, j as WidgetPipsSchema, W as WidgetSlot, k as WidgetSlotSchema } from './widget.v18.schema-DZykALc2.js';
+export { N as NumberVariable, b as NumberVariableSchema, V as Variable, c as VariableSchema, W as Widget, d as WidgetBigNumber, e as WidgetBigNumberSchema, f as WidgetSchema } from './widget.v19.schema-DlTgC-o-.js';
 export { S as SpawnRefGameDisplay, k as SpawnRefGameDisplaySchema } from './variable.v14.schema-CIsMVcEb.js';
 export { D as DatasetCondition, a as DatasetConditionSchema } from './dataset.v6.schema-hZ_BCH2S.js';
 export { C as CategoryByDataset, d as CategoryByDatasetSchema, e as ChoiceVariable, f as ChoiceVariableSchema, c as DatasetCategory, k as DatasetCategorySchema, n as EntityLookupVariable, p as EntityRefVariable, E as EntitySpawnRefVariable, r as EntitySpawnRefVariableSchema, R as RollVariable, v as RollVariableSchema } from './variable.v16.schema-BppjU717.js';

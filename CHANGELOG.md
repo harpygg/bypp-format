@@ -9,6 +9,47 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v42 — 2026-12
+
+### Added
+
+- **An action gives options and entities, for good.** A `roll` variable
+  (`src/models/variable.v18.schema.ts`) and an entity's own action
+  (`src/models/entity-action.v4.schema.ts`, carried by
+  `src/models/entity.v13.schema.ts`) gain two optional sections, run after
+  `updates`:
+  - `lists[]`: `{ kind: "add" | "remove", variableUid, options }` on a
+    `choice` or a `dataTableRef`. "Learn" adds Athletics to Rana's skills.
+    An option is a uid, as on a mode's lines (v35). On an attribute of one
+    option, `add` sets it and `remove` clears it.
+  - `entityLists[]`: `{ kind: "add" | "remove", variableUid, entityUids }` on an
+    `entitySpawnRef` or an `entityRef`. "Eat" on the Mushroom Rana carries
+    gives Poisoned to her Conditions. On spawns, an entity given becomes one
+    spawn there, never two, and taken back every spawn of it there goes; on
+    references, it is listed once, or unlisted.
+
+  Up to v41 an action could only set attributes to what a formula computes:
+  a list takes no formula, so these actions were dropped on export. Unlike a
+  mode's lines, which hold while the mode is checked, an action's stay once
+  it has run.
+
+### Migrations
+
+- **v41 → v42** infers nothing: a v41 action gives nothing.
+- **v42 → v41** drops `lists` and `entityLists` from every `roll` variable and
+  every entity's own action. The Mushroom's "Eat" keeps its dice, its
+  formulas and its message, and no longer poisons.
+
+### Package
+
+- **Installing the package runs nothing.** The built `dist/` is committed
+  with each version, so the `prepare` script that rebuilt it on install is
+  gone. Recent pnpm (10.34 here) refuses to run a git-hosted package's
+  scripts unless its exact commit is allow-listed: a reader would have had
+  to edit that list at every version.
+- **`tsup` and `typescript` are dev dependencies** (they were runtime
+  ones): a reader no longer installs a bundler to read a schema.
+
 ## Package 41.1.0 — 2026-11
 
 The format is unchanged (still v41). Only the package moves.

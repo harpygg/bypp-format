@@ -182,6 +182,10 @@ export {
   BeyondPaperV41Schema,
   type BeyondPaperV41,
 } from "./schemas/bypp.v41.schema";
+export {
+  BeyondPaperV42Schema,
+  type BeyondPaperV42,
+} from "./schemas/bypp.v42.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1318,6 +1322,43 @@ export {
   type WidgetV19,
   type WidgetBigNumberV19,
 } from "./models/widget.v19.schema";
+
+// v42: an action gives options and entities.
+export {
+  VariableV18Schema,
+  RollVariableV18Schema,
+  ActionSectionsV42Schema,
+  ActionListLineV42Schema,
+  ActionEntityListLineV42Schema,
+  type VariableV18,
+  type RollVariableV18,
+  type ActionSectionsV42,
+  type ActionListLineV42,
+  type ActionEntityListLineV42,
+} from "./models/variable.v18.schema";
+export {
+  EntityActionV4Schema,
+  type EntityActionV4,
+} from "./models/entity-action.v4.schema";
+export {
+  EntityV13Schema,
+  EntityBaseV13Schema,
+  CharacterEntityV13Schema,
+  CreatureEntityV13Schema,
+  GroupEntityV13Schema,
+  PlaceEntityV13Schema,
+  ItemEntityV13Schema,
+  NoteEntityV13Schema,
+  AbilityEntityV13Schema,
+  StoryEntityV13Schema,
+  EventEntityV13Schema,
+  type EntityV13,
+  type EntityBaseV13,
+  type CharacterEntityV13,
+  type CreatureEntityV13,
+  type GroupEntityV13,
+  type PlaceEntityV13,
+} from "./models/entity.v13.schema";
 export {
   VariableV14Schema,
   NumberVariableV14Schema,
@@ -1536,29 +1577,27 @@ export {
   type DialectV3 as Dialect,
 } from "./models/dialect.v3.schema";
 
-// Current entity aliases point at v12 — a character carries `activeModes`
-// (v39); every other variant, and the base, are v11's.
+// Current entity aliases point at v13 — an entity's own actions give
+// options and entities (v42).
 export {
-  EntityV12Schema as EntitySchema,
-  CharacterEntityV12Schema as CharacterEntitySchema,
-  type EntityV12 as Entity,
-  type CharacterEntityV12 as CharacterEntity,
-} from "./models/entity.v12.schema";
-export {
-  EntityBaseV11Schema as EntityBaseSchema,
-  CreatureEntityV11Schema as CreatureEntitySchema,
-  GroupEntityV11Schema as GroupEntitySchema,
-  PlaceEntityV11Schema as PlaceEntitySchema,
-  ItemEntityV11Schema as ItemEntitySchema,
-  NoteEntityV11Schema as NoteEntitySchema,
-  AbilityEntityV11Schema as AbilityEntitySchema,
-  StoryEntityV11Schema as StoryEntitySchema,
-  EventEntityV11Schema as EventEntitySchema,
-  type EntityBaseV11 as EntityBase,
-  type CreatureEntityV11 as CreatureEntity,
-  type GroupEntityV11 as GroupEntity,
-  type PlaceEntityV11 as PlaceEntity,
-} from "./models/entity.v11.schema";
+  EntityV13Schema as EntitySchema,
+  CharacterEntityV13Schema as CharacterEntitySchema,
+  EntityBaseV13Schema as EntityBaseSchema,
+  CreatureEntityV13Schema as CreatureEntitySchema,
+  GroupEntityV13Schema as GroupEntitySchema,
+  PlaceEntityV13Schema as PlaceEntitySchema,
+  ItemEntityV13Schema as ItemEntitySchema,
+  NoteEntityV13Schema as NoteEntitySchema,
+  AbilityEntityV13Schema as AbilityEntitySchema,
+  StoryEntityV13Schema as StoryEntitySchema,
+  EventEntityV13Schema as EventEntitySchema,
+  type EntityV13 as Entity,
+  type CharacterEntityV13 as CharacterEntity,
+  type EntityBaseV13 as EntityBase,
+  type CreatureEntityV13 as CreatureEntity,
+  type GroupEntityV13 as GroupEntity,
+  type PlaceEntityV13 as PlaceEntity,
+} from "./models/entity.v13.schema";
 export {
   ItemKindV31Schema as ItemKindSchema,
   type ItemKindV31 as ItemKind,
@@ -1574,9 +1613,9 @@ export {
 } from "./models/entity-subtype.v30.schema";
 
 export {
-  EntityActionV3Schema as EntityActionSchema,
-  type EntityActionV3 as EntityAction,
-} from "./models/entity-action.v3.schema";
+  EntityActionV4Schema as EntityActionSchema,
+  type EntityActionV4 as EntityAction,
+} from "./models/entity-action.v4.schema";
 export {
   StackOrderEntryV31Schema as StackOrderEntrySchema,
   type StackOrderEntryV31 as StackOrderEntry,
@@ -1692,11 +1731,16 @@ export {
 // v37: a number carries `refresh`.
 // v38: every variant loses `icon` and carries `categoryByDataset`.
 // v41: a number and a formula lose `gameDisplay`.
+// v42: a roll gains `lists` and `entityLists`.
 export {
-  VariableV17Schema as VariableSchema,
+  VariableV18Schema as VariableSchema,
+  RollVariableV18Schema as RollVariableSchema,
+  type VariableV18 as Variable,
+  type RollVariableV18 as RollVariable,
+} from "./models/variable.v18.schema";
+export {
   NumberVariableV17Schema as NumberVariableSchema,
   FormulaVariableV17Schema as FormulaVariableSchema,
-  type VariableV17 as Variable,
   type NumberVariableV17 as NumberVariable,
   type FormulaVariableV17 as FormulaVariable,
 } from "./models/variable.v17.schema";
@@ -1706,7 +1750,6 @@ export {
   TextVariableV16Schema as TextVariableSchema,
   BooleanVariableV16Schema as BooleanVariableSchema,
   ChoiceVariableV16Schema as ChoiceVariableSchema,
-  RollVariableV16Schema as RollVariableSchema,
   DataTableRefVariableV16Schema as DataTableRefVariableSchema,
   DataTableLookupVariableV16Schema as DataTableLookupVariableSchema,
   ImageVariableV16Schema as ImageVariableSchema,
@@ -1718,7 +1761,6 @@ export {
   type TextVariableV16 as TextVariable,
   type BooleanVariableV16 as BooleanVariable,
   type ChoiceVariableV16 as ChoiceVariable,
-  type RollVariableV16 as RollVariable,
   type DataTableRefVariableV16 as DataTableRefVariable,
   type DataTableLookupVariableV16 as DataTableLookupVariable,
   type ImageVariableV16 as ImageVariable,
@@ -1743,10 +1785,16 @@ export {
   type ChoiceOptionV27 as ChoiceOption,
 } from "./models/variable.v11.schema";
 export {
-  ActionSectionsV26Schema as ActionSectionsSchema,
+  ActionSectionsV42Schema as ActionSectionsSchema,
+  ActionListLineV42Schema as ActionListLineSchema,
+  ActionEntityListLineV42Schema as ActionEntityListLineSchema,
+  type ActionSectionsV42 as ActionSections,
+  type ActionListLineV42 as ActionListLine,
+  type ActionEntityListLineV42 as ActionEntityListLine,
+} from "./models/variable.v18.schema";
+export {
   ActionRollV26Schema as ActionRollSchema,
   VariableUpdateV26Schema as VariableUpdateSchema,
-  type ActionSectionsV26 as ActionSections,
   type ActionRollV26 as ActionRoll,
   type VariableUpdateV26 as VariableUpdate,
 } from "./models/variable.v10.schema";
@@ -1990,7 +2038,7 @@ export { WithLocalizedNameV2Schema as WithLocalizedNameSchema } from "./mixins/w
 // For consumers (like Harpy) that have their own types with the same
 // names and want to avoid `import { Entity as ByppEntity }` aliasing.
 
-export type { EntityV12 as ByppEntity } from "./models/entity.v12.schema";
+export type { EntityV13 as ByppEntity } from "./models/entity.v13.schema";
 export type { EntityModeV35 as ByppEntityMode } from "./models/entity-mode.v35.schema";
 export type { ModeListUpdateV35 as ByppModeListUpdate } from "./models/entity-mode.v35.schema";
 export type { StackOrderEntryV31 as ByppStackOrderEntry } from "./models/entity-mode.v31.schema";
@@ -1998,7 +2046,9 @@ export type { ItemKindV31 as ByppItemKind } from "./models/entity.v8.schema";
 export type { EntityShortcutRowV31 as ByppEntityShortcutRow } from "./models/entity-shortcut.v31.schema";
 export type { EntitySubtypeV30 as ByppEntitySubtype } from "./models/entity-subtype.v30.schema";
 export type { EntityBaseV6 as ByppEntityBase } from "./models/entity.v6.schema";
-export type { EntityActionV3 as ByppEntityAction } from "./models/entity-action.v3.schema";
+export type { EntityActionV4 as ByppEntityAction } from "./models/entity-action.v4.schema";
+export type { ActionListLineV42 as ByppActionListLine } from "./models/variable.v18.schema";
+export type { ActionEntityListLineV42 as ByppActionEntityListLine } from "./models/variable.v18.schema";
 export type { EntitySpawnV3 as ByppEntitySpawn } from "./models/entity-spawn.v3.schema";
 export type { VariableUpdateV26 as ByppVariableUpdate } from "./models/variable.v10.schema";
 export type { CharacterEntityV4 as ByppCharacterEntity } from "./models/entity.v4.schema";
@@ -2020,7 +2070,7 @@ export type { DatasetV8 as ByppDataset } from "./models/dataset.v8.schema";
 export type { AttributesSetV40 as ByppAttributesSet } from "./models/attributes-set.v40.schema";
 export type { DatasetCategoryV7 as ByppDatasetCategory } from "./models/dataset.v7.schema";
 export type { DatasetConditionV6 as ByppDatasetCondition } from "./models/dataset.v6.schema";
-export type { VariableV17 as ByppVariable } from "./models/variable.v17.schema";
+export type { VariableV18 as ByppVariable } from "./models/variable.v18.schema";
 export type { NumberVariableV17 as ByppNumberVariable } from "./models/variable.v17.schema";
 export type { EntitySpawnRefVariableV16 as ByppEntitySpawnRefVariable } from "./models/variable.v16.schema";
 export type { SpawnRefGameDisplayV14 as ByppSpawnRefGameDisplay } from "./models/variable.v14.schema";

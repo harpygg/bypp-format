@@ -1,6 +1,6 @@
 {
   "name": "bypp-format",
-  "version": "41.1.0",
+  "version": "42.0.0",
   "description": "Beyond Paper format \u2014 open schema for tabletop RPG content",
   "type": "module",
   "main": "dist/index.cjs",
@@ -347,6 +347,16 @@
         "default": "./dist/v41.cjs"
       }
     },
+    "./v42": {
+      "import": {
+        "types": "./dist/v42.d.ts",
+        "default": "./dist/v42.js"
+      },
+      "require": {
+        "types": "./dist/v42.d.cts",
+        "default": "./dist/v42.cjs"
+      }
+    },
     "./icons": {
       "import": {
         "types": "./dist/icons.d.ts",
@@ -367,7 +377,6 @@
     "src/icons.json"
   ],
   "scripts": {
-    "prepare": "tsup",
     "build": "tsup",
     "test": "vitest run",
     "examples:emit": "UPDATE_EXAMPLES=1 vitest run src/examples.test.ts",
@@ -376,11 +385,9 @@
   "peerDependencies": {
     "zod": "^3.25.0 || ^4.0.0"
   },
-  "dependencies": {
-    "tsup": "^8.5.1",
-    "typescript": "^5.5.0"
-  },
   "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.5.0",
     "vitest": "^1.4.0",
     "zod": "3.25.76"
   },
