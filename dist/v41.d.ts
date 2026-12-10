@@ -4,7 +4,7 @@ export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as 
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-B0KxIfTE.js';
 export { C as Credit, a as CreditSchema } from './with-credit.v1.schema-D1l0L-xc.js';
 export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-Cu0en7n6.js';
-export { f as EntityType, T as Theme, p as ThemeSchema, q as ThemeStyle, r as ThemeStyleSchema, s as ThemeTagStyle, t as ThemeTagStyleSchema } from './theme.v25.schema-vmiWplwa.js';
+export { f as EntityType } from './entity.v1.schema-Djl6hMCr.js';
 export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as ActionSectionsSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-BaoHYox9.js';
 export { C as ChoiceOption, c as ChoiceOptionSchema, b as DataTableColumn, o as DataTableSchema } from './data-table.v4.schema-C7GvViTo.js';
 export { h as EntityShortcut, E as EntityShortcutRow, i as EntityShortcutRowSchema, j as EntityShortcutSchema, I as ItemKind, r as ItemKindSchema, t as ShortcutActionFrom, u as ShortcutActionFromSchema, v as SpawnOwner, w as SpawnOwnerSchema, S as StackOrderEntry, x as StackOrderEntrySchema, z as SystemVariableUid, B as SystemVariableUidSchema } from './entity.v8.schema-BpvJgEw2.js';
@@ -23,6 +23,7 @@ export { N as NumberVariable, b as NumberVariableSchema, V as Variable, c as Var
 export { S as SpawnRefGameDisplay, k as SpawnRefGameDisplaySchema } from './variable.v14.schema-CIsMVcEb.js';
 export { D as DatasetCondition, a as DatasetConditionSchema } from './dataset.v6.schema-hZ_BCH2S.js';
 export { C as CategoryByDataset, d as CategoryByDatasetSchema, e as ChoiceVariable, f as ChoiceVariableSchema, c as DatasetCategory, k as DatasetCategorySchema, n as EntityLookupVariable, p as EntityRefVariable, E as EntitySpawnRefVariable, r as EntitySpawnRefVariableSchema, R as RollVariable, v as RollVariableSchema } from './variable.v16.schema-BppjU717.js';
+export { T as Theme, a as ThemeSchema, b as ThemeStyle, c as ThemeStyleSchema, d as ThemeTagStyle, e as ThemeTagStyleSchema } from './theme.v25.schema-CVFGUl0p.js';
 import 'zod/v3';
 
 /**

@@ -186,6 +186,10 @@ export {
   BeyondPaperV42Schema,
   type BeyondPaperV42,
 } from "./schemas/bypp.v42.schema";
+export {
+  BeyondPaperV43Schema,
+  type BeyondPaperV43,
+} from "./schemas/bypp.v43.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1323,6 +1327,26 @@ export {
   type WidgetBigNumberV19,
 } from "./models/widget.v19.schema";
 
+// v43: aspects, vehicles, and one of a kind.
+export {
+  EntityV14Schema,
+  EntityTypeV14Schema,
+  CreatureEntityV14Schema,
+  ItemEntityV14Schema,
+  AspectEntityV14Schema,
+  VehicleEntityV14Schema,
+  type EntityV14,
+  type EntityTypeV14,
+  type CreatureEntityV14,
+  type ItemEntityV14,
+  type AspectEntityV14,
+  type VehicleEntityV14,
+} from "./models/entity.v14.schema";
+export {
+  EntitySubtypeV43Schema,
+  type EntitySubtypeV43,
+} from "./models/entity-subtype.v43.schema";
+
 // v42: an action gives options and entities.
 export {
   VariableV18Schema,
@@ -1577,24 +1601,31 @@ export {
   type DialectV3 as Dialect,
 } from "./models/dialect.v3.schema";
 
-// Current entity aliases point at v13 — an entity's own actions give
-// options and entities (v42).
+// Current entity aliases point at v14 — aspects, vehicles, and a creature, an
+// item or a vehicle that may be unique (v43); every other variant is v13's.
 export {
-  EntityV13Schema as EntitySchema,
+  EntityV14Schema as EntitySchema,
+  CreatureEntityV14Schema as CreatureEntitySchema,
+  ItemEntityV14Schema as ItemEntitySchema,
+  AspectEntityV14Schema as AspectEntitySchema,
+  VehicleEntityV14Schema as VehicleEntitySchema,
+  type EntityV14 as Entity,
+  type CreatureEntityV14 as CreatureEntity,
+  type ItemEntityV14 as ItemEntity,
+  type AspectEntityV14 as AspectEntity,
+  type VehicleEntityV14 as VehicleEntity,
+} from "./models/entity.v14.schema";
+export {
   CharacterEntityV13Schema as CharacterEntitySchema,
   EntityBaseV13Schema as EntityBaseSchema,
-  CreatureEntityV13Schema as CreatureEntitySchema,
   GroupEntityV13Schema as GroupEntitySchema,
   PlaceEntityV13Schema as PlaceEntitySchema,
-  ItemEntityV13Schema as ItemEntitySchema,
   NoteEntityV13Schema as NoteEntitySchema,
   AbilityEntityV13Schema as AbilityEntitySchema,
   StoryEntityV13Schema as StoryEntitySchema,
   EventEntityV13Schema as EventEntitySchema,
-  type EntityV13 as Entity,
   type CharacterEntityV13 as CharacterEntity,
   type EntityBaseV13 as EntityBase,
-  type CreatureEntityV13 as CreatureEntity,
   type GroupEntityV13 as GroupEntity,
   type PlaceEntityV13 as PlaceEntity,
 } from "./models/entity.v13.schema";
@@ -1602,15 +1633,15 @@ export {
   ItemKindV31Schema as ItemKindSchema,
   type ItemKindV31 as ItemKind,
 } from "./models/entity.v8.schema";
-// The entity types are unchanged since v1.
+// The entity types gain `aspect` and `vehicle` in v43.
 export {
-  EntityTypeV6Schema as EntityTypeSchema,
-  type EntityTypeV6 as EntityType,
-} from "./models/entity.v6.schema";
+  EntityTypeV14Schema as EntityTypeSchema,
+  type EntityTypeV14 as EntityType,
+} from "./models/entity.v14.schema";
 export {
-  EntitySubtypeV30Schema as EntitySubtypeSchema,
-  type EntitySubtypeV30 as EntitySubtype,
-} from "./models/entity-subtype.v30.schema";
+  EntitySubtypeV43Schema as EntitySubtypeSchema,
+  type EntitySubtypeV43 as EntitySubtype,
+} from "./models/entity-subtype.v43.schema";
 
 export {
   EntityActionV4Schema as EntityActionSchema,
@@ -2038,13 +2069,13 @@ export { WithLocalizedNameV2Schema as WithLocalizedNameSchema } from "./mixins/w
 // For consumers (like Harpy) that have their own types with the same
 // names and want to avoid `import { Entity as ByppEntity }` aliasing.
 
-export type { EntityV13 as ByppEntity } from "./models/entity.v13.schema";
+export type { EntityV14 as ByppEntity } from "./models/entity.v14.schema";
 export type { EntityModeV35 as ByppEntityMode } from "./models/entity-mode.v35.schema";
 export type { ModeListUpdateV35 as ByppModeListUpdate } from "./models/entity-mode.v35.schema";
 export type { StackOrderEntryV31 as ByppStackOrderEntry } from "./models/entity-mode.v31.schema";
 export type { ItemKindV31 as ByppItemKind } from "./models/entity.v8.schema";
 export type { EntityShortcutRowV31 as ByppEntityShortcutRow } from "./models/entity-shortcut.v31.schema";
-export type { EntitySubtypeV30 as ByppEntitySubtype } from "./models/entity-subtype.v30.schema";
+export type { EntitySubtypeV43 as ByppEntitySubtype } from "./models/entity-subtype.v43.schema";
 export type { EntityBaseV6 as ByppEntityBase } from "./models/entity.v6.schema";
 export type { EntityActionV4 as ByppEntityAction } from "./models/entity-action.v4.schema";
 export type { ActionListLineV42 as ByppActionListLine } from "./models/variable.v18.schema";

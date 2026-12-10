@@ -724,6 +724,46 @@
         "artistUid": "artist-1"
       },
       "type": "item"
+    },
+    {
+      "uid": "fighterAspect0001",
+      "displayName": "Fighter",
+      "description": "A master of martial combat.",
+      "tagsUid": [],
+      "name": "Fighter",
+      "isArchived": false,
+      "pagesOrder": [],
+      "data": {},
+      "actions": [],
+      "modes": [],
+      "type": "note"
+    },
+    {
+      "uid": "falconVehicle0001",
+      "displayName": "Millennium Falcon",
+      "description": "The fastest hunk of junk in the galaxy.",
+      "tagsUid": [],
+      "name": "Millennium Falcon",
+      "isArchived": false,
+      "pagesOrder": [],
+      "data": {},
+      "actions": [],
+      "modes": [],
+      "scenesUids": [],
+      "type": "place"
+    },
+    {
+      "uid": "speederVehicle001",
+      "displayName": "Speeder",
+      "description": "A landspeeder, one of many.",
+      "tagsUid": [],
+      "name": "Speeder",
+      "isArchived": false,
+      "pagesOrder": [],
+      "data": {},
+      "actions": [],
+      "modes": [],
+      "type": "creature"
     }
   ],
   "entitySpawns": [

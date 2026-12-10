@@ -4,7 +4,7 @@ export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as 
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-B0KxIfTE.js';
 export { C as Credit, a as CreditSchema } from './with-credit.v1.schema-D1l0L-xc.js';
 export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-Cu0en7n6.js';
-export { f as EntityType, T as Theme, p as ThemeSchema, q as ThemeStyle, r as ThemeStyleSchema, s as ThemeTagStyle, t as ThemeTagStyleSchema } from './theme.v25.schema-vmiWplwa.js';
+export { f as EntityType } from './entity.v1.schema-Djl6hMCr.js';
 export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as ActionSectionsSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-BaoHYox9.js';
 export { C as ChoiceOption, c as ChoiceOptionSchema, d as ChoiceVariable, e as ChoiceVariableSchema, b as DataTableColumn, o as DataTableSchema, E as EntityLookupVariable, q as EntityRefVariable, R as RollVariable, v as RollVariableSchema } from './data-table.v4.schema-C7GvViTo.js';
 export { E as EntitySpawnRefVariable, a as EntitySpawnRefVariableSchema } from './variable.v12.schema-CMixOLvL.js';
@@ -21,6 +21,7 @@ export { A as Artist, a as ArtistCredit, b as ArtistCreditSchema, c as ArtistSch
 export { e as Entity, f as EntitySchema } from './entity.v11.schema-BarmBYdA.js';
 export { E as EntityMode, b as EntityModeSchema, a as EntitySpawn, c as EntitySpawnSchema, L as ListOption, d as ListOptionSchema, M as ModeListUpdate, e as ModeListUpdateSchema } from './entity-spawn.v3.schema-Dq3cB3hk.js';
 export { f as Widget, W as WidgetActionRoll, b as WidgetEntityGrid, d as WidgetPips, e as WidgetPipsSchema, g as WidgetSchema } from './widget.v16.schema-Dbbroc3J.js';
+export { T as Theme, a as ThemeSchema, b as ThemeStyle, c as ThemeStyleSchema, d as ThemeTagStyle, e as ThemeTagStyleSchema } from './theme.v25.schema-CVFGUl0p.js';
 import 'zod/v3';
 
 /**

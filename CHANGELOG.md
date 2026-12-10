@@ -9,6 +9,45 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v43 — 2026-12
+
+### Added
+
+- **Two entity types** in `src/models/entity.v14.schema.ts`:
+  - `aspect`: what someone is or what befalls them, played in copies.
+    Fighter, Elf, Poisoned. Up to v42 these were notes, which are now pages
+    of text such as house rules.
+  - `vehicle`: a token and a hold (its inventory), set down like a creature.
+    It carries `scenesUids` like a place: the Millennium Falcon's cockpit and
+    hold. Only a unique vehicle has scenes, and being aboard is being on one
+    of them. A vehicle in copies (a speeder) carries none.
+- **One of a kind.** A `creature`, an `item` or a `vehicle` may carry
+  `unique: true`: its sheet is its state, with no copy behind it (Smaug, the
+  One Ring, the Falcon). Absent, it is played in copies; `false` is refused.
+  Every other type is one or the other by nature: a character is unique, an
+  ability in copies.
+- **The type names follow** (`EntityTypeV14Schema`). A sub-type may sit on an
+  aspect or a vehicle (`src/models/entity-subtype.v43.schema.ts`): Class,
+  Species and Condition on `aspect`. A sheet's `targets` and a reference's
+  `targetsTypes` may name them.
+
+### Migrations
+
+- **v42 → v43** infers nothing: a v42 note stays a note, even the Fighter
+  class, and a v42 item is played in copies. Converting a note to an aspect
+  is the producer's choice.
+- **v43 → v42** is lossy:
+  - an aspect becomes a note, keeping its modes and actions;
+  - a unique vehicle becomes a place: the Falcon keeps its scenes and its
+    hold, and loses its token;
+  - a vehicle in copies becomes a creature: the speeder keeps its token and
+    its hold;
+  - a unique creature or item loses `unique`: Smaug and the One Ring are
+    played in copies again;
+  - where a type is named, `aspect` becomes `note` and `vehicle` is dropped,
+    since its vehicles turn into places or creatures. A sub-type on vehicles
+    goes, and its vehicles then sit on their type.
+
 ## Format v42 — 2026-12
 
 ### Added

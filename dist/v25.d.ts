@@ -4,7 +4,7 @@ export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as 
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-B0KxIfTE.js';
 export { C as Credit, a as CreditSchema, W as WithCreditSchema } from './with-credit.v1.schema-D1l0L-xc.js';
 export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-Cu0en7n6.js';
-export { f as EntityType, T as Theme, p as ThemeSchema, q as ThemeStyle, r as ThemeStyleSchema, s as ThemeTagStyle, t as ThemeTagStyleSchema } from './theme.v25.schema-vmiWplwa.js';
+export { f as EntityType } from './entity.v1.schema-Djl6hMCr.js';
 export { E as EntityLookupVariable, b as EntityRefVariable, V as Variable, d as VariableSchema } from './variable.v9.schema-B1OHpKXM.js';
 export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-DqDNWNur.js';
 export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-D2vFKCsA.js';
@@ -17,6 +17,7 @@ export { g as Entity, E as EntityAction, d as EntityActionSchema, h as EntitySch
 export { S as Sheet, a as SheetSchema } from './sheet.v7.schema-CDsI77n6.js';
 export { W as WidgetEntityGrid } from './widget.v10.schema-DIDcMbKN.js';
 export { W as Widget, a as WidgetSchema } from './widget.v13.schema-CxtJQtdK.js';
+export { T as Theme, a as ThemeSchema, b as ThemeStyle, c as ThemeStyleSchema, d as ThemeTagStyle, e as ThemeTagStyleSchema } from './theme.v25.schema-CVFGUl0p.js';
 import 'zod/v3';
 
 /**

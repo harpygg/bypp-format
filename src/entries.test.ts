@@ -35,6 +35,7 @@ import * as v39 from "./v39";
 import * as v40 from "./v40";
 import * as v41 from "./v41";
 import * as v42 from "./v42";
+import * as v43 from "./v43";
 import * as v9 from "./v9";
 
 /**
@@ -80,6 +81,7 @@ const ENTRIES: Record<number, { BYPP_FORMAT_VERSION: number }> = {
   40: v40,
   41: v41,
   42: v42,
+  43: v43,
 };
 
 const SRC = dirname(fileURLToPath(import.meta.url));
