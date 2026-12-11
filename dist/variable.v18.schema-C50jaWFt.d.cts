@@ -1,0 +1,1415 @@
+import { V as VariableUid, E as EntityUid, b as VariableChoiceUid, j as DataTableRowUid, a as DatasetUid, aK as DatasetCategoryUid, h as DataTableUid, i as DataTableColumnUid, T as TagUid } from './scene.v2.schema-BlaGs4B2.cjs';
+import { z } from 'zod/v3';
+
+declare const ActionListLineV42Schema: z.ZodObject<{
+    kind: z.ZodEnum<["add", "remove"]>;
+    variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    options: z.ZodArray<z.ZodUnion<[z.ZodType<VariableChoiceUid, z.ZodTypeDef, VariableChoiceUid>, z.ZodType<DataTableRowUid, z.ZodTypeDef, DataTableRowUid>]>, "many">;
+}, "strip", z.ZodTypeAny, {
+    options: (VariableChoiceUid | DataTableRowUid)[];
+    variableUid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    kind: "add" | "remove";
+}, {
+    options: (VariableChoiceUid | DataTableRowUid)[];
+    variableUid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    kind: "add" | "remove";
+}>;
+type ActionListLineV42 = z.infer<typeof ActionListLineV42Schema>;
+declare const ActionEntityListLineV42Schema: z.ZodObject<{
+    kind: z.ZodEnum<["add", "remove"]>;
+    variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    entityUids: z.ZodArray<z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>, "many">;
+}, "strip", z.ZodTypeAny, {
+    variableUid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    kind: "add" | "remove";
+    entityUids: EntityUid[];
+}, {
+    variableUid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    kind: "add" | "remove";
+    entityUids: EntityUid[];
+}>;
+type ActionEntityListLineV42 = z.infer<typeof ActionEntityListLineV42Schema>;
+/** What an action does as of v42: v26's sections, then lists and entityLists. */
+declare const ActionSectionsV42Schema: z.ZodObject<{
+    rolls: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        label: z.ZodString;
+        diceFormula: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }, {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }>, "many">>;
+    updates: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+        formula: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }, {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }>, "many">>;
+    log: z.ZodOptional<z.ZodString>;
+} & {
+    lists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        kind: z.ZodEnum<["add", "remove"]>;
+        variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+        options: z.ZodArray<z.ZodUnion<[z.ZodType<VariableChoiceUid, z.ZodTypeDef, VariableChoiceUid>, z.ZodType<DataTableRowUid, z.ZodTypeDef, DataTableRowUid>]>, "many">;
+    }, "strip", z.ZodTypeAny, {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }, {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }>, "many">>;
+    entityLists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        kind: z.ZodEnum<["add", "remove"]>;
+        variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+        entityUids: z.ZodArray<z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>, "many">;
+    }, "strip", z.ZodTypeAny, {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }, {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }>, "many">>;
+}, "strip", z.ZodTypeAny, {
+    rolls?: {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }[] | undefined;
+    updates?: {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }[] | undefined;
+    log?: string | undefined;
+    lists?: {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }[] | undefined;
+    entityLists?: {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }[] | undefined;
+}, {
+    rolls?: {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }[] | undefined;
+    updates?: {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }[] | undefined;
+    log?: string | undefined;
+    lists?: {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }[] | undefined;
+    entityLists?: {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }[] | undefined;
+}>;
+type ActionSectionsV42 = z.infer<typeof ActionSectionsV42Schema>;
+declare const RollVariableV18Schema: z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"roll">;
+    diceFormula: z.ZodOptional<z.ZodString>;
+    depsVariablesUid: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
+    visual: z.ZodOptional<z.ZodDiscriminatedUnion<"type", [z.ZodObject<{
+        type: z.ZodLiteral<"awesome">;
+        icon: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        type: "awesome";
+        icon: string;
+    }, {
+        type: "awesome";
+        icon: string;
+    }>, z.ZodObject<{
+        type: z.ZodLiteral<"compo">;
+        icons: z.ZodRecord<z.ZodString, z.ZodObject<{
+            icon: z.ZodNullable<z.ZodString>;
+            size: z.ZodOptional<z.ZodNumber>;
+            rotate: z.ZodOptional<z.ZodNumber>;
+            revert: z.ZodOptional<z.ZodBoolean>;
+        }, "strip", z.ZodTypeAny, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>>;
+    }, "strip", z.ZodTypeAny, {
+        type: "compo";
+        icons: Record<string, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>;
+    }, {
+        type: "compo";
+        icons: Record<string, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>;
+    }>]>>;
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    icon: z.ZodOptional<z.ZodString>;
+    rolls: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        label: z.ZodString;
+        diceFormula: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }, {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }>, "many">>;
+    updates: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+        formula: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }, {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }>, "many">>;
+    log: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+} & {
+    lists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        kind: z.ZodEnum<["add", "remove"]>;
+        variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+        options: z.ZodArray<z.ZodUnion<[z.ZodType<VariableChoiceUid, z.ZodTypeDef, VariableChoiceUid>, z.ZodType<DataTableRowUid, z.ZodTypeDef, DataTableRowUid>]>, "many">;
+    }, "strip", z.ZodTypeAny, {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }, {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }>, "many">>;
+    entityLists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        kind: z.ZodEnum<["add", "remove"]>;
+        variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+        entityUids: z.ZodArray<z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>, "many">;
+    }, "strip", z.ZodTypeAny, {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }, {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }>, "many">>;
+}, "strip", z.ZodTypeAny, {
+    type: "roll";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    depsVariablesUid?: VariableUid[] | undefined;
+    diceFormula?: string | undefined;
+    visual?: {
+        type: "awesome";
+        icon: string;
+    } | {
+        type: "compo";
+        icons: Record<string, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>;
+    } | undefined;
+    hue?: number | null | undefined;
+    rolls?: {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }[] | undefined;
+    updates?: {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }[] | undefined;
+    log?: string | undefined;
+    lists?: {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+    entityLists?: {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }[] | undefined;
+}, {
+    type: "roll";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    depsVariablesUid?: VariableUid[] | undefined;
+    diceFormula?: string | undefined;
+    visual?: {
+        type: "awesome";
+        icon: string;
+    } | {
+        type: "compo";
+        icons: Record<string, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>;
+    } | undefined;
+    hue?: number | null | undefined;
+    rolls?: {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }[] | undefined;
+    updates?: {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }[] | undefined;
+    log?: string | undefined;
+    lists?: {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+    entityLists?: {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }[] | undefined;
+}>;
+type RollVariableV18 = z.infer<typeof RollVariableV18Schema>;
+/**
+ * Discriminated union of all variable variants as of bypp v42. Narrow with
+ * `variable.type`.
+ */
+declare const VariableV18Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"number">;
+    defaultValue: z.ZodOptional<z.ZodNumber>;
+    min: z.ZodOptional<z.ZodNumber>;
+    max: z.ZodOptional<z.ZodNumber>;
+    step: z.ZodOptional<z.ZodNumber>;
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+} & {
+    maxVariable: z.ZodOptional<z.ZodNullable<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>>;
+} & {
+    gameDisplay: z.ZodOptional<z.ZodObject<{
+        color: z.ZodString;
+        icon: z.ZodOptional<z.ZodString>;
+        audience: z.ZodOptional<z.ZodString>;
+        pipsIcon: z.ZodOptional<z.ZodString>;
+        strip: z.ZodOptional<z.ZodObject<{
+            kind: z.ZodString;
+            visibility: z.ZodString;
+        }, "strip", z.ZodTypeAny, {
+            kind: string;
+            visibility: string;
+        }, {
+            kind: string;
+            visibility: string;
+        }>>;
+        token: z.ZodOptional<z.ZodObject<{
+            kind: z.ZodString;
+            visibility: z.ZodString;
+        }, "strip", z.ZodTypeAny, {
+            kind: string;
+            visibility: string;
+        }, {
+            kind: string;
+            visibility: string;
+        }>>;
+        portrait: z.ZodOptional<z.ZodObject<{
+            kind: z.ZodString;
+            place: z.ZodString;
+        }, "strip", z.ZodTypeAny, {
+            place: string;
+            kind: string;
+        }, {
+            place: string;
+            kind: string;
+        }>>;
+    }, "strip", z.ZodTypeAny, {
+        color: string;
+        strip?: {
+            kind: string;
+            visibility: string;
+        } | undefined;
+        icon?: string | undefined;
+        audience?: string | undefined;
+        pipsIcon?: string | undefined;
+        token?: {
+            kind: string;
+            visibility: string;
+        } | undefined;
+        portrait?: {
+            place: string;
+            kind: string;
+        } | undefined;
+    }, {
+        color: string;
+        strip?: {
+            kind: string;
+            visibility: string;
+        } | undefined;
+        icon?: string | undefined;
+        audience?: string | undefined;
+        pipsIcon?: string | undefined;
+        token?: {
+            kind: string;
+            visibility: string;
+        } | undefined;
+        portrait?: {
+            place: string;
+            kind: string;
+        } | undefined;
+    }>>;
+} & {
+    refresh: z.ZodOptional<z.ZodString>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "gameDisplay">, "strip", z.ZodTypeAny, {
+    type: "number";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    min?: number | undefined;
+    max?: number | undefined;
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    defaultValue?: number | undefined;
+    maxVariable?: VariableUid | null | undefined;
+    step?: number | undefined;
+    refresh?: string | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "number";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    min?: number | undefined;
+    max?: number | undefined;
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    defaultValue?: number | undefined;
+    maxVariable?: VariableUid | null | undefined;
+    step?: number | undefined;
+    refresh?: string | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"text">;
+    maxChars: z.ZodOptional<z.ZodNumber>;
+    defaultValue: z.ZodOptional<z.ZodString>;
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "text";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    defaultValue?: string | undefined;
+    maxChars?: number | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "text";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    defaultValue?: string | undefined;
+    maxChars?: number | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"boolean">;
+    defaultValue: z.ZodOptional<z.ZodBoolean>;
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "boolean";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    defaultValue?: boolean | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "boolean";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    defaultValue?: boolean | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"choice">;
+    isMultiple: z.ZodOptional<z.ZodBoolean>;
+    hasNumericValue: z.ZodOptional<z.ZodBoolean>;
+    hasIcon: z.ZodOptional<z.ZodBoolean>;
+    defaultOptionUids: z.ZodOptional<z.ZodArray<z.ZodType<VariableChoiceUid, z.ZodTypeDef, VariableChoiceUid>, "many">>;
+    icon: z.ZodOptional<z.ZodString>;
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+} & {
+    options: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        uid: z.ZodType<VariableChoiceUid, z.ZodTypeDef, VariableChoiceUid>;
+        icon: z.ZodOptional<z.ZodString>;
+        value: z.ZodOptional<z.ZodNumber>;
+    } & {
+        label: z.ZodRecord<z.ZodString, z.ZodString>;
+    }, "strip", z.ZodTypeAny, {
+        uid: string & {
+            readonly __bypp_flavor?: "VariableChoiceUid" | undefined;
+        };
+        label: Record<string, string>;
+        value?: number | undefined;
+        icon?: string | undefined;
+    }, {
+        uid: string & {
+            readonly __bypp_flavor?: "VariableChoiceUid" | undefined;
+        };
+        label: Record<string, string>;
+        value?: number | undefined;
+        icon?: string | undefined;
+    }>, "many">>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "choice";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    options?: {
+        uid: string & {
+            readonly __bypp_flavor?: "VariableChoiceUid" | undefined;
+        };
+        label: Record<string, string>;
+        value?: number | undefined;
+        icon?: string | undefined;
+    }[] | undefined;
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    isMultiple?: boolean | undefined;
+    hasNumericValue?: boolean | undefined;
+    hasIcon?: boolean | undefined;
+    defaultOptionUids?: VariableChoiceUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "choice";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    options?: {
+        uid: string & {
+            readonly __bypp_flavor?: "VariableChoiceUid" | undefined;
+        };
+        label: Record<string, string>;
+        value?: number | undefined;
+        icon?: string | undefined;
+    }[] | undefined;
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    isMultiple?: boolean | undefined;
+    hasNumericValue?: boolean | undefined;
+    hasIcon?: boolean | undefined;
+    defaultOptionUids?: VariableChoiceUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"formula">;
+    formula: z.ZodOptional<z.ZodString>;
+    depsVariablesUid: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+} & {
+    gameDisplay: z.ZodOptional<z.ZodObject<{
+        color: z.ZodString;
+        icon: z.ZodOptional<z.ZodString>;
+        audience: z.ZodOptional<z.ZodString>;
+        pipsIcon: z.ZodOptional<z.ZodString>;
+        strip: z.ZodOptional<z.ZodObject<{
+            kind: z.ZodString;
+            visibility: z.ZodString;
+        }, "strip", z.ZodTypeAny, {
+            kind: string;
+            visibility: string;
+        }, {
+            kind: string;
+            visibility: string;
+        }>>;
+        token: z.ZodOptional<z.ZodObject<{
+            kind: z.ZodString;
+            visibility: z.ZodString;
+        }, "strip", z.ZodTypeAny, {
+            kind: string;
+            visibility: string;
+        }, {
+            kind: string;
+            visibility: string;
+        }>>;
+        portrait: z.ZodOptional<z.ZodObject<{
+            kind: z.ZodString;
+            place: z.ZodString;
+        }, "strip", z.ZodTypeAny, {
+            place: string;
+            kind: string;
+        }, {
+            place: string;
+            kind: string;
+        }>>;
+    } & {
+        max: z.ZodOptional<z.ZodNumber>;
+        maxVariable: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
+    }, "strip", z.ZodTypeAny, {
+        color: string;
+        strip?: {
+            kind: string;
+            visibility: string;
+        } | undefined;
+        max?: number | undefined;
+        icon?: string | undefined;
+        maxVariable?: VariableUid | undefined;
+        audience?: string | undefined;
+        pipsIcon?: string | undefined;
+        token?: {
+            kind: string;
+            visibility: string;
+        } | undefined;
+        portrait?: {
+            place: string;
+            kind: string;
+        } | undefined;
+    }, {
+        color: string;
+        strip?: {
+            kind: string;
+            visibility: string;
+        } | undefined;
+        max?: number | undefined;
+        icon?: string | undefined;
+        maxVariable?: VariableUid | undefined;
+        audience?: string | undefined;
+        pipsIcon?: string | undefined;
+        token?: {
+            kind: string;
+            visibility: string;
+        } | undefined;
+        portrait?: {
+            place: string;
+            kind: string;
+        } | undefined;
+    }>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "gameDisplay">, "strip", z.ZodTypeAny, {
+    type: "formula";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    formula?: string | undefined;
+    depsVariablesUid?: VariableUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "formula";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    formula?: string | undefined;
+    depsVariablesUid?: VariableUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"roll">;
+    diceFormula: z.ZodOptional<z.ZodString>;
+    depsVariablesUid: z.ZodOptional<z.ZodArray<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>, "many">>;
+    visual: z.ZodOptional<z.ZodDiscriminatedUnion<"type", [z.ZodObject<{
+        type: z.ZodLiteral<"awesome">;
+        icon: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        type: "awesome";
+        icon: string;
+    }, {
+        type: "awesome";
+        icon: string;
+    }>, z.ZodObject<{
+        type: z.ZodLiteral<"compo">;
+        icons: z.ZodRecord<z.ZodString, z.ZodObject<{
+            icon: z.ZodNullable<z.ZodString>;
+            size: z.ZodOptional<z.ZodNumber>;
+            rotate: z.ZodOptional<z.ZodNumber>;
+            revert: z.ZodOptional<z.ZodBoolean>;
+        }, "strip", z.ZodTypeAny, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>>;
+    }, "strip", z.ZodTypeAny, {
+        type: "compo";
+        icons: Record<string, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>;
+    }, {
+        type: "compo";
+        icons: Record<string, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>;
+    }>]>>;
+    hue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    icon: z.ZodOptional<z.ZodString>;
+    rolls: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        label: z.ZodString;
+        diceFormula: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }, {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }>, "many">>;
+    updates: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+        formula: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }, {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }>, "many">>;
+    log: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+} & {
+    lists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        kind: z.ZodEnum<["add", "remove"]>;
+        variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+        options: z.ZodArray<z.ZodUnion<[z.ZodType<VariableChoiceUid, z.ZodTypeDef, VariableChoiceUid>, z.ZodType<DataTableRowUid, z.ZodTypeDef, DataTableRowUid>]>, "many">;
+    }, "strip", z.ZodTypeAny, {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }, {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }>, "many">>;
+    entityLists: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        kind: z.ZodEnum<["add", "remove"]>;
+        variableUid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+        entityUids: z.ZodArray<z.ZodType<EntityUid, z.ZodTypeDef, EntityUid>, "many">;
+    }, "strip", z.ZodTypeAny, {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }, {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }>, "many">>;
+}, "strip", z.ZodTypeAny, {
+    type: "roll";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    depsVariablesUid?: VariableUid[] | undefined;
+    diceFormula?: string | undefined;
+    visual?: {
+        type: "awesome";
+        icon: string;
+    } | {
+        type: "compo";
+        icons: Record<string, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>;
+    } | undefined;
+    hue?: number | null | undefined;
+    rolls?: {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }[] | undefined;
+    updates?: {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }[] | undefined;
+    log?: string | undefined;
+    lists?: {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+    entityLists?: {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }[] | undefined;
+}, {
+    type: "roll";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    depsVariablesUid?: VariableUid[] | undefined;
+    diceFormula?: string | undefined;
+    visual?: {
+        type: "awesome";
+        icon: string;
+    } | {
+        type: "compo";
+        icons: Record<string, {
+            icon: string | null;
+            size?: number | undefined;
+            rotate?: number | undefined;
+            revert?: boolean | undefined;
+        }>;
+    } | undefined;
+    hue?: number | null | undefined;
+    rolls?: {
+        label: string;
+        diceFormula: string;
+        key: string;
+    }[] | undefined;
+    updates?: {
+        formula: string;
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+    }[] | undefined;
+    log?: string | undefined;
+    lists?: {
+        options: (VariableChoiceUid | DataTableRowUid)[];
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+    }[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+    entityLists?: {
+        variableUid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        kind: "add" | "remove";
+        entityUids: EntityUid[];
+    }[] | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"dataTableRef">;
+    dataTableUid: z.ZodOptional<z.ZodType<DataTableUid, z.ZodTypeDef, DataTableUid>>;
+    labelColumnUid: z.ZodOptional<z.ZodType<DataTableColumnUid, z.ZodTypeDef, DataTableColumnUid>>;
+    valueColumnUid: z.ZodOptional<z.ZodType<DataTableColumnUid, z.ZodTypeDef, DataTableColumnUid>>;
+    iconColumnUid: z.ZodOptional<z.ZodType<DataTableColumnUid, z.ZodTypeDef, DataTableColumnUid>>;
+    isMultiple: z.ZodOptional<z.ZodBoolean>;
+    defaultRowUids: z.ZodOptional<z.ZodArray<z.ZodType<DataTableRowUid, z.ZodTypeDef, DataTableRowUid>, "many">>;
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "dataTableRef";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    isMultiple?: boolean | undefined;
+    dataTableUid?: DataTableUid | undefined;
+    labelColumnUid?: DataTableColumnUid | undefined;
+    valueColumnUid?: DataTableColumnUid | undefined;
+    iconColumnUid?: DataTableColumnUid | undefined;
+    defaultRowUids?: DataTableRowUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "dataTableRef";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    isMultiple?: boolean | undefined;
+    dataTableUid?: DataTableUid | undefined;
+    labelColumnUid?: DataTableColumnUid | undefined;
+    valueColumnUid?: DataTableColumnUid | undefined;
+    iconColumnUid?: DataTableColumnUid | undefined;
+    defaultRowUids?: DataTableRowUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"dataTableLookup">;
+    sourceVariableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
+    dataTableUid: z.ZodOptional<z.ZodType<DataTableUid, z.ZodTypeDef, DataTableUid>>;
+    columnUid: z.ZodOptional<z.ZodType<DataTableColumnUid, z.ZodTypeDef, DataTableColumnUid>>;
+    chainedLabelColumnUids: z.ZodOptional<z.ZodArray<z.ZodType<DataTableColumnUid, z.ZodTypeDef, DataTableColumnUid>, "many">>;
+    multiAggregator: z.ZodOptional<z.ZodEnum<["concat", "sum", "avg", "min", "max"]>>;
+    multiSeparator: z.ZodOptional<z.ZodString>;
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "dataTableLookup";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    dataTableUid?: DataTableUid | undefined;
+    columnUid?: DataTableColumnUid | undefined;
+    chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
+    multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+    multiSeparator?: string | undefined;
+    sourceVariableUid?: VariableUid | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "dataTableLookup";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    dataTableUid?: DataTableUid | undefined;
+    columnUid?: DataTableColumnUid | undefined;
+    chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
+    multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+    multiSeparator?: string | undefined;
+    sourceVariableUid?: VariableUid | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"image">;
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "image";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "image";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    type: z.ZodLiteral<"dataTableDirectLookup">;
+    dataTableUid: z.ZodOptional<z.ZodType<DataTableUid, z.ZodTypeDef, DataTableUid>>;
+    columnUid: z.ZodOptional<z.ZodType<DataTableColumnUid, z.ZodTypeDef, DataTableColumnUid>>;
+    rowUids: z.ZodOptional<z.ZodArray<z.ZodType<DataTableRowUid, z.ZodTypeDef, DataTableRowUid>, "many">>;
+    chainedLabelColumnUids: z.ZodOptional<z.ZodArray<z.ZodType<DataTableColumnUid, z.ZodTypeDef, DataTableColumnUid>, "many">>;
+    multiAggregator: z.ZodOptional<z.ZodEnum<["concat", "sum", "avg", "min", "max"]>>;
+    multiSeparator: z.ZodOptional<z.ZodString>;
+    icon: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "dataTableDirectLookup";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    dataTableUid?: DataTableUid | undefined;
+    columnUid?: DataTableColumnUid | undefined;
+    chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
+    multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+    multiSeparator?: string | undefined;
+    rowUids?: DataTableRowUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "dataTableDirectLookup";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    dataTableUid?: DataTableUid | undefined;
+    columnUid?: DataTableColumnUid | undefined;
+    chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
+    multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+    multiSeparator?: string | undefined;
+    rowUids?: DataTableRowUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    icon: z.ZodOptional<z.ZodString>;
+    type: z.ZodLiteral<"entityRef">;
+    sourceVariableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
+    targetsTypes: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    targetsTags: z.ZodOptional<z.ZodArray<z.ZodType<TagUid, z.ZodTypeDef, TagUid>, "many">>;
+    targetTagsGroup: z.ZodOptional<z.ZodEnum<["every", "some"]>>;
+    max: z.ZodOptional<z.ZodNumber>;
+    maxVariable: z.ZodOptional<z.ZodNullable<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "entityRef";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    max?: number | undefined;
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    targetTagsGroup?: "every" | "some" | undefined;
+    sourceVariableUid?: VariableUid | undefined;
+    maxVariable?: VariableUid | null | undefined;
+    targetsTypes?: string[] | undefined;
+    targetsTags?: TagUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "entityRef";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    max?: number | undefined;
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    targetTagsGroup?: "every" | "some" | undefined;
+    sourceVariableUid?: VariableUid | undefined;
+    maxVariable?: VariableUid | null | undefined;
+    targetsTypes?: string[] | undefined;
+    targetsTags?: TagUid[] | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    icon: z.ZodOptional<z.ZodString>;
+    type: z.ZodLiteral<"entityLookup">;
+    sourceVariableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
+    keyVariableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
+    labelVariableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
+    multiAggregator: z.ZodOptional<z.ZodEnum<["concat", "sum", "avg", "min", "max"]>>;
+    multiSeparator: z.ZodOptional<z.ZodString>;
+} & {
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "entityLookup";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+    multiSeparator?: string | undefined;
+    sourceVariableUid?: VariableUid | undefined;
+    keyVariableUid?: VariableUid | undefined;
+    labelVariableUid?: VariableUid | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "entityLookup";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+    multiSeparator?: string | undefined;
+    sourceVariableUid?: VariableUid | undefined;
+    keyVariableUid?: VariableUid | undefined;
+    labelVariableUid?: VariableUid | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>, z.ZodObject<Omit<{
+    uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
+    name: z.ZodString;
+    datasetsUids: z.ZodArray<z.ZodType<DatasetUid, z.ZodTypeDef, DatasetUid>, "many">;
+    isMandatory: z.ZodOptional<z.ZodBoolean>;
+    isHiddenFromSheet: z.ZodOptional<z.ZodBoolean>;
+    icon: z.ZodOptional<z.ZodString>;
+    sourceVariableUid: z.ZodOptional<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>;
+    targetsTypes: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    targetsTags: z.ZodOptional<z.ZodArray<z.ZodType<TagUid, z.ZodTypeDef, TagUid>, "many">>;
+    targetTagsGroup: z.ZodOptional<z.ZodEnum<["every", "some"]>>;
+    max: z.ZodOptional<z.ZodNumber>;
+    maxVariable: z.ZodOptional<z.ZodNullable<z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>>>;
+    label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+} & {
+    type: z.ZodLiteral<"entitySpawnRef">;
+} & {
+    gameDisplay: z.ZodOptional<z.ZodObject<{
+        places: z.ZodOptional<z.ZodObject<{
+            strip: z.ZodOptional<z.ZodString>;
+            token: z.ZodOptional<z.ZodString>;
+            portrait: z.ZodOptional<z.ZodBoolean>;
+        }, "strip", z.ZodTypeAny, {
+            strip?: string | undefined;
+            token?: string | undefined;
+            portrait?: boolean | undefined;
+        }, {
+            strip?: string | undefined;
+            token?: string | undefined;
+            portrait?: boolean | undefined;
+        }>>;
+        audience: z.ZodOptional<z.ZodString>;
+    }, "strip", z.ZodTypeAny, {
+        audience?: string | undefined;
+        places?: {
+            strip?: string | undefined;
+            token?: string | undefined;
+            portrait?: boolean | undefined;
+        } | undefined;
+    }, {
+        audience?: string | undefined;
+        places?: {
+            strip?: string | undefined;
+            token?: string | undefined;
+            portrait?: boolean | undefined;
+        } | undefined;
+    }>>;
+}, "icon"> & {
+    categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+}, "strip", z.ZodTypeAny, {
+    type: "entitySpawnRef";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    max?: number | undefined;
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    targetTagsGroup?: "every" | "some" | undefined;
+    sourceVariableUid?: VariableUid | undefined;
+    maxVariable?: VariableUid | null | undefined;
+    targetsTypes?: string[] | undefined;
+    targetsTags?: TagUid[] | undefined;
+    gameDisplay?: {
+        audience?: string | undefined;
+        places?: {
+            strip?: string | undefined;
+            token?: string | undefined;
+            portrait?: boolean | undefined;
+        } | undefined;
+    } | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}, {
+    type: "entitySpawnRef";
+    name: string;
+    uid: string & {
+        readonly __bypp_flavor?: "VariableUid" | undefined;
+    };
+    datasetsUids: DatasetUid[];
+    max?: number | undefined;
+    label?: Record<string, string> | undefined;
+    isMandatory?: boolean | undefined;
+    isHiddenFromSheet?: boolean | undefined;
+    targetTagsGroup?: "every" | "some" | undefined;
+    sourceVariableUid?: VariableUid | undefined;
+    maxVariable?: VariableUid | null | undefined;
+    targetsTypes?: string[] | undefined;
+    targetsTags?: TagUid[] | undefined;
+    gameDisplay?: {
+        audience?: string | undefined;
+        places?: {
+            strip?: string | undefined;
+            token?: string | undefined;
+            portrait?: boolean | undefined;
+        } | undefined;
+    } | undefined;
+    categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+}>]>;
+type VariableV18 = z.infer<typeof VariableV18Schema>;
+
+export { type ActionEntityListLineV42 as A, type RollVariableV18 as R, type VariableV18 as V, ActionEntityListLineV42Schema as a, type ActionListLineV42 as b, ActionListLineV42Schema as c, type ActionSectionsV42 as d, ActionSectionsV42Schema as e, RollVariableV18Schema as f, VariableV18Schema as g };

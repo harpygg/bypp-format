@@ -1,5 +1,5 @@
 export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-BlaGs4B2.js';
-export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v38.schema-Dv1iz_wM.js';
+export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v38.schema-CivHAGQb.js';
 export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-DvNha3ez.js';
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-B0KxIfTE.js';
 export { C as Credit, a as CreditSchema } from './with-credit.v1.schema-D1l0L-xc.js';
@@ -7,7 +7,7 @@ export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-Cu0en7
 export { f as EntityType } from './entity.v1.schema-Djl6hMCr.js';
 export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as ActionSectionsSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-BaoHYox9.js';
 export { C as ChoiceOption, c as ChoiceOptionSchema, b as DataTableColumn, o as DataTableSchema } from './data-table.v4.schema-C7GvViTo.js';
-export { h as EntityShortcut, E as EntityShortcutRow, i as EntityShortcutRowSchema, j as EntityShortcutSchema, I as ItemKind, r as ItemKindSchema, t as ShortcutActionFrom, u as ShortcutActionFromSchema, v as SpawnOwner, w as SpawnOwnerSchema, S as StackOrderEntry, x as StackOrderEntrySchema, z as SystemVariableUid, B as SystemVariableUidSchema } from './entity.v8.schema-BpvJgEw2.js';
+export { h as EntityShortcut, E as EntityShortcutRow, i as EntityShortcutRowSchema, j as EntityShortcutSchema, I as ItemKind, r as ItemKindSchema, t as ShortcutActionFrom, u as ShortcutActionFromSchema, v as SpawnOwner, w as SpawnOwnerSchema, S as StackOrderEntry, x as StackOrderEntrySchema, z as SystemVariableUid, B as SystemVariableUidSchema } from './entity.v8.schema-CFoqshn_.js';
 export { E as EntityAction, a as EntityActionSchema } from './entity-action.v3.schema-BZmcvaQp.js';
 export { P as PipsLayout, a as PipsLayoutSchema } from './widget.v15.schema-Dn3T3QPE.js';
 export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-D2vFKCsA.js';
@@ -16,7 +16,7 @@ export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } fr
 export { B as BundleCredit, a as BundleCreditSchema } from './bundle-credit.v29.schema-BTY_NaMj.js';
 export { E as EntitySubtype, a as EntitySubtypeSchema } from './entity-subtype.v30.schema-CAfw5hij.js';
 export { A as Artist, a as ArtistCredit, b as ArtistCreditSchema, c as ArtistSchema, d as Asset, g as AssetSchema, B as BundleImage, l as BundleImageSchema, S as SceneBackground, x as SceneBackgroundSchema, m as SceneMap, y as SceneMapSchema, n as Sheet, z as SheetSchema, W as WithArtistCreditSchema } from './bundle-image.v15.schema-CHDsDWqu.js';
-export { e as Entity, f as EntitySchema } from './entity.v11.schema-BarmBYdA.js';
+export { e as Entity, f as EntitySchema } from './entity.v11.schema-Iy8GcoGA.js';
 export { E as EntityMode, b as EntityModeSchema, a as EntitySpawn, c as EntitySpawnSchema, L as ListOption, d as ListOptionSchema, M as ModeListUpdate, e as ModeListUpdateSchema } from './entity-spawn.v3.schema-Dq3cB3hk.js';
 export { h as Widget, W as WidgetActionRoll, b as WidgetEntityGrid, d as WidgetLane, e as WidgetLaneSchema, f as WidgetPips, g as WidgetPipsSchema, i as WidgetSchema } from './widget.v17.schema-CFFC-FXp.js';
 export { F as FormulaGameDisplay, b as FormulaGameDisplaySchema, G as GameDisplayPortrait, e as GameDisplayPortraitSchema, f as GameDisplayShape, g as GameDisplayShapeSchema, N as NumberGameDisplay, h as NumberGameDisplaySchema, S as SpawnRefGameDisplay, k as SpawnRefGameDisplaySchema } from './variable.v14.schema-CIsMVcEb.js';

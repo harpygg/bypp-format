@@ -9,6 +9,35 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v44 — 2026-12
+
+### Added
+
+- **An action asks before it rolls.** A `roll` variable
+  (`src/models/variable.v19.schema.ts`) and an entity's own action
+  (`src/models/entity-action.v5.schema.ts`, carried by
+  `src/models/entity.v15.schema.ts`) gain an optional `prompts[]`
+  (`src/models/action-prompt.v44.schema.ts`): what the action asks once at
+  the click, read by all its formulas behind `$?`. Each prompt has a `key`,
+  a `label` and a `kind`:
+  - `number`, with an optional `defaultNumber`: a modifier, negative too;
+  - `boolean`, with an optional `defaultBoolean`: advantage or not;
+  - `text`, with an optional `defaultValue`: the words of a shout;
+  - `choice`, with its `options`, the first one picked already: "One hand"
+    or "Two hands" on a sword.
+- **A formula reads a prompt** through a reference span whose `data-variable`
+  is `system-action-prompt-<key>`. It compares a picked option to its `key`,
+  the same in every language: `IF($?Grip = "two-hands", "1d10", "1d8")`. An
+  option's key is lowercase latin letters and digits joined by single dashes;
+  `two-hands` passes, `Two hands`, `two_` or `épée` are refused.
+
+### Migrations
+
+- **v43 → v44** infers nothing: a v43 action asks nothing.
+- **v44 → v43** is lossy: every action loses its `prompts`. Its formulas keep
+  their `$?` references, which then read nothing: the sword rolls as if no
+  grip was picked.
+
 ## Format v43 — 2026-12
 
 ### Added

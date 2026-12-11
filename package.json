@@ -1,6 +1,6 @@
 {
   "name": "bypp-format",
-  "version": "43.0.0",
+  "version": "44.0.0",
   "description": "Beyond Paper format \u2014 open schema for tabletop RPG content",
   "type": "module",
   "main": "dist/index.cjs",
@@ -365,6 +365,16 @@
       "require": {
         "types": "./dist/v43.d.cts",
         "default": "./dist/v43.cjs"
+      }
+    },
+    "./v44": {
+      "import": {
+        "types": "./dist/v44.d.ts",
+        "default": "./dist/v44.js"
+      },
+      "require": {
+        "types": "./dist/v44.d.cts",
+        "default": "./dist/v44.cjs"
       }
     },
     "./icons": {

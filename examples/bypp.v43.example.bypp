@@ -727,41 +727,45 @@
     },
     {
       "uid": "fighterAspect0001",
-      "name": "Fighter",
-      "type": "aspect",
+      "displayName": "Fighter",
       "description": "A master of martial combat.",
       "tagsUid": [],
+      "name": "Fighter",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "displayName": "Fighter"
+      "modes": [],
+      "type": "aspect"
     },
     {
       "uid": "falconVehicle0001",
-      "name": "Millennium Falcon",
-      "type": "vehicle",
-      "unique": true,
+      "displayName": "Millennium Falcon",
       "description": "The fastest hunk of junk in the galaxy.",
       "tagsUid": [],
+      "name": "Millennium Falcon",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
+      "modes": [],
       "scenesUids": [],
-      "displayName": "Millennium Falcon"
+      "type": "vehicle",
+      "unique": true
     },
     {
       "uid": "speederVehicle001",
-      "name": "Speeder",
-      "type": "vehicle",
+      "displayName": "Speeder",
       "description": "A landspeeder, one of many.",
       "tagsUid": [],
+      "name": "Speeder",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "displayName": "Speeder"
+      "modes": [],
+      "scenesUids": [],
+      "type": "vehicle"
     }
   ],
   "entitySpawns": [
