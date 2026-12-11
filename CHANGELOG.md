@@ -9,6 +9,38 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v45 — 2026-12
+
+### Added
+
+- **An action branches on what it rolled.** A `roll` variable
+  (`src/models/variable.v20.schema.ts`) and an entity's own action
+  (`src/models/entity-action.v6.schema.ts`, carried by
+  `src/models/entity.v16.schema.ts`) gain an optional `zone`
+  (`src/models/action-outcome.v45.schema.ts`): the whole action, its top
+  then its `outcomes[]`, each with a zone of its own, at any depth. An
+  Attack rolls 1d20, then "Hit" on 12 or more, with its damage roll and a
+  "Critical" inside it, otherwise "Miss".
+- **An outcome** has an optional `label` (a translatable text), a `kind` and
+  a `zone`:
+  - `always`: always taken;
+  - `requirements`, with its `requirements[]`: of these, the first whose
+    requirements all hold is taken, read top to bottom;
+  - `otherwise`: taken when no `requirements` outcome is.
+- **A requirement** compares two formulas, `left` `comparator` `right`, the
+  comparator one of `eq`, `ne`, `lt`, `le`, `gt`, `ge`, `contains`. One that
+  cannot be read does not hold. `hidden`: the players see neither side.
+- `zone` is written only when the action has outcomes. Its top is still
+  written flat beside it (`rolls`, `updates`, `lists`, `entityLists`,
+  `log`), for every reader before v45.
+
+### Migrations
+
+- **v44 → v45** infers nothing: a v44 action has no outcome.
+- **v45 → v44** is lossy: every action loses its `zone`. Its top, written
+  flat, stays: the Attack still rolls its 1d20, then neither hits nor
+  misses.
+
 ## Format v44 — 2026-12
 
 ### Added

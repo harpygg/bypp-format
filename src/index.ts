@@ -194,6 +194,10 @@ export {
   BeyondPaperV44Schema,
   type BeyondPaperV44,
 } from "./schemas/bypp.v44.schema";
+export {
+  BeyondPaperV45Schema,
+  type BeyondPaperV45,
+} from "./schemas/bypp.v45.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1331,6 +1335,60 @@ export {
   type WidgetBigNumberV19,
 } from "./models/widget.v19.schema";
 
+// v45: an action branches on what it rolled.
+export {
+  ActionZoneV45Schema,
+  ActionOutcomeV45Schema,
+  ActionOutcomeKindV45Schema,
+  ActionRequirementV45Schema,
+  ActionRequirementComparatorV45Schema,
+  type ActionZoneV45,
+  type ActionOutcomeV45,
+  type ActionOutcomeKindV45,
+  type ActionRequirementV45,
+  type ActionRequirementComparatorV45,
+} from "./models/action-outcome.v45.schema";
+export {
+  VariableV20Schema,
+  RollVariableV20Schema,
+  ActionSectionsV45Schema,
+  type VariableV20,
+  type RollVariableV20,
+  type ActionSectionsV45,
+} from "./models/variable.v20.schema";
+export {
+  EntityActionV6Schema,
+  type EntityActionV6,
+} from "./models/entity-action.v6.schema";
+export {
+  EntityV16Schema,
+  EntityBaseV16Schema,
+  CharacterEntityV16Schema,
+  CreatureEntityV16Schema,
+  GroupEntityV16Schema,
+  PlaceEntityV16Schema,
+  ItemEntityV16Schema,
+  NoteEntityV16Schema,
+  AbilityEntityV16Schema,
+  AspectEntityV16Schema,
+  VehicleEntityV16Schema,
+  StoryEntityV16Schema,
+  EventEntityV16Schema,
+  type EntityV16,
+  type EntityBaseV16,
+  type CharacterEntityV16,
+  type CreatureEntityV16,
+  type GroupEntityV16,
+  type PlaceEntityV16,
+  type ItemEntityV16,
+  type NoteEntityV16,
+  type AbilityEntityV16,
+  type AspectEntityV16,
+  type VehicleEntityV16,
+  type StoryEntityV16,
+  type EventEntityV16,
+} from "./models/entity.v16.schema";
+
 // v44: an action asks before it rolls.
 export {
   ActionPromptV44Schema,
@@ -1657,29 +1715,29 @@ export {
 // Current entity aliases point at v15 — an entity's own actions may ask before
 // they roll (v44); aspects, vehicles and `unique` came in v43.
 export {
-  EntityV15Schema as EntitySchema,
-  EntityBaseV15Schema as EntityBaseSchema,
-  CharacterEntityV15Schema as CharacterEntitySchema,
-  CreatureEntityV15Schema as CreatureEntitySchema,
-  GroupEntityV15Schema as GroupEntitySchema,
-  PlaceEntityV15Schema as PlaceEntitySchema,
-  ItemEntityV15Schema as ItemEntitySchema,
-  NoteEntityV15Schema as NoteEntitySchema,
-  AbilityEntityV15Schema as AbilityEntitySchema,
-  AspectEntityV15Schema as AspectEntitySchema,
-  VehicleEntityV15Schema as VehicleEntitySchema,
-  StoryEntityV15Schema as StoryEntitySchema,
-  EventEntityV15Schema as EventEntitySchema,
-  type EntityV15 as Entity,
-  type EntityBaseV15 as EntityBase,
-  type CharacterEntityV15 as CharacterEntity,
-  type CreatureEntityV15 as CreatureEntity,
-  type GroupEntityV15 as GroupEntity,
-  type PlaceEntityV15 as PlaceEntity,
-  type ItemEntityV15 as ItemEntity,
-  type AspectEntityV15 as AspectEntity,
-  type VehicleEntityV15 as VehicleEntity,
-} from "./models/entity.v15.schema";
+  EntityV16Schema as EntitySchema,
+  EntityBaseV16Schema as EntityBaseSchema,
+  CharacterEntityV16Schema as CharacterEntitySchema,
+  CreatureEntityV16Schema as CreatureEntitySchema,
+  GroupEntityV16Schema as GroupEntitySchema,
+  PlaceEntityV16Schema as PlaceEntitySchema,
+  ItemEntityV16Schema as ItemEntitySchema,
+  NoteEntityV16Schema as NoteEntitySchema,
+  AbilityEntityV16Schema as AbilityEntitySchema,
+  AspectEntityV16Schema as AspectEntitySchema,
+  VehicleEntityV16Schema as VehicleEntitySchema,
+  StoryEntityV16Schema as StoryEntitySchema,
+  EventEntityV16Schema as EventEntitySchema,
+  type EntityV16 as Entity,
+  type EntityBaseV16 as EntityBase,
+  type CharacterEntityV16 as CharacterEntity,
+  type CreatureEntityV16 as CreatureEntity,
+  type GroupEntityV16 as GroupEntity,
+  type PlaceEntityV16 as PlaceEntity,
+  type ItemEntityV16 as ItemEntity,
+  type AspectEntityV16 as AspectEntity,
+  type VehicleEntityV16 as VehicleEntity,
+} from "./models/entity.v16.schema";
 export {
   ItemKindV31Schema as ItemKindSchema,
   type ItemKindV31 as ItemKind,
@@ -1695,9 +1753,9 @@ export {
 } from "./models/entity-subtype.v43.schema";
 
 export {
-  EntityActionV5Schema as EntityActionSchema,
-  type EntityActionV5 as EntityAction,
-} from "./models/entity-action.v5.schema";
+  EntityActionV6Schema as EntityActionSchema,
+  type EntityActionV6 as EntityAction,
+} from "./models/entity-action.v6.schema";
 export {
   StackOrderEntryV31Schema as StackOrderEntrySchema,
   type StackOrderEntryV31 as StackOrderEntry,
@@ -1815,12 +1873,13 @@ export {
 // v41: a number and a formula lose `gameDisplay`.
 // v42: a roll gains `lists` and `entityLists`.
 // v44: a roll gains `prompts`.
+// v45: a roll gains `zone`, its outcomes.
 export {
-  VariableV19Schema as VariableSchema,
-  RollVariableV19Schema as RollVariableSchema,
-  type VariableV19 as Variable,
-  type RollVariableV19 as RollVariable,
-} from "./models/variable.v19.schema";
+  VariableV20Schema as VariableSchema,
+  RollVariableV20Schema as RollVariableSchema,
+  type VariableV20 as Variable,
+  type RollVariableV20 as RollVariable,
+} from "./models/variable.v20.schema";
 export {
   NumberVariableV17Schema as NumberVariableSchema,
   FormulaVariableV17Schema as FormulaVariableSchema,
@@ -1868,9 +1927,21 @@ export {
   type ChoiceOptionV27 as ChoiceOption,
 } from "./models/variable.v11.schema";
 export {
-  ActionSectionsV44Schema as ActionSectionsSchema,
-  type ActionSectionsV44 as ActionSections,
-} from "./models/variable.v19.schema";
+  ActionSectionsV45Schema as ActionSectionsSchema,
+  type ActionSectionsV45 as ActionSections,
+} from "./models/variable.v20.schema";
+export {
+  ActionZoneV45Schema as ActionZoneSchema,
+  ActionOutcomeV45Schema as ActionOutcomeSchema,
+  ActionOutcomeKindV45Schema as ActionOutcomeKindSchema,
+  ActionRequirementV45Schema as ActionRequirementSchema,
+  ActionRequirementComparatorV45Schema as ActionRequirementComparatorSchema,
+  type ActionZoneV45 as ActionZone,
+  type ActionOutcomeV45 as ActionOutcome,
+  type ActionOutcomeKindV45 as ActionOutcomeKind,
+  type ActionRequirementV45 as ActionRequirement,
+  type ActionRequirementComparatorV45 as ActionRequirementComparator,
+} from "./models/action-outcome.v45.schema";
 export {
   ActionPromptV44Schema as ActionPromptSchema,
   ActionPromptOptionV44Schema as ActionPromptOptionSchema,
@@ -2129,7 +2200,7 @@ export { WithLocalizedNameV2Schema as WithLocalizedNameSchema } from "./mixins/w
 // For consumers (like Harpy) that have their own types with the same
 // names and want to avoid `import { Entity as ByppEntity }` aliasing.
 
-export type { EntityV15 as ByppEntity } from "./models/entity.v15.schema";
+export type { EntityV16 as ByppEntity } from "./models/entity.v16.schema";
 export type { EntityModeV35 as ByppEntityMode } from "./models/entity-mode.v35.schema";
 export type { ModeListUpdateV35 as ByppModeListUpdate } from "./models/entity-mode.v35.schema";
 export type { StackOrderEntryV31 as ByppStackOrderEntry } from "./models/entity-mode.v31.schema";
@@ -2137,7 +2208,7 @@ export type { ItemKindV31 as ByppItemKind } from "./models/entity.v8.schema";
 export type { EntityShortcutRowV31 as ByppEntityShortcutRow } from "./models/entity-shortcut.v31.schema";
 export type { EntitySubtypeV43 as ByppEntitySubtype } from "./models/entity-subtype.v43.schema";
 export type { EntityBaseV6 as ByppEntityBase } from "./models/entity.v6.schema";
-export type { EntityActionV5 as ByppEntityAction } from "./models/entity-action.v5.schema";
+export type { EntityActionV6 as ByppEntityAction } from "./models/entity-action.v6.schema";
 export type { ActionListLineV42 as ByppActionListLine } from "./models/variable.v18.schema";
 export type { ActionEntityListLineV42 as ByppActionEntityListLine } from "./models/variable.v18.schema";
 export type { EntitySpawnV3 as ByppEntitySpawn } from "./models/entity-spawn.v3.schema";
@@ -2161,7 +2232,9 @@ export type { DatasetV8 as ByppDataset } from "./models/dataset.v8.schema";
 export type { AttributesSetV40 as ByppAttributesSet } from "./models/attributes-set.v40.schema";
 export type { DatasetCategoryV7 as ByppDatasetCategory } from "./models/dataset.v7.schema";
 export type { DatasetConditionV6 as ByppDatasetCondition } from "./models/dataset.v6.schema";
-export type { VariableV19 as ByppVariable } from "./models/variable.v19.schema";
+export type { VariableV20 as ByppVariable } from "./models/variable.v20.schema";
+export type { ActionZoneV45 as ByppActionZone } from "./models/action-outcome.v45.schema";
+export type { ActionOutcomeV45 as ByppActionOutcome } from "./models/action-outcome.v45.schema";
 export type { ActionPromptV44 as ByppActionPrompt } from "./models/action-prompt.v44.schema";
 export type { NumberVariableV17 as ByppNumberVariable } from "./models/variable.v17.schema";
 export type { EntitySpawnRefVariableV16 as ByppEntitySpawnRefVariable } from "./models/variable.v16.schema";

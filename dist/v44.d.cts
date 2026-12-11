@@ -1,12 +1,12 @@
-export { b as ActionPrompt, c as ActionPromptOption, e as ActionPromptOptionSchema, f as ActionPromptSchema, g as ActionSections, h as ActionSectionsSchema, i as AspectEntity, j as AspectEntitySchema, B as BeyondPaper, k as BeyondPaperSchema, C as CharacterEntity, m as CharacterEntitySchema, E as Entity, l as EntityAction, p as EntityActionSchema, s as EntitySchema, I as ItemEntity, w as ItemEntitySchema, R as RollVariable, z as RollVariableSchema, V as Variable, F as VariableSchema, H as VehicleEntity, J as VehicleEntitySchema } from './entity.v15.schema-_pQLXZkS.cjs';
 export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-BlaGs4B2.cjs';
+export { b as ActionSections, c as ActionSectionsSchema, d as AspectEntity, e as AspectEntitySchema, B as BeyondPaper, f as BeyondPaperSchema, C as CharacterEntity, g as CharacterEntitySchema, m as Entity, E as EntityAction, j as EntityActionSchema, n as EntitySchema, I as ItemEntity, r as ItemEntitySchema, R as RollVariable, u as RollVariableSchema, V as Variable, w as VariableSchema, x as VehicleEntity, y as VehicleEntitySchema } from './entity.v15.schema-C5WELn2_.cjs';
 export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-DvNha3ez.cjs';
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-CDD4I7Ac.cjs';
 export { C as Credit, a as CreditSchema } from './with-credit.v1.schema-D1l0L-xc.cjs';
 export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-Cu0en7n6.cjs';
 export { A as ActionRoll, a as ActionRollSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-46SPhmW2.cjs';
 export { C as ChoiceOption, c as ChoiceOptionSchema, b as DataTableColumn, o as DataTableSchema } from './data-table.v4.schema-Cfu9Hrl5.cjs';
-export { h as EntityShortcut, E as EntityShortcutRow, i as EntityShortcutRowSchema, j as EntityShortcutSchema, I as ItemKind, r as ItemKindSchema, t as ShortcutActionFrom, u as ShortcutActionFromSchema, v as SpawnOwner, w as SpawnOwnerSchema, S as StackOrderEntry, x as StackOrderEntrySchema, z as SystemVariableUid, B as SystemVariableUidSchema } from './entity.v8.schema-BqaA2hwE.cjs';
+export { h as EntityShortcut, E as EntityShortcutRow, i as EntityShortcutRowSchema, j as EntityShortcutSchema, I as ItemKind, r as ItemKindSchema, t as ShortcutActionFrom, u as ShortcutActionFromSchema, v as SpawnOwner, w as SpawnOwnerSchema, S as StackOrderEntry, x as StackOrderEntrySchema, z as SystemVariableUid, B as SystemVariableUidSchema } from './entity.v8.schema-DXh3EQsH.cjs';
 export { P as PipsLayout, a as PipsLayoutSchema } from './widget.v15.schema-Dvc2Nq4Z.cjs';
 export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-Cmq-hfga.cjs';
 export { a as DialectSchema } from './dialect.v3.schema-YmzgmJkH.cjs';
@@ -16,8 +16,9 @@ export { A as Artist, a as ArtistCredit, b as ArtistCreditSchema, c as ArtistSch
 export { E as EntityMode, b as EntityModeSchema, a as EntitySpawn, c as EntitySpawnSchema, L as ListOption, d as ListOptionSchema, M as ModeListUpdate, e as ModeListUpdateSchema } from './entity-spawn.v3.schema-DnBoBkuX.cjs';
 export { A as AttributesSet, a as AttributesSetLane, b as AttributesSetLaneSchema, c as AttributesSetSchema, D as Dataset, d as DatasetSchema, e as WidgetActionRoll, g as WidgetEntityGrid, i as WidgetPips, j as WidgetPipsSchema, W as WidgetSlot, k as WidgetSlotSchema } from './widget.v18.schema-DLzl2i23.cjs';
 export { N as NumberVariable, b as NumberVariableSchema, W as Widget, d as WidgetBigNumber, e as WidgetBigNumberSchema, f as WidgetSchema } from './widget.v19.schema-BnriCVA5.cjs';
-export { E as EntitySubtype, c as EntitySubtypeSchema, d as EntityType, e as EntityTypeSchema } from './entity-subtype.v43.schema-Doq8XMIv.cjs';
-export { A as ActionEntityListLine, a as ActionEntityListLineSchema, b as ActionListLine, c as ActionListLineSchema } from './variable.v18.schema-C50jaWFt.cjs';
+export { A as ActionEntityListLine, a as ActionEntityListLineSchema, b as ActionListLine, c as ActionListLineSchema } from './variable.v18.schema-DTnQ76LU.cjs';
+export { A as ActionPrompt, a as ActionPromptOption, c as ActionPromptOptionSchema, d as ActionPromptSchema } from './action-prompt.v44.schema-BQS8YZWc.cjs';
+export { E as EntitySubtype, c as EntitySubtypeSchema, d as EntityType, e as EntityTypeSchema } from './entity-subtype.v43.schema-C2smrhKN.cjs';
 export { S as SpawnRefGameDisplay, k as SpawnRefGameDisplaySchema } from './variable.v14.schema-4F49_MA0.cjs';
 export { D as DatasetCondition, a as DatasetConditionSchema } from './dataset.v6.schema-HCSLSCQ8.cjs';
 export { C as CategoryByDataset, d as CategoryByDatasetSchema, e as ChoiceVariable, f as ChoiceVariableSchema, c as DatasetCategory, k as DatasetCategorySchema, n as EntityLookupVariable, p as EntityRefVariable, E as EntitySpawnRefVariable, r as EntitySpawnRefVariableSchema } from './variable.v16.schema-CHj82KqN.cjs';
