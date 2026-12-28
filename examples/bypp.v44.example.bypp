@@ -835,7 +835,8 @@
         "W5FDUVJernHUTznQzp1z",
         "zRB2RuTm7a9ZYzdP5GpQ",
         "zo0cRQ3GGh3UIfPRyMJY",
-        "V4F5UXeE74hrBsBDiN3o"
+        "V4F5UXeE74hrBsBDiN3o",
+        "spellcasterClasses01"
       ]
     },
     {
@@ -978,6 +979,12 @@
       "headingMode": "outside",
       "type": "text",
       "content": "<p>Dawnreaver is not a graceful weapon. It is a slab of blackened steel mounted on an ash-wood haft nearly as tall as the man who carries it, its edge ground to a crescent that catches light like a second sunrise. Fenris Stonebrow forged it at the Cinder Forge over the course of three weeks, working in silence, refusing to discuss the design with anyone. When asked why so large, Fenris reportedly said, \"Because he will not stop swinging until everyone behind him is safe, and he needs something that makes them stay behind him.\"</p><p>Yonai received Dawnreaver after the Battle of Broken Bridges, when his previous weapon, a standard-issue guardsman's sword, shattered against a barricade. Fenris had been watching Yonai fight for months by then. He had seen the way Yonai plants his feet, the way he uses his body as a wall between danger and the people he protects. A sword was wrong for him. A shield was wrong too, because Yonai does not defend by blocking. He defends by making sure nothing gets past him. A great axe, something with reach and weight and the authority to end an advance in a single stroke, that was right.</p><p>The weapon is nearly a halberd in proportion, its haft reinforced with iron bands that Fenris wrapped himself. The blade is slightly asymmetric, heavier on the leading edge, which gives each swing a pulling momentum that Yonai has learned to roll into the next strike. It is not fast. It does not need to be. Dincy once observed that watching Yonai fight with Dawnreaver is like watching a door close; slow, inevitable, and final.</p><p>Wolsam has threatened to write a ballad about the axe at least four times. Yonai has threatened to hide the Lute of Whispers each time. The axe has a notch near the base of the blade from the Battle of Broken Bridges that Yonai refuses to let Fenris repair. He says it reminds him that weapons break. Fenris says it reminds him that Yonai is sentimental. They are both correct.</p><p>Among the Gildcrest Company, Dawnreaver has become something of a symbol. When Yonai sets it down, blade-first, into the ground at camp, it means they are staying. When he picks it up, it means they are leaving. No one discusses this. It simply is.</p>"
+    },
+    {
+      "uid": "spellcasterClasses01",
+      "name": "Spellcasters",
+      "type": "markdown",
+      "content": "Classes"
     }
   ],
   "datasets": [

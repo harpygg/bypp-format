@@ -198,6 +198,10 @@ export {
   BeyondPaperV45Schema,
   type BeyondPaperV45,
 } from "./schemas/bypp.v45.schema";
+export {
+  BeyondPaperV46Schema,
+  type BeyondPaperV46,
+} from "./schemas/bypp.v46.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1335,6 +1339,16 @@ export {
   type WidgetBigNumberV19,
 } from "./models/widget.v19.schema";
 
+// v46: a data table shown in a page.
+export {
+  ChunkV46Schema,
+  ChunkDataTableV46Schema,
+  DataTableConditionV46Schema,
+  type ChunkV46,
+  type ChunkDataTableV46,
+  type DataTableConditionV46,
+} from "./models/chunk.v46.schema";
+
 // v45: an action branches on what it rolled.
 export {
   ActionZoneV45Schema,
@@ -1655,9 +1669,15 @@ export {
 } from "./models/asset.v4.schema";
 
 export {
-  ChunkV12Schema as ChunkSchema,
+  ChunkV46Schema as ChunkSchema,
+  ChunkDataTableV46Schema as ChunkDataTableSchema,
+  DataTableConditionV46Schema as DataTableConditionSchema,
+  type ChunkV46 as Chunk,
+  type ChunkDataTableV46 as ChunkDataTable,
+  type DataTableConditionV46 as DataTableCondition,
+} from "./models/chunk.v46.schema";
+export {
   ChunkMarkdownV12Schema as ChunkMarkdownSchema,
-  type ChunkV12 as Chunk,
   type ChunkMarkdownV12 as ChunkMarkdown,
 } from "./models/chunk.v12.schema";
 export {
@@ -2222,7 +2242,9 @@ export type { GroupRankCharacterV1 as ByppGroupRankCharacter } from "./models/en
 export type { PageV1 as ByppPage } from "./models/page.v1.schema";
 export type { PageStandardV1 as ByppPageStandard } from "./models/page.v1.schema";
 export type { PageEntityV1 as ByppPageEntity } from "./models/page.v1.schema";
-export type { ChunkV12 as ByppChunk } from "./models/chunk.v12.schema";
+export type { ChunkV46 as ByppChunk } from "./models/chunk.v46.schema";
+export type { ChunkDataTableV46 as ByppChunkDataTable } from "./models/chunk.v46.schema";
+export type { DataTableConditionV46 as ByppDataTableCondition } from "./models/chunk.v46.schema";
 export type { ChunkMarkdownV12 as ByppChunkMarkdown } from "./models/chunk.v12.schema";
 export type { ChunkBaseV2 as ByppChunkBase } from "./models/chunk.v2.schema";
 export type { ChunkTextV11 as ByppChunkText } from "./models/chunk.v11.schema";

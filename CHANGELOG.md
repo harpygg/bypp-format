@@ -9,6 +9,35 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v46 — 2026-12
+
+### Added
+
+- **A data table shown in a page.** A new `dataTable` block
+  (`src/models/chunk.v46.schema.ts`), beside `text`, `markdown`, `gallery` and
+  `random`. It points at a table through `dataTableUid`, in the document or in
+  a bundle its `requires` names, and carries none of its rows. "Exotic
+  languages" shows three columns of the Languages table, only the rows whose
+  Exotic is Yes.
+- **`columnUids`**: the columns to show, in the table's order whatever this
+  list's. Absent: every column. One the table no longer has is skipped; when
+  none is left, a reader shows an empty block, never the whole table.
+- **`onlyRows[]`**: the rows to show. Each line names a `columnUid` and some
+  `values`; every line must hold, any one of its values being enough. Absent
+  or empty: every row.
+  - A value is `true` or `false` on a `boolean` column, an option uid on a
+    `choice`, a row uid on a `dataTableRef`. No other type is filtered on.
+  - An empty `boolean` cell is a `false`, whatever the column's default.
+  - A line without values asks nothing. One whose column is gone, or whose
+    values match nothing, lets no row through.
+
+### Migrations
+
+- **v45 → v46** infers nothing: a v45 page shows no data table.
+- **v46 → v45** is lossy: every `dataTable` block becomes a `markdown` block
+  holding its table's name, under the block's own name and heading. Its
+  columns and its filter are lost; the table itself stays in `dataTables`.
+
 ## Format v45 — 2026-12
 
 ### Added
