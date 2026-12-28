@@ -30,13 +30,18 @@ following the structure below.
   - An empty `boolean` cell is a `false`, whatever the column's default.
   - A line without values asks nothing. One whose column is gone, or whose
     values match nothing, lets no row through.
+- **A big number can hide its maximum.** A `bigNumber` widget
+  (`src/models/widget.v46.schema.ts`) gains an optional `showMax`: `false`
+  shows "12" rather than "12 / 20". Absent: the maximum shows.
 
 ### Migrations
 
-- **v45 → v46** infers nothing: a v45 page shows no data table.
+- **v45 → v46** infers nothing: a v45 page shows no data table, and a v45 big
+  number shows its maximum.
 - **v46 → v45** is lossy: every `dataTable` block becomes a `markdown` block
   holding its table's name, under the block's own name and heading. Its
   columns and its filter are lost; the table itself stays in `dataTables`.
+  A big number loses `showMax`: a hidden maximum shows again.
 
 ## Format v45 — 2026-12
 

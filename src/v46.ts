@@ -39,8 +39,8 @@ export {
   type ThemeTagStyleV25 as ThemeTagStyle,
   type ThemeStyleV25 as ThemeStyle,
   // Categories — schemas
-  WidgetV19Schema as WidgetSchema,
-  WidgetBigNumberV19Schema as WidgetBigNumberSchema,
+  WidgetV46Schema as WidgetSchema,
+  WidgetBigNumberV46Schema as WidgetBigNumberSchema,
   WidgetSlotV18Schema as WidgetSlotSchema,
   WidgetPipsV18Schema as WidgetPipsSchema,
   PipsLayoutV15Schema as PipsLayoutSchema,
@@ -112,8 +112,8 @@ export {
   // to v37)
   WithIconV1Schema as WithIconSchema,
   // Categories — types
-  type WidgetV19 as Widget,
-  type WidgetBigNumberV19 as WidgetBigNumber,
+  type WidgetV46 as Widget,
+  type WidgetBigNumberV46 as WidgetBigNumber,
   type WidgetSlotV18 as WidgetSlot,
   type WidgetPipsV18 as WidgetPips,
   type PipsLayoutV15 as PipsLayout,

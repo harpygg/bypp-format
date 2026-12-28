@@ -1339,6 +1339,14 @@ export {
   type WidgetBigNumberV19,
 } from "./models/widget.v19.schema";
 
+// v46: a big number may hide its maximum.
+export {
+  WidgetV46Schema,
+  WidgetBigNumberV46Schema,
+  type WidgetV46,
+  type WidgetBigNumberV46,
+} from "./models/widget.v46.schema";
+
 // v46: a data table shown in a page.
 export {
   ChunkV46Schema,
@@ -2064,11 +2072,11 @@ export {
 } from "./models/widget.v18.schema";
 // v19 (v41): a big number's icon.
 export {
-  WidgetV19Schema as WidgetSchema,
-  WidgetBigNumberV19Schema as WidgetBigNumberSchema,
-  type WidgetV19 as Widget,
-  type WidgetBigNumberV19 as WidgetBigNumber,
-} from "./models/widget.v19.schema";
+  WidgetV46Schema as WidgetSchema,
+  WidgetBigNumberV46Schema as WidgetBigNumberSchema,
+  type WidgetV46 as Widget,
+  type WidgetBigNumberV46 as WidgetBigNumber,
+} from "./models/widget.v46.schema";
 export {
   WidgetEntityGridV14Schema as WidgetEntityGridSchema,
   type WidgetEntityGridV14 as WidgetEntityGrid,
@@ -2262,7 +2270,7 @@ export type { NumberVariableV17 as ByppNumberVariable } from "./models/variable.
 export type { EntitySpawnRefVariableV16 as ByppEntitySpawnRefVariable } from "./models/variable.v16.schema";
 export type { SpawnRefGameDisplayV14 as ByppSpawnRefGameDisplay } from "./models/variable.v14.schema";
 export type { VariableBaseV8 as ByppVariableBase } from "./models/variable.v8.schema";
-export type { WidgetV19 as ByppWidget } from "./models/widget.v19.schema";
+export type { WidgetV46 as ByppWidget } from "./models/widget.v46.schema";
 export type { WidgetSlotV18 as ByppWidgetSlot } from "./models/widget.v18.schema";
 export type { WidgetBaseV1 as ByppWidgetBase } from "./models/widget.v1.schema";
 export type { RandomTableV7 as ByppRandomTable } from "./models/random-table.v7.schema";

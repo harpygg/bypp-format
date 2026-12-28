@@ -1,12 +1,14 @@
 /**
  * Bypp format **v46** — frozen manifest.
  *
- * v46 shows a data table in a page.
+ * v46 shows a data table in a page, and lets a big number hide its maximum.
  *
- * Headline change vs v45:
+ * Headline changes vs v45:
  *
  *   • `chunks[]` — re-typed (see `../models/chunk.v46.schema`): a new
  *     `dataTable` block, its columns and its filter.
+ *   • `widgets[]` — re-typed (see `../models/widget.v46.schema`): a
+ *     `bigNumber` carries `showMax`.
  *
  * Every other content array is re-imported unchanged from its v45 version.
  *
@@ -38,7 +40,7 @@ import { TagV3Schema } from "../models/tag.v3.schema";
 import { TagCategoryV2Schema } from "../models/tag-category.v2.schema";
 import { ThemeV25Schema } from "../models/theme.v25.schema";
 import { VariableV20Schema } from "../models/variable.v20.schema";
-import { WidgetV19Schema } from "../models/widget.v19.schema";
+import { WidgetV46Schema } from "../models/widget.v46.schema";
 import { AttributionV3Schema, CcLicenseV3Schema } from "./bypp.v3.schema";
 import { ParentAttributionV4Schema } from "./bypp.v4.schema";
 
@@ -107,7 +109,7 @@ export const BeyondPaperV46Schema = z.object({
   // `attributes-set.v40.schema`). Absent from every document before v40.
   attributesSets: z.array(AttributesSetV40Schema).default([]),
   variables: z.array(VariableV20Schema).default([]),
-  widgets: z.array(WidgetV19Schema).default([]),
+  widgets: z.array(WidgetV46Schema).default([]),
   sheets: z.array(SheetV9Schema).default([]),
   dataTables: z.array(DataTableV4Schema).default([]),
   randomTables: z.array(RandomTableV7Schema).default([]),

@@ -12,6 +12,8 @@ type ChunkV12 = BeyondPaperV45["chunks"][number];
  * its table: a reader knows where to look, and the page keeps its block, with
  * its own name and heading. Its rows, its columns and its filter are lost. A
  * table another bundle carries cannot be named: that block is left empty.
+ *
+ * A big number loses `showMax`: a hidden maximum shows again.
  */
 export const v46ToV45: Migrator<BeyondPaperV46, BeyondPaperV45> = (v46) => {
   const tableNames = new Map(
@@ -38,5 +40,16 @@ export const v46ToV45: Migrator<BeyondPaperV46, BeyondPaperV45> = (v46) => {
     };
   }
 
-  return { ...v46, version: 45, chunks: v46.chunks.map(toMarkdown) };
+  return {
+    ...v46,
+    version: 45,
+    chunks: v46.chunks.map(toMarkdown),
+    widgets: v46.widgets.map((widget) => {
+      if (widget.type !== "bigNumber") {
+        return widget;
+      }
+      const { showMax: _showMax, ...rest } = widget;
+      return rest;
+    }),
+  };
 };

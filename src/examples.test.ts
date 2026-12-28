@@ -142,6 +142,7 @@ describe("versioned examples", () => {
     { field: "attributesSets", since: 40 },
     { field: "slot", since: 40, on: "widgets" },
     { field: "onlyRows", since: 46 },
+    { field: "showMax", since: 46, on: "widgets" },
   ];
 
   it.each(DERIVED)("v%i carries no field newer than itself", (version) => {
