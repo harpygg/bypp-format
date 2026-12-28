@@ -8,7 +8,7 @@ export { f as EntityType } from './entity.v1.schema-Djl6hMCr.js';
 export { E as EntityLookupVariable, b as EntityRefVariable } from './variable.v9.schema-B1OHpKXM.js';
 export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as ActionSectionsSchema, R as RollVariable, d as RollVariableSchema, f as Variable, g as VariableSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-BaoHYox9.js';
 export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-DqDNWNur.js';
-export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-D2vFKCsA.js';
+export { b as Chunk, C as ChunkMarkdown, a as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-CmLGSfiV.js';
 export { b as DatasetSchema } from './dataset.v2.schema-C1LTqfK0.js';
 export { a as DialectSchema } from './dialect.v3.schema-DNA7NtrN.js';
 export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-QDHF69U-.js';

@@ -1,4 +1,4 @@
-import { C as ChunkUid, E as EntityUid, A as AssetUid, R as RandomTableUid } from './scene.v2.schema-BlaGs4B2.js';
+import { C as ChunkUid, E as EntityUid, A as AssetUid, R as RandomTableUid } from './scene.v2.schema-BlaGs4B2.cjs';
 import { z } from 'zod/v3';
 
 /**
@@ -184,4 +184,4 @@ declare const ChunkV12Schema: z.ZodDiscriminatedUnion<"type", [z.ZodObject<{
 }>]>;
 type ChunkV12 = z.infer<typeof ChunkV12Schema>;
 
-export { type ChunkV12 as C, type ChunkMarkdownV12 as a, ChunkMarkdownV12Schema as b, ChunkV12Schema as c };
+export { type ChunkMarkdownV12 as C, ChunkMarkdownV12Schema as a, type ChunkV12 as b, ChunkV12Schema as c };

@@ -7,7 +7,7 @@ export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-Cu0en7
 export { f as EntityType } from './entity.v1.schema-DyTxWEms.cjs';
 export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as ActionSectionsSchema, V as VariableUpdate, e as VariableUpdateSchema } from './variable.v10.schema-46SPhmW2.cjs';
 export { C as ChoiceOption, c as ChoiceOptionSchema, d as ChoiceVariable, e as ChoiceVariableSchema, b as DataTableColumn, o as DataTableSchema, E as EntityLookupVariable, q as EntityRefVariable, R as RollVariable, v as RollVariableSchema, x as Variable, y as VariableSchema } from './data-table.v4.schema-Cfu9Hrl5.cjs';
-export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-Cmq-hfga.cjs';
+export { b as Chunk, C as ChunkMarkdown, a as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-DlZx2Trd.cjs';
 export { b as DatasetSchema } from './dataset.v2.schema-DGktWNTr.cjs';
 export { a as DialectSchema } from './dialect.v3.schema-YmzgmJkH.cjs';
 export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-PQnlh-h5.cjs';

@@ -13,7 +13,7 @@ export { m as Entity, f as EntityMode, g as EntityModeSchema, n as EntitySchema,
 export { E as EntityAction, a as EntityActionSchema } from './entity-action.v3.schema-BZmcvaQp.js';
 export { S as Sheet, a as SheetSchema, W as WidgetEntityGrid } from './widget.v14.schema-JqZLyBxo.js';
 export { P as PipsLayout, a as PipsLayoutSchema, c as Widget, W as WidgetPips, b as WidgetPipsSchema, d as WidgetSchema } from './widget.v15.schema-Dn3T3QPE.js';
-export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-D2vFKCsA.js';
+export { b as Chunk, C as ChunkMarkdown, a as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-CmLGSfiV.js';
 export { a as DialectSchema } from './dialect.v3.schema-DNA7NtrN.js';
 export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-QDHF69U-.js';
 export { B as BundleImage, a as BundleImageSchema } from './bundle-image.v14.schema-DwRmLG_N.js';

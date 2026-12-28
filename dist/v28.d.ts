@@ -9,7 +9,7 @@ export { A as ActionRoll, a as ActionRollSchema, b as ActionSections, c as Actio
 export { C as ChoiceOption, c as ChoiceOptionSchema, d as ChoiceVariable, e as ChoiceVariableSchema, b as DataTableColumn, o as DataTableSchema, E as EntityLookupVariable, q as EntityRefVariable, R as RollVariable, v as RollVariableSchema } from './data-table.v4.schema-C7GvViTo.js';
 export { E as EntitySpawnRefVariable, a as EntitySpawnRefVariableSchema, V as Variable, b as VariableSchema } from './variable.v12.schema-CMixOLvL.js';
 export { E as EntitySpawn, a as EntitySpawnSchema } from './entity-spawn.v1.schema-C3UhJHMf.js';
-export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-D2vFKCsA.js';
+export { b as Chunk, C as ChunkMarkdown, a as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-CmLGSfiV.js';
 export { b as DatasetSchema } from './dataset.v2.schema-C1LTqfK0.js';
 export { a as DialectSchema } from './dialect.v3.schema-DNA7NtrN.js';
 export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-QDHF69U-.js';

@@ -8,14 +8,15 @@ export { A as ActionRoll, a as ActionRollSchema, V as VariableUpdate, e as Varia
 export { C as ChoiceOption, c as ChoiceOptionSchema, b as DataTableColumn, o as DataTableSchema } from './data-table.v4.schema-C7GvViTo.js';
 export { h as EntityShortcut, E as EntityShortcutRow, i as EntityShortcutRowSchema, j as EntityShortcutSchema, I as ItemKind, r as ItemKindSchema, t as ShortcutActionFrom, u as ShortcutActionFromSchema, v as SpawnOwner, w as SpawnOwnerSchema, S as StackOrderEntry, x as StackOrderEntrySchema, z as SystemVariableUid, B as SystemVariableUidSchema } from './entity.v8.schema-BpvJgEw2.js';
 export { P as PipsLayout, a as PipsLayoutSchema } from './widget.v15.schema-Dn3T3QPE.js';
-export { C as Chunk, a as ChunkMarkdown, b as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-D2vFKCsA.js';
+export { b as Chunk, C as ChunkMarkdown, a as ChunkMarkdownSchema, c as ChunkSchema } from './chunk.v12.schema-CmLGSfiV.js';
 export { a as DialectSchema } from './dialect.v3.schema-DNA7NtrN.js';
 export { T as Tag, a as TagCategory, b as TagCategorySchema, c as TagSchema } from './tag-category.v2.schema-QDHF69U-.js';
 export { B as BundleCredit, a as BundleCreditSchema } from './bundle-credit.v29.schema-BTY_NaMj.js';
 export { A as Artist, a as ArtistCredit, b as ArtistCreditSchema, c as ArtistSchema, d as Asset, g as AssetSchema, B as BundleImage, l as BundleImageSchema, S as SceneBackground, x as SceneBackgroundSchema, m as SceneMap, y as SceneMapSchema, n as Sheet, z as SheetSchema, W as WithArtistCreditSchema } from './bundle-image.v15.schema-CHDsDWqu.js';
 export { E as EntityMode, b as EntityModeSchema, a as EntitySpawn, c as EntitySpawnSchema, L as ListOption, d as ListOptionSchema, M as ModeListUpdate, e as ModeListUpdateSchema } from './entity-spawn.v3.schema-Dq3cB3hk.js';
 export { A as AttributesSet, a as AttributesSetLane, b as AttributesSetLaneSchema, c as AttributesSetSchema, D as Dataset, d as DatasetSchema, e as WidgetActionRoll, g as WidgetEntityGrid, i as WidgetPips, j as WidgetPipsSchema, W as WidgetSlot, k as WidgetSlotSchema } from './widget.v18.schema-DZykALc2.js';
-export { N as NumberVariable, b as NumberVariableSchema, W as Widget, d as WidgetBigNumber, e as WidgetBigNumberSchema, f as WidgetSchema } from './widget.v19.schema-DlTgC-o-.js';
+export { N as NumberVariable, b as NumberVariableSchema } from './variable.v17.schema-E1yvNQVu.js';
+export { b as Widget, W as WidgetBigNumber, a as WidgetBigNumberSchema, c as WidgetSchema } from './widget.v19.schema-DWnqK0uG.js';
 export { A as ActionEntityListLine, a as ActionEntityListLineSchema, b as ActionListLine, c as ActionListLineSchema, d as ActionSections, e as ActionSectionsSchema, R as RollVariable, f as RollVariableSchema, V as Variable, g as VariableSchema } from './variable.v18.schema-BQhEP3tK.js';
 export { A as AspectEntity, a as AspectEntitySchema, f as Entity, g as EntitySchema, E as EntitySubtype, c as EntitySubtypeSchema, d as EntityType, e as EntityTypeSchema, I as ItemEntity, h as ItemEntitySchema, V as VehicleEntity, i as VehicleEntitySchema } from './entity-subtype.v43.schema-Biua3LQf.js';
 export { C as CharacterEntity, a as CharacterEntitySchema, E as EntityAction, d as EntityActionSchema } from './entity.v13.schema-DXkCG6PM.js';
