@@ -1,6 +1,6 @@
-import { aJ as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a2 as EntitySubtypeUid, V as VariableUid, b as VariableChoiceUid, P as PageUid, a as DatasetUid, S as SheetUid, a0 as EntitySpawnUid, _ as EntityModeUid, j as DataTableRowUid, aI as EntityActionUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, W as WidgetUid, aK as DatasetCategoryUid, aL as AttributesSetUid, aM as AttributesSetLaneUid, h as DataTableUid, i as DataTableColumnUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-BlaGs4B2.cjs';
+import { aJ as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a2 as EntitySubtypeUid, V as VariableUid, b as VariableChoiceUid, P as PageUid, a as DatasetUid, S as SheetUid, a0 as EntitySpawnUid, _ as EntityModeUid, j as DataTableRowUid, aI as EntityActionUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, W as WidgetUid, aK as DatasetCategoryUid, aL as AttributesSetUid, aM as AttributesSetLaneUid, h as DataTableUid, i as DataTableColumnUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-BlaGs4B2.js';
 import { z } from 'zod/v3';
-import { l as ActionZoneV45 } from './entity.v16.schema-qKetJLSr.cjs';
+import { j as ActionZoneV45 } from './entity-action.v6.schema-Inccn59x.js';
 
 declare const BeyondPaperV45Schema: z.ZodObject<{
     version: z.ZodLiteral<45>;

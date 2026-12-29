@@ -202,6 +202,10 @@ export {
   BeyondPaperV46Schema,
   type BeyondPaperV46,
 } from "./schemas/bypp.v46.schema";
+export {
+  BeyondPaperV47Schema,
+  type BeyondPaperV47,
+} from "./schemas/bypp.v47.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1347,6 +1351,46 @@ export {
   type WidgetBigNumberV46,
 } from "./models/widget.v46.schema";
 
+// v47: a countable item may be a currency, and an item a price.
+export {
+  CurrencyV47Schema,
+  ItemKindV47Schema,
+  type CurrencyV47,
+  type ItemKindV47,
+} from "./models/item-kind.v47.schema";
+export {
+  SystemVariableUidV47Schema,
+  type SystemVariableUidV47,
+} from "./models/system-variable.v47.schema";
+export {
+  EntityV17Schema,
+  EntityBaseV17Schema,
+  CharacterEntityV17Schema,
+  CreatureEntityV17Schema,
+  GroupEntityV17Schema,
+  PlaceEntityV17Schema,
+  ItemEntityV17Schema,
+  NoteEntityV17Schema,
+  AbilityEntityV17Schema,
+  AspectEntityV17Schema,
+  VehicleEntityV17Schema,
+  StoryEntityV17Schema,
+  EventEntityV17Schema,
+  type EntityV17,
+  type EntityBaseV17,
+  type CharacterEntityV17,
+  type CreatureEntityV17,
+  type GroupEntityV17,
+  type PlaceEntityV17,
+  type ItemEntityV17,
+  type NoteEntityV17,
+  type AbilityEntityV17,
+  type AspectEntityV17,
+  type VehicleEntityV17,
+  type StoryEntityV17,
+  type EventEntityV17,
+} from "./models/entity.v17.schema";
+
 // v46: a data table shown in a page.
 export {
   ChunkV46Schema,
@@ -1740,36 +1784,39 @@ export {
   type DialectV3 as Dialect,
 } from "./models/dialect.v3.schema";
 
-// Current entity aliases point at v15 — an entity's own actions may ask before
+// Current entity aliases point at v17 — a countable item may be a currency
+// (v47); an entity's own actions may ask before
 // they roll (v44); aspects, vehicles and `unique` came in v43.
 export {
-  EntityV16Schema as EntitySchema,
-  EntityBaseV16Schema as EntityBaseSchema,
-  CharacterEntityV16Schema as CharacterEntitySchema,
-  CreatureEntityV16Schema as CreatureEntitySchema,
-  GroupEntityV16Schema as GroupEntitySchema,
-  PlaceEntityV16Schema as PlaceEntitySchema,
-  ItemEntityV16Schema as ItemEntitySchema,
-  NoteEntityV16Schema as NoteEntitySchema,
-  AbilityEntityV16Schema as AbilityEntitySchema,
-  AspectEntityV16Schema as AspectEntitySchema,
-  VehicleEntityV16Schema as VehicleEntitySchema,
-  StoryEntityV16Schema as StoryEntitySchema,
-  EventEntityV16Schema as EventEntitySchema,
-  type EntityV16 as Entity,
-  type EntityBaseV16 as EntityBase,
-  type CharacterEntityV16 as CharacterEntity,
-  type CreatureEntityV16 as CreatureEntity,
-  type GroupEntityV16 as GroupEntity,
-  type PlaceEntityV16 as PlaceEntity,
-  type ItemEntityV16 as ItemEntity,
-  type AspectEntityV16 as AspectEntity,
-  type VehicleEntityV16 as VehicleEntity,
-} from "./models/entity.v16.schema";
+  EntityV17Schema as EntitySchema,
+  EntityBaseV17Schema as EntityBaseSchema,
+  CharacterEntityV17Schema as CharacterEntitySchema,
+  CreatureEntityV17Schema as CreatureEntitySchema,
+  GroupEntityV17Schema as GroupEntitySchema,
+  PlaceEntityV17Schema as PlaceEntitySchema,
+  ItemEntityV17Schema as ItemEntitySchema,
+  NoteEntityV17Schema as NoteEntitySchema,
+  AbilityEntityV17Schema as AbilityEntitySchema,
+  AspectEntityV17Schema as AspectEntitySchema,
+  VehicleEntityV17Schema as VehicleEntitySchema,
+  StoryEntityV17Schema as StoryEntitySchema,
+  EventEntityV17Schema as EventEntitySchema,
+  type EntityV17 as Entity,
+  type EntityBaseV17 as EntityBase,
+  type CharacterEntityV17 as CharacterEntity,
+  type CreatureEntityV17 as CreatureEntity,
+  type GroupEntityV17 as GroupEntity,
+  type PlaceEntityV17 as PlaceEntity,
+  type ItemEntityV17 as ItemEntity,
+  type AspectEntityV17 as AspectEntity,
+  type VehicleEntityV17 as VehicleEntity,
+} from "./models/entity.v17.schema";
 export {
-  ItemKindV31Schema as ItemKindSchema,
-  type ItemKindV31 as ItemKind,
-} from "./models/entity.v8.schema";
+  CurrencyV47Schema as CurrencySchema,
+  ItemKindV47Schema as ItemKindSchema,
+  type CurrencyV47 as Currency,
+  type ItemKindV47 as ItemKind,
+} from "./models/item-kind.v47.schema";
 // The entity types gain `aspect` and `vehicle` in v43.
 export {
   EntityTypeV14Schema as EntityTypeSchema,
@@ -1805,9 +1852,9 @@ export {
   type ShortcutActionFromV31 as ShortcutActionFrom,
 } from "./models/entity-shortcut.v31.schema";
 export {
-  SystemVariableUidV31Schema as SystemVariableUidSchema,
-  type SystemVariableUidV31 as SystemVariableUid,
-} from "./models/system-variable.v31.schema";
+  SystemVariableUidV47Schema as SystemVariableUidSchema,
+  type SystemVariableUidV47 as SystemVariableUid,
+} from "./models/system-variable.v47.schema";
 
 // Group rank shapes unchanged in v2 — alias still points at v1.
 export {
@@ -2228,11 +2275,12 @@ export { WithLocalizedNameV2Schema as WithLocalizedNameSchema } from "./mixins/w
 // For consumers (like Harpy) that have their own types with the same
 // names and want to avoid `import { Entity as ByppEntity }` aliasing.
 
-export type { EntityV16 as ByppEntity } from "./models/entity.v16.schema";
+export type { EntityV17 as ByppEntity } from "./models/entity.v17.schema";
 export type { EntityModeV35 as ByppEntityMode } from "./models/entity-mode.v35.schema";
 export type { ModeListUpdateV35 as ByppModeListUpdate } from "./models/entity-mode.v35.schema";
 export type { StackOrderEntryV31 as ByppStackOrderEntry } from "./models/entity-mode.v31.schema";
-export type { ItemKindV31 as ByppItemKind } from "./models/entity.v8.schema";
+export type { ItemKindV47 as ByppItemKind } from "./models/item-kind.v47.schema";
+export type { CurrencyV47 as ByppCurrency } from "./models/item-kind.v47.schema";
 export type { EntityShortcutRowV31 as ByppEntityShortcutRow } from "./models/entity-shortcut.v31.schema";
 export type { EntitySubtypeV43 as ByppEntitySubtype } from "./models/entity-subtype.v43.schema";
 export type { EntityBaseV6 as ByppEntityBase } from "./models/entity.v6.schema";

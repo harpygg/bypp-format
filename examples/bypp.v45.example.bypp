@@ -564,7 +564,8 @@
         "sNY1rOMGkPHuXUXbiH9q": true,
         "qQFHVD38OAmfSeFyEVgM": "9tVh565gE8TxWqY3XKu5",
         "system-inventory": [
-          "yonai-shield"
+          "yonai-shield",
+          "yonai-gold"
         ]
       },
       "actions": [],
@@ -656,7 +657,8 @@
         "XG2pQxKNipFeICRlfDBj"
       ],
       "data": {
-        "system-weight": 6
+        "system-weight": 6,
+        "system-price": 1000
       },
       "actions": [],
       "subtypeUid": "pTn4Rj2xArmor",
@@ -734,6 +736,42 @@
       "type": "item"
     },
     {
+      "uid": "copperPieceItem001",
+      "displayName": "Copper piece",
+      "description": "The coin every price is counted in.",
+      "tagsUid": [],
+      "name": "Copper piece",
+      "isArchived": false,
+      "pagesOrder": [],
+      "data": {
+        "system-price": 1
+      },
+      "actions": [],
+      "modes": [],
+      "item": {
+        "kind": "countable"
+      },
+      "type": "item"
+    },
+    {
+      "uid": "goldPieceItem00001",
+      "displayName": "Gold piece",
+      "description": "A hundred copper pieces.",
+      "tagsUid": [],
+      "name": "Gold piece",
+      "isArchived": false,
+      "pagesOrder": [],
+      "data": {
+        "system-price": 100
+      },
+      "actions": [],
+      "modes": [],
+      "item": {
+        "kind": "countable"
+      },
+      "type": "item"
+    },
+    {
       "uid": "fighterAspect0001",
       "displayName": "Fighter",
       "description": "A master of martial combat.",
@@ -791,6 +829,17 @@
         "shield-tongue": [
           "vNwm-mtVE-wElk-LWnT"
         ]
+      }
+    },
+    {
+      "uid": "yonai-gold",
+      "entityUid": "goldPieceItem00001",
+      "owner": {
+        "kind": "entity",
+        "uid": "nVEnyBkDwAqKk4uSRuD1"
+      },
+      "data": {
+        "system-quantity": 37
       }
     }
   ],
