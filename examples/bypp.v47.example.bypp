@@ -1,5 +1,5 @@
 {
-  "version": 44,
+  "version": 47,
   "format": "bypp",
   "name": "Shattered Reach [D&D 2024]",
   "exportedAt": "2026-07-22T10:43:17.949Z",
@@ -564,7 +564,8 @@
         "sNY1rOMGkPHuXUXbiH9q": true,
         "qQFHVD38OAmfSeFyEVgM": "9tVh565gE8TxWqY3XKu5",
         "system-inventory": [
-          "yonai-shield"
+          "yonai-shield",
+          "yonai-gold"
         ]
       },
       "actions": [],
@@ -656,7 +657,8 @@
         "XG2pQxKNipFeICRlfDBj"
       ],
       "data": {
-        "system-weight": 6
+        "system-weight": 6,
+        "system-price": 1000
       },
       "actions": [],
       "subtypeUid": "pTn4Rj2xArmor",
@@ -734,46 +736,88 @@
       "type": "item"
     },
     {
+      "uid": "copperPieceItem001",
+      "displayName": "Copper piece",
+      "description": "The coin every price is counted in.",
+      "tagsUid": [],
+      "name": "Copper piece",
+      "isArchived": false,
+      "pagesOrder": [],
+      "data": {
+        "system-price": 1
+      },
+      "actions": [],
+      "modes": [],
+      "item": {
+        "kind": "countable",
+        "currency": {
+          "abbreviation": "cp",
+          "position": "after",
+          "writesPrices": true
+        }
+      },
+      "type": "item"
+    },
+    {
+      "uid": "goldPieceItem00001",
+      "displayName": "Gold piece",
+      "description": "A hundred copper pieces.",
+      "tagsUid": [],
+      "name": "Gold piece",
+      "isArchived": false,
+      "pagesOrder": [],
+      "data": {
+        "system-price": 100
+      },
+      "actions": [],
+      "modes": [],
+      "item": {
+        "kind": "countable",
+        "currency": {
+          "abbreviation": "gp",
+          "position": "after",
+          "writesPrices": true
+        }
+      },
+      "type": "item"
+    },
+    {
       "uid": "fighterAspect0001",
-      "displayName": "Fighter",
+      "name": "Fighter",
+      "type": "aspect",
       "description": "A master of martial combat.",
       "tagsUid": [],
-      "name": "Fighter",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "modes": [],
-      "type": "aspect"
+      "displayName": "Fighter"
     },
     {
       "uid": "falconVehicle0001",
-      "displayName": "Millennium Falcon",
+      "name": "Millennium Falcon",
+      "type": "vehicle",
+      "unique": true,
       "description": "The fastest hunk of junk in the galaxy.",
       "tagsUid": [],
-      "name": "Millennium Falcon",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "modes": [],
       "scenesUids": [],
-      "type": "vehicle",
-      "unique": true
+      "displayName": "Millennium Falcon"
     },
     {
       "uid": "speederVehicle001",
-      "displayName": "Speeder",
+      "name": "Speeder",
+      "type": "vehicle",
       "description": "A landspeeder, one of many.",
       "tagsUid": [],
-      "name": "Speeder",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "modes": [],
-      "scenesUids": [],
-      "type": "vehicle"
+      "displayName": "Speeder"
     }
   ],
   "entitySpawns": [
@@ -791,6 +835,17 @@
         "shield-tongue": [
           "vNwm-mtVE-wElk-LWnT"
         ]
+      }
+    },
+    {
+      "uid": "yonai-gold",
+      "entityUid": "goldPieceItem00001",
+      "owner": {
+        "kind": "entity",
+        "uid": "nVEnyBkDwAqKk4uSRuD1"
+      },
+      "data": {
+        "system-quantity": 37
       }
     }
   ],
@@ -983,8 +1038,20 @@
     {
       "uid": "spellcasterClasses01",
       "name": "Spellcasters",
-      "type": "markdown",
-      "content": "Classes"
+      "type": "dataTable",
+      "dataTableUid": "8TRJT9wSr1yXy0EdQISl",
+      "columnUids": [
+        "skNw90YyMq1OKVFPWlY7",
+        "rNrqAKcG0O5L4j987jH0"
+      ],
+      "onlyRows": [
+        {
+          "columnUid": "zNtt5AMP2Tx6mDbNl9wK",
+          "values": [
+            true
+          ]
+        }
+      ]
     }
   ],
   "datasets": [
@@ -2585,7 +2652,41 @@
           "kind": "number",
           "defaultNumber": 0
         }
-      ]
+      ],
+      "zone": {
+        "roll": {
+          "key": "roll",
+          "label": "[AB] Strength check",
+          "diceFormula": "<p>\"1d20+ <span class=\"mceNonEditable\" data-variable=\"bqqcVDTWiYiBPtotYW3l\">$Strength (mod)</span> \"</p>"
+        },
+        "outcomes": [
+          {
+            "label": {
+              "en": "Success"
+            },
+            "kind": "requirements",
+            "requirements": [
+              {
+                "left": "<p><span data-variable=\"system-action-result-roll\">$[AB] Strength check</span></p>",
+                "comparator": "ge",
+                "right": "<p>10</p>"
+              }
+            ],
+            "zone": {
+              "log": "<p>Success</p>"
+            }
+          },
+          {
+            "label": {
+              "en": "Failure"
+            },
+            "kind": "otherwise",
+            "zone": {
+              "log": "<p>Failure</p>"
+            }
+          }
+        ]
+      }
     },
     {
       "uid": "7dYfEwVcZW2LjKCdr2sX",
@@ -4433,7 +4534,8 @@
         "place": "main",
         "audience": "all"
       },
-      "icon": "heart"
+      "icon": "heart",
+      "showMax": false
     },
     {
       "uid": "widget-hp-temp",

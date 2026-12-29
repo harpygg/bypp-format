@@ -9,6 +9,49 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v47 — 2026-12
+
+### Added
+
+- **An item may be a currency.** A countable item
+  (`src/models/item-kind.v47.schema.ts`, carried by
+  `src/models/entity.v17.schema.ts`) gains an optional `currency`: the Gold
+  piece. It is counted like any countable item, by `system-quantity` on each
+  spawn: Rana's 37 gold pieces. Absent: an item that is not money.
+  - `abbreviation`: how an amount names it, "gp" or "$", never blank.
+  - `position`: `before` the number, with no space, "$20", or `after` it, with
+    one, "15 gp".
+  - `writesPrices`: whether a price may be written with it. A Platinum piece
+    says `false`: it counts in a purse, and "10 gp" never reads "1 pp".
+- **An item has a price.** A new reserved uid, `system-price`
+  (`src/models/system-variable.v47.schema.ts`), in the item's `data`: what one
+  copy costs, a number where 1 is the unit every price is counted in: the
+  smallest currency to begin with. One added later may be worth less, 0.5, and
+  no price moves. With a Copper piece worth 1 and a Gold piece worth 100, a
+  longsword is `{ "system-price": 1500 }`. Absent or `null`, it has no price;
+  0 is free. A negative price reads as absent.
+  - It is always the price of one: a lot costs it times its quantity.
+  - A spawn may have its own, which wins: the chipped longsword Rana bears is
+    800. Without one, it costs what its item does.
+  - On a currency, it is what one coin is worth. Without a value above 0, no
+    price is written with it. Prices are written with the value of the
+    currency item, never with a spawn's own.
+  - A reader writes a price with the largest currency that `writesPrices` and
+    gives a whole number: 1500 is "15 gp", 250 is "25 sp".
+- **What a character may summon.** A new reserved uid, `system-summons`, in the
+  `data` of a character or a creature: a list of entity uids, not of spawns as
+  in `system-inventory`. Rana's `{ "system-summons": ["wolf", "bear"] }`. A uid
+  the document neither carries nor `requires` is ignored. Documents before v47
+  may already hold it, unexplained.
+
+### Migrations
+
+- **v46 → v47** infers nothing: a v46 item is no currency and has no price,
+  whatever its name.
+- **v47 → v46** is lossy: a currency becomes a countable item like any other,
+  still counted. Its `system-price`, like any item's, stays in `data`, where a
+  v46 reader finds no variable for it and reads nothing.
+
 ## Format v46 — 2026-12
 
 ### Added
