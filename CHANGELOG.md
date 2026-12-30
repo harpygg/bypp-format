@@ -9,6 +9,36 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v49 — 2026-12
+
+### Added
+
+- **A data table shown in a page filters on a number.** A line of a
+  `dataTable` block's `onlyRows` (`src/models/chunk.v49.schema.ts`) may now be
+  `{ columnUid, comparator, value }`, on a `number` column. A shop shows the
+  Weapons table, only the weapons whose Price is below 50:
+  `{ "columnUid": "price", "comparator": "lt", "value": 50 }`.
+  - `comparator` is `eq`, `ne`, `lt`, `le`, `gt` or `ge`, the words an
+    outcome's requirement already uses. `value` is one number, negative or
+    decimal included.
+  - Every line must still hold: two on the same column make a range, from 10
+    to 50.
+  - An empty cell holds for no comparator, `ne` included, whatever the
+    column's default: a weapon without a price is never shown.
+  - A line whose column is gone, or is not a `number`, lets no row through.
+  - The `{ columnUid, values }` line, for the other types of column, reads as
+    before. A line is one or the other: one that carries both, or any other
+    key, is refused. Dropping what is not understood would show more rows.
+
+### Migrations
+
+- **v48 → v49** infers nothing: a v48 filter compares no number.
+- **v49 → v48** is lossy: a line that compares a number becomes one that holds
+  for no row, `{ "columnUid": "price", "values": ["no-row"] }`. The block keeps
+  its name, its columns and its other lines, and **shows no row**: without that
+  line, it would show those its author had left out. Brought back to v49, it
+  still shows none.
+
 ## Format v48 — 2026-12
 
 ### Added

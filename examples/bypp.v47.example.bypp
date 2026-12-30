@@ -895,7 +895,8 @@
         "zRB2RuTm7a9ZYzdP5GpQ",
         "zo0cRQ3GGh3UIfPRyMJY",
         "V4F5UXeE74hrBsBDiN3o",
-        "spellcasterClasses01"
+        "spellcasterClasses01",
+        "levelsFrom5To10"
       ]
     },
     {
@@ -1053,6 +1054,26 @@
           "columnUid": "zNtt5AMP2Tx6mDbNl9wK",
           "values": [
             true
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "levelsFrom5To10",
+      "name": "Levels 5 to 10",
+      "type": "dataTable",
+      "dataTableUid": "D8PalTFAJFmpi5GYRG6D",
+      "onlyRows": [
+        {
+          "columnUid": "gY1VGpFXelc0qplbTwN4",
+          "values": [
+            "no-row"
+          ]
+        },
+        {
+          "columnUid": "gY1VGpFXelc0qplbTwN4",
+          "values": [
+            "no-row"
           ]
         }
       ]

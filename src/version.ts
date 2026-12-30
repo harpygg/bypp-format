@@ -1,2 +1,2 @@
-export const BYPP_FORMAT_VERSION = 48;
+export const BYPP_FORMAT_VERSION = 49;
 export const BYPP_FORMAT_EXT = "bypp";
