@@ -9,6 +9,52 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v48 — 2026-12
+
+### Added
+
+- **An action rolls a random table.** A zone, the top of an action or of any
+  outcome (`src/models/action-outcome.v48.schema.ts`, carried by
+  `src/models/variable.v21.schema.ts` and
+  `src/models/entity-action.v7.schema.ts`), gains an optional `table` beside
+  its `roll`: `{ key, label, randomTableUid }`. A Spell's "Fumble" outcome
+  rolls "Magical mishaps". Absent: the zone rolls none.
+  - `key` never changes once written, like a roll's. `label` is what the
+    author calls the draw; empty, the table's own title names it.
+  - The formulas read what was drawn under two reserved attributes, both
+    texts: `system-action-table-text-<key>`, the text of the row, nested
+    tables' included, and `system-action-table-row-key-<key>`, the key of
+    that row, empty when it has none. The key is always that of a row of the
+    table named by the zone, never of a nested one.
+  - `zone` is now written when the action has outcomes **or rolls a table**.
+    Its top is still written flat beside it, all but `table`: only `zone`
+    carries it.
+- **A row of a random table has a key.** `key`, optional
+  (`src/models/random-table.v48.schema.ts`): `sanity-loss`, which an outcome
+  may ask for. It follows its row: one added in the middle of the table
+  breaks nothing.
+- **A dataset ranks its variables.** `variablesOrder`
+  (`src/models/dataset.v9.schema.ts`): the uids of its variables in the order
+  chosen, rolls included. Strength, Dexterity, Constitution, as in the
+  rulebook. Defaults to `[]`.
+  - A variable the list leaves out comes after, by name.
+  - A uid that is unknown, written twice or that of a variable outside the
+    dataset is ignored, never an error.
+  - Categories keep the order of `categories`: the list only ranks inside
+    each.
+
+### Migrations
+
+- **v47 → v48** infers nothing: no action rolls a table, no row has a key, and
+  every `variablesOrder` is empty.
+- **v48 → v47** is lossy: `table` is removed from every zone, at any depth,
+  `key` from every row, `variablesOrder` from every dataset. The rest stays,
+  outcomes included; an action whose `zone` was there for its table alone
+  loses `zone`, its top written flat stays. What was drawn can no longer be
+  read: a requirement on it does not hold, and a message or an update that
+  reads it cannot be computed, which may stop a v47 reader from running the
+  whole action.
+
 ## Format v47 — 2026-12
 
 ### Added

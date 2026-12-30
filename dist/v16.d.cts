@@ -1,18 +1,19 @@
-export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-BlaGs4B2.cjs';
-export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v16.schema-CptN4MgA.cjs';
-export { S as Style, a as StyleSchema } from './with-style.v3.schema-szTPqJaO.cjs';
+export { l as Attribution, u as CcLicense, O as EntityImageFormat, U as EntityImageObjectFit, a3 as GridData, a5 as ObjectFit, q as Page, a8 as PageSchema, ab as ParentAttribution, an as SceneSchema } from './scene.v2.schema-CNpyUn91.cjs';
+export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v16.schema-BG8L6gJt.cjs';
+export { S as Style, a as StyleSchema } from './with-style.v3.schema-B2Tlnk20.cjs';
 export { C as Credit, a as CreditSchema, W as WithCreditSchema } from './with-credit.v1.schema-D1l0L-xc.cjs';
 export { W as WithIcon, a as WithIconSchema } from './with-icon.v1.schema-Cu0en7n6.cjs';
-export { a as TagCategorySchema, c as TagSchema } from './tag.v2.schema-zsCy6EtV.cjs';
-export { n as Variable, o as VariableSchema } from './variable.v8.schema-DdgdP7B5.cjs';
-export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-DkTSkjvQ.cjs';
-export { b as Chunk, c as ChunkSchema } from './chunk.v11.schema-wnUXZGyH.cjs';
-export { b as DatasetSchema } from './dataset.v2.schema-DGktWNTr.cjs';
-export { a as DialectSchema } from './dialect.v3.schema-YmzgmJkH.cjs';
+export { a as TagCategorySchema, c as TagSchema } from './tag.v2.schema-DpthLCyy.cjs';
+export { n as Variable, o as VariableSchema } from './variable.v8.schema-CTpSrgEl.cjs';
+export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-D9Hex6w7.cjs';
+export { b as Chunk, c as ChunkSchema } from './chunk.v11.schema-C0Y1bIGs.cjs';
+export { b as DatasetSchema } from './dataset.v2.schema-DT5cT59v.cjs';
+export { a as DialectSchema } from './dialect.v3.schema-yyG4_Puc.cjs';
+export { c as RandomTableSchema } from './random-table.v7.schema-B5-OwAwO.cjs';
 export { B as BundleImage, a as BundleImageSchema } from './bundle-image.v14.schema-DwRmLG_N.cjs';
-export { b as Asset, c as AssetSchema, S as SceneBackground, q as SceneBackgroundSchema, r as SceneMap, s as SceneMapSchema, v as Widget, W as WidgetActionRoll, w as WidgetSchema } from './widget.v9.schema-rOfgVhKR.cjs';
-export { e as Entity, f as EntitySchema } from './entity.v4.schema-C1T2B8Y1.cjs';
-export { S as Sheet, a as SheetSchema } from './sheet.v7.schema-DgaKExLA.cjs';
+export { b as Asset, c as AssetSchema, S as SceneBackground, q as SceneBackgroundSchema, r as SceneMap, s as SceneMapSchema, v as Widget, W as WidgetActionRoll, w as WidgetSchema } from './widget.v9.schema-Dw7Lrb1m.cjs';
+export { e as Entity, f as EntitySchema } from './entity.v4.schema-De03t4ny.cjs';
+export { S as Sheet, a as SheetSchema } from './sheet.v7.schema-46oaynDP.cjs';
 import 'zod/v3';
 
 /**

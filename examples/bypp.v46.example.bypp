@@ -2676,7 +2676,25 @@
             },
             "kind": "otherwise",
             "zone": {
-              "log": "<p>Failure</p>"
+              "log": "<p>Failure</p>",
+              "outcomes": [
+                {
+                  "label": {
+                    "en": "Panthers"
+                  },
+                  "kind": "requirements",
+                  "requirements": [
+                    {
+                      "left": "<p><span data-variable=\"system-action-table-row-key-encounter\">$Key (Encounter)</span></p>",
+                      "comparator": "eq",
+                      "right": "<p>\"panthers\"</p>"
+                    }
+                  ],
+                  "zone": {
+                    "log": "<p>The noise drew them.</p>"
+                  }
+                }
+              ]
             }
           }
         ]

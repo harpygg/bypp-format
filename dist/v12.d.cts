@@ -1,14 +1,15 @@
-export { l as Attribution, w as CcLicense, U as EntityImageFormat, Y as EntityImageObjectFit, a5 as GridData, a7 as ObjectFit, q as Page, aa as PageSchema, ad as ParentAttribution, aj as RandomTableSchema, ar as SceneSchema } from './scene.v2.schema-BlaGs4B2.cjs';
-export { B as BeyondPaper, a as BeyondPaperSchema, c as Widget, W as WidgetActionRoll, d as WidgetSchema } from './widget.v8.schema-h03ThKn2.cjs';
-export { S as Style, a as StyleSchema } from './with-style.v3.schema-szTPqJaO.cjs';
-export { a as TagCategorySchema, c as TagSchema } from './tag.v2.schema-zsCy6EtV.cjs';
-export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-DkTSkjvQ.cjs';
-export { b as Chunk, c as ChunkSchema } from './chunk.v11.schema-wnUXZGyH.cjs';
-export { b as DatasetSchema } from './dataset.v2.schema-DGktWNTr.cjs';
-export { c as DialectSchema } from './dialect.v2.schema-B5isH5Jw.cjs';
-export { b as Asset, c as AssetSchema } from './asset.v2.schema-CGuiturT.cjs';
-export { m as Entity, n as EntitySchema, S as SceneBackground, r as SceneBackgroundSchema, t as SceneMapSchema, u as Sheet, v as SheetSchema } from './scene-background.v3.schema-D8xoH5U4.cjs';
-export { V as Variable, b as VariableSchema } from './variable.v7.schema-U457IPzc.cjs';
+export { l as Attribution, u as CcLicense, O as EntityImageFormat, U as EntityImageObjectFit, a3 as GridData, a5 as ObjectFit, q as Page, a8 as PageSchema, ab as ParentAttribution, an as SceneSchema } from './scene.v2.schema-CNpyUn91.cjs';
+export { B as BeyondPaper, a as BeyondPaperSchema, c as Widget, W as WidgetActionRoll, d as WidgetSchema } from './widget.v8.schema-CpLFZBPn.cjs';
+export { S as Style, a as StyleSchema } from './with-style.v3.schema-B2Tlnk20.cjs';
+export { a as TagCategorySchema, c as TagSchema } from './tag.v2.schema-DpthLCyy.cjs';
+export { s as DataTableColumn, A as DataTableSchema } from './data-table.v3.schema-D9Hex6w7.cjs';
+export { b as Chunk, c as ChunkSchema } from './chunk.v11.schema-C0Y1bIGs.cjs';
+export { b as DatasetSchema } from './dataset.v2.schema-DT5cT59v.cjs';
+export { c as DialectSchema } from './dialect.v2.schema-jaR5G7L3.cjs';
+export { c as RandomTableSchema } from './random-table.v7.schema-B5-OwAwO.cjs';
+export { b as Asset, c as AssetSchema } from './asset.v2.schema-DFaFxGAW.cjs';
+export { m as Entity, n as EntitySchema, S as SceneBackground, r as SceneBackgroundSchema, t as SceneMapSchema, u as Sheet, v as SheetSchema } from './scene-background.v3.schema-CmMXKnao.cjs';
+export { V as Variable, b as VariableSchema } from './variable.v7.schema-B3UdmpXE.cjs';
 import 'zod/v3';
 
 /**

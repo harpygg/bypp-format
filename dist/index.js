@@ -1,9 +1,9 @@
 // src/version.ts
-var BYPP_FORMAT_VERSION = 47;
+var BYPP_FORMAT_VERSION = 48;
 var BYPP_FORMAT_EXT = "bypp";
 
-// src/schemas/bypp.v47.schema.ts
-import { z as z143 } from "zod/v3";
+// src/schemas/bypp.v48.schema.ts
+import { z as z148 } from "zod/v3";
 
 // src/models/artist.v33.schema.ts
 import { z as z34 } from "zod/v3";
@@ -1395,6 +1395,9 @@ var AttributesSetV40Schema = z63.object({
   widgetUids: z63.array(WidgetUidSchema).default([])
 });
 
+// src/models/dataset.v9.schema.ts
+import { z as z65 } from "zod/v3";
+
 // src/models/dataset.v7.schema.ts
 import { z as z64 } from "zod/v3";
 var DatasetCategoryV7Schema = z64.object({
@@ -1409,89 +1412,94 @@ var DatasetV7Schema = DatasetV6Schema.extend({
 // src/models/dataset.v8.schema.ts
 var DatasetV8Schema = DatasetV7Schema.omit({ laneWidgetUids: true });
 
-// src/models/dialect.v3.schema.ts
-import { z as z65 } from "zod/v3";
-var DialectV3Schema = z65.object({
-  uid: DialectUidSchema,
-  name: z65.string(),
-  fontFamily: z65.string().optional(),
-  order: z65.number().optional(),
-  spokenByEntitiesUids: z65.array(EntityUidSchema).default([])
+// src/models/dataset.v9.schema.ts
+var DatasetV9Schema = DatasetV8Schema.extend({
+  variablesOrder: z65.array(VariableUidSchema).default([])
 });
 
-// src/models/entity.v17.schema.ts
-import { z as z98 } from "zod/v3";
+// src/models/dialect.v3.schema.ts
+import { z as z66 } from "zod/v3";
+var DialectV3Schema = z66.object({
+  uid: DialectUidSchema,
+  name: z66.string(),
+  fontFamily: z66.string().optional(),
+  order: z66.number().optional(),
+  spokenByEntitiesUids: z66.array(EntityUidSchema).default([])
+});
 
-// src/models/entity.v16.schema.ts
-import { z as z96 } from "zod/v3";
+// src/models/entity.v18.schema.ts
+import { z as z101 } from "zod/v3";
+
+// src/models/action-outcome.v48.schema.ts
+import { z as z77 } from "zod/v3";
 
 // src/models/action-outcome.v45.schema.ts
-import { z as z75 } from "zod/v3";
+import { z as z76 } from "zod/v3";
 
 // src/models/variable.v18.schema.ts
-import { z as z74 } from "zod/v3";
+import { z as z75 } from "zod/v3";
 
 // src/models/entity-mode.v35.schema.ts
-import { z as z67 } from "zod/v3";
+import { z as z68 } from "zod/v3";
 
 // src/models/entity-mode.v31.schema.ts
-import { z as z66 } from "zod/v3";
-var EntityModeV31Schema = z66.object({
+import { z as z67 } from "zod/v3";
+var EntityModeV31Schema = z67.object({
   uid: EntityModeUidSchema,
   label: TranslatableTextV2Schema,
-  icon: z66.string().optional(),
-  arrival: z66.enum(["off", "on"]),
-  locked: z66.literal(true).optional(),
-  gameDisplay: z66.object({ color: z66.string() }).optional(),
-  updates: z66.array(VariableUpdateV26Schema).default([])
+  icon: z67.string().optional(),
+  arrival: z67.enum(["off", "on"]),
+  locked: z67.literal(true).optional(),
+  gameDisplay: z67.object({ color: z67.string() }).optional(),
+  updates: z67.array(VariableUpdateV26Schema).default([])
 });
-var StackOrderEntryV31Schema = z66.object({
+var StackOrderEntryV31Schema = z67.object({
   spawnUid: EntitySpawnUidSchema,
   modeUid: EntityModeUidSchema
 });
 
 // src/models/entity-mode.v35.schema.ts
-var ListOptionV35Schema = z67.union([
+var ListOptionV35Schema = z68.union([
   VariableChoiceUidSchema,
   DataTableRowUidSchema
 ]);
-var ModeListUpdateV35Schema = z67.discriminatedUnion("kind", [
-  z67.object({
-    kind: z67.literal("add"),
+var ModeListUpdateV35Schema = z68.discriminatedUnion("kind", [
+  z68.object({
+    kind: z68.literal("add"),
     variableUid: VariableUidSchema,
-    options: z67.array(ListOptionV35Schema)
+    options: z68.array(ListOptionV35Schema)
   }),
-  z67.object({
-    kind: z67.literal("remove"),
+  z68.object({
+    kind: z68.literal("remove"),
     variableUid: VariableUidSchema,
-    options: z67.array(ListOptionV35Schema)
+    options: z68.array(ListOptionV35Schema)
   }),
-  z67.object({
-    kind: z67.literal("choose"),
-    key: z67.string(),
+  z68.object({
+    kind: z68.literal("choose"),
+    key: z68.string(),
     variableUid: VariableUidSchema,
-    count: z67.number().int().positive(),
-    options: z67.array(ListOptionV35Schema)
+    count: z68.number().int().positive(),
+    options: z68.array(ListOptionV35Schema)
   })
 ]);
 var EntityModeV35Schema = EntityModeV31Schema.extend({
-  lists: z67.array(ModeListUpdateV35Schema).optional()
+  lists: z68.array(ModeListUpdateV35Schema).optional()
 });
 
 // src/models/variable.v16.schema.ts
-import { z as z72 } from "zod/v3";
+import { z as z73 } from "zod/v3";
 
 // src/models/variable.v14.schema.ts
-import { z as z70 } from "zod/v3";
+import { z as z71 } from "zod/v3";
 
 // src/models/variable.v12.schema.ts
-import { z as z68 } from "zod/v3";
+import { z as z69 } from "zod/v3";
 var EntitySpawnRefVariableV12Schema = EntityRefVariableV9Schema.merge(
   VariableLabelV27Schema
 ).extend({
-  type: z68.literal("entitySpawnRef")
+  type: z69.literal("entitySpawnRef")
 });
-var VariableV12Schema = z68.discriminatedUnion("type", [
+var VariableV12Schema = z69.discriminatedUnion("type", [
   NumberVariableV11Schema,
   TextVariableV11Schema,
   BooleanVariableV11Schema,
@@ -1508,11 +1516,11 @@ var VariableV12Schema = z68.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v13.schema.ts
-import { z as z69 } from "zod/v3";
+import { z as z70 } from "zod/v3";
 var NumberVariableV13Schema = NumberVariableV11Schema.extend({
   maxVariable: VariableUidSchema.nullable().optional()
 });
-var VariableV13Schema = z69.discriminatedUnion("type", [
+var VariableV13Schema = z70.discriminatedUnion("type", [
   NumberVariableV13Schema,
   TextVariableV11Schema,
   BooleanVariableV11Schema,
@@ -1529,34 +1537,34 @@ var VariableV13Schema = z69.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v14.schema.ts
-var GameDisplayShapeV14Schema = z70.object({
-  kind: z70.string(),
-  visibility: z70.string()
+var GameDisplayShapeV14Schema = z71.object({
+  kind: z71.string(),
+  visibility: z71.string()
 });
-var GameDisplayPortraitV14Schema = z70.object({
-  kind: z70.string(),
-  place: z70.string()
+var GameDisplayPortraitV14Schema = z71.object({
+  kind: z71.string(),
+  place: z71.string()
 });
-var NumberGameDisplayV14Schema = z70.object({
-  color: z70.string(),
-  icon: z70.string().optional(),
-  audience: z70.string().optional(),
-  pipsIcon: z70.string().optional(),
+var NumberGameDisplayV14Schema = z71.object({
+  color: z71.string(),
+  icon: z71.string().optional(),
+  audience: z71.string().optional(),
+  pipsIcon: z71.string().optional(),
   strip: GameDisplayShapeV14Schema.optional(),
   token: GameDisplayShapeV14Schema.optional(),
   portrait: GameDisplayPortraitV14Schema.optional()
 });
 var FormulaGameDisplayV14Schema = NumberGameDisplayV14Schema.extend({
-  max: z70.number().optional(),
+  max: z71.number().optional(),
   maxVariable: VariableUidSchema.optional()
 });
-var SpawnRefGameDisplayV14Schema = z70.object({
-  places: z70.object({
-    strip: z70.string().optional(),
-    token: z70.string().optional(),
-    portrait: z70.boolean().optional()
+var SpawnRefGameDisplayV14Schema = z71.object({
+  places: z71.object({
+    strip: z71.string().optional(),
+    token: z71.string().optional(),
+    portrait: z71.boolean().optional()
   }).optional(),
-  audience: z70.string().optional()
+  audience: z71.string().optional()
 });
 var NumberVariableV14Schema = NumberVariableV13Schema.extend({
   gameDisplay: NumberGameDisplayV14Schema.optional()
@@ -1567,7 +1575,7 @@ var FormulaVariableV14Schema = FormulaVariableV11Schema.extend({
 var EntitySpawnRefVariableV14Schema = EntitySpawnRefVariableV12Schema.extend({
   gameDisplay: SpawnRefGameDisplayV14Schema.optional()
 });
-var VariableV14Schema = z70.discriminatedUnion("type", [
+var VariableV14Schema = z71.discriminatedUnion("type", [
   NumberVariableV14Schema,
   TextVariableV11Schema,
   BooleanVariableV11Schema,
@@ -1584,11 +1592,11 @@ var VariableV14Schema = z70.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v15.schema.ts
-import { z as z71 } from "zod/v3";
+import { z as z72 } from "zod/v3";
 var NumberVariableV15Schema = NumberVariableV14Schema.extend({
-  refresh: z71.string().optional()
+  refresh: z72.string().optional()
 });
-var VariableV15Schema = z71.discriminatedUnion("type", [
+var VariableV15Schema = z72.discriminatedUnion("type", [
   NumberVariableV15Schema,
   TextVariableV11Schema,
   BooleanVariableV11Schema,
@@ -1605,8 +1613,8 @@ var VariableV15Schema = z71.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v16.schema.ts
-var CategoryByDatasetV16Schema = z72.record(
-  z72.string(),
+var CategoryByDatasetV16Schema = z73.record(
+  z73.string(),
   DatasetCategoryUidSchema
 );
 var ranked = { categoryByDataset: CategoryByDatasetV16Schema.optional() };
@@ -1641,7 +1649,7 @@ var EntityLookupVariableV16Schema = EntityLookupVariableV11Schema.omit(
   { icon: true }
 ).extend(ranked);
 var EntitySpawnRefVariableV16Schema = EntitySpawnRefVariableV14Schema.omit({ icon: true }).extend(ranked);
-var VariableV16Schema = z72.discriminatedUnion("type", [
+var VariableV16Schema = z73.discriminatedUnion("type", [
   NumberVariableV16Schema,
   TextVariableV16Schema,
   BooleanVariableV16Schema,
@@ -1658,14 +1666,14 @@ var VariableV16Schema = z72.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v17.schema.ts
-import { z as z73 } from "zod/v3";
+import { z as z74 } from "zod/v3";
 var NumberVariableV17Schema = NumberVariableV16Schema.omit({
   gameDisplay: true
 });
 var FormulaVariableV17Schema = FormulaVariableV16Schema.omit({
   gameDisplay: true
 });
-var VariableV17Schema = z73.discriminatedUnion("type", [
+var VariableV17Schema = z74.discriminatedUnion("type", [
   NumberVariableV17Schema,
   TextVariableV16Schema,
   BooleanVariableV16Schema,
@@ -1682,25 +1690,25 @@ var VariableV17Schema = z73.discriminatedUnion("type", [
 ]);
 
 // src/models/variable.v18.schema.ts
-var ActionListLineV42Schema = z74.object({
-  kind: z74.enum(["add", "remove"]),
+var ActionListLineV42Schema = z75.object({
+  kind: z75.enum(["add", "remove"]),
   variableUid: VariableUidSchema,
-  options: z74.array(ListOptionV35Schema)
+  options: z75.array(ListOptionV35Schema)
 });
-var ActionEntityListLineV42Schema = z74.object({
-  kind: z74.enum(["add", "remove"]),
+var ActionEntityListLineV42Schema = z75.object({
+  kind: z75.enum(["add", "remove"]),
   variableUid: VariableUidSchema,
-  entityUids: z74.array(EntityUidSchema)
+  entityUids: z75.array(EntityUidSchema)
 });
 var ActionSectionsV42Schema = ActionSectionsV26Schema.extend({
-  lists: z74.array(ActionListLineV42Schema).optional(),
-  entityLists: z74.array(ActionEntityListLineV42Schema).optional()
+  lists: z75.array(ActionListLineV42Schema).optional(),
+  entityLists: z75.array(ActionEntityListLineV42Schema).optional()
 });
 var RollVariableV18Schema = RollVariableV16Schema.extend({
-  lists: z74.array(ActionListLineV42Schema).optional(),
-  entityLists: z74.array(ActionEntityListLineV42Schema).optional()
+  lists: z75.array(ActionListLineV42Schema).optional(),
+  entityLists: z75.array(ActionEntityListLineV42Schema).optional()
 });
-var VariableV18Schema = z74.discriminatedUnion("type", [
+var VariableV18Schema = z75.discriminatedUnion("type", [
   NumberVariableV17Schema,
   TextVariableV16Schema,
   BooleanVariableV16Schema,
@@ -1717,7 +1725,7 @@ var VariableV18Schema = z74.discriminatedUnion("type", [
 ]);
 
 // src/models/action-outcome.v45.schema.ts
-var ActionRequirementComparatorV45Schema = z75.enum([
+var ActionRequirementComparatorV45Schema = z76.enum([
   "eq",
   "ne",
   "lt",
@@ -1726,209 +1734,245 @@ var ActionRequirementComparatorV45Schema = z75.enum([
   "ge",
   "contains"
 ]);
-var ActionRequirementV45Schema = z75.object({
-  left: z75.string(),
+var ActionRequirementV45Schema = z76.object({
+  left: z76.string(),
   comparator: ActionRequirementComparatorV45Schema,
-  right: z75.string(),
-  hidden: z75.boolean().optional()
+  right: z76.string(),
+  hidden: z76.boolean().optional()
 });
-var ActionOutcomeKindV45Schema = z75.enum([
+var ActionOutcomeKindV45Schema = z76.enum([
   "requirements",
   "otherwise",
   "always"
 ]);
-var ActionZoneV45Schema = z75.lazy(
-  () => z75.object({
+var ActionZoneV45Schema = z76.lazy(
+  () => z76.object({
     roll: ActionRollV26Schema.optional(),
-    updates: z75.array(VariableUpdateV26Schema).optional(),
-    lists: z75.array(ActionListLineV42Schema).optional(),
-    entityLists: z75.array(ActionEntityListLineV42Schema).optional(),
-    log: z75.string().optional(),
-    outcomes: z75.array(ActionOutcomeV45Schema).optional()
+    updates: z76.array(VariableUpdateV26Schema).optional(),
+    lists: z76.array(ActionListLineV42Schema).optional(),
+    entityLists: z76.array(ActionEntityListLineV42Schema).optional(),
+    log: z76.string().optional(),
+    outcomes: z76.array(ActionOutcomeV45Schema).optional()
   })
 );
-var ActionOutcomeV45Schema = z75.lazy(
-  () => z75.object({
+var ActionOutcomeV45Schema = z76.lazy(
+  () => z76.object({
     label: TranslatableTextV2Schema.optional(),
     kind: ActionOutcomeKindV45Schema,
-    requirements: z75.array(ActionRequirementV45Schema).optional(),
+    requirements: z76.array(ActionRequirementV45Schema).optional(),
     zone: ActionZoneV45Schema
   })
 );
 var withActionZoneV45 = { zone: ActionZoneV45Schema.optional() };
 
+// src/models/action-outcome.v48.schema.ts
+var ActionTableV48Schema = z77.object({
+  key: z77.string(),
+  label: z77.string(),
+  randomTableUid: RandomTableUidSchema
+});
+var ActionZoneV48Schema = z77.lazy(
+  () => z77.object({
+    roll: ActionRollV26Schema.optional(),
+    table: ActionTableV48Schema.optional(),
+    updates: z77.array(VariableUpdateV26Schema).optional(),
+    lists: z77.array(ActionListLineV42Schema).optional(),
+    entityLists: z77.array(ActionEntityListLineV42Schema).optional(),
+    log: z77.string().optional(),
+    outcomes: z77.array(ActionOutcomeV48Schema).optional()
+  })
+);
+var ActionOutcomeV48Schema = z77.lazy(
+  () => z77.object({
+    label: TranslatableTextV2Schema.optional(),
+    kind: ActionOutcomeKindV45Schema,
+    requirements: z77.array(ActionRequirementV45Schema).optional(),
+    zone: ActionZoneV48Schema
+  })
+);
+var withActionZoneV48 = { zone: ActionZoneV48Schema.optional() };
+
 // src/models/entity-action.v5.schema.ts
-import { z as z80 } from "zod/v3";
+import { z as z82 } from "zod/v3";
 
 // src/models/action-prompt.v44.schema.ts
-import { z as z76 } from "zod/v3";
-var ActionPromptOptionKeyV44Schema = z76.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-var ActionPromptOptionV44Schema = z76.object({
+import { z as z78 } from "zod/v3";
+var ActionPromptOptionKeyV44Schema = z78.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+var ActionPromptOptionV44Schema = z78.object({
   key: ActionPromptOptionKeyV44Schema,
-  label: z76.string()
+  label: z78.string()
 });
-var base = { key: z76.string().min(1), label: z76.string() };
-var ActionPromptV44Schema = z76.discriminatedUnion("kind", [
-  z76.object({
+var base = { key: z78.string().min(1), label: z78.string() };
+var ActionPromptV44Schema = z78.discriminatedUnion("kind", [
+  z78.object({
     ...base,
-    kind: z76.literal("number"),
-    defaultNumber: z76.number().optional()
+    kind: z78.literal("number"),
+    defaultNumber: z78.number().optional()
   }),
-  z76.object({
+  z78.object({
     ...base,
-    kind: z76.literal("boolean"),
-    defaultBoolean: z76.boolean().optional()
+    kind: z78.literal("boolean"),
+    defaultBoolean: z78.boolean().optional()
   }),
-  z76.object({
+  z78.object({
     ...base,
-    kind: z76.literal("text"),
-    defaultValue: z76.string().optional()
+    kind: z78.literal("text"),
+    defaultValue: z78.string().optional()
   }),
-  z76.object({
+  z78.object({
     ...base,
-    kind: z76.literal("choice"),
-    options: z76.array(ActionPromptOptionV44Schema)
+    kind: z78.literal("choice"),
+    options: z78.array(ActionPromptOptionV44Schema)
   })
 ]);
 
 // src/models/entity-action.v4.schema.ts
-import { z as z79 } from "zod/v3";
+import { z as z81 } from "zod/v3";
 
 // src/models/entity-action.v3.schema.ts
-import { z as z78 } from "zod/v3";
+import { z as z80 } from "zod/v3";
 
 // src/models/entity-action.v2.schema.ts
-import { z as z77 } from "zod/v3";
-var EntityActionV2Schema = z77.object({
+import { z as z79 } from "zod/v3";
+var EntityActionV2Schema = z79.object({
   uid: EntityActionUidSchema,
   label: TranslatableTextV2Schema,
   visual: ActionVisualV1Schema.optional(),
-  hue: z77.number().nullable().optional(),
-  type: z77.literal("roll"),
-  diceFormula: z77.string().optional()
+  hue: z79.number().nullable().optional(),
+  type: z79.literal("roll"),
+  diceFormula: z79.string().optional()
 }).merge(ActionSectionsV26Schema);
 
 // src/models/entity-action.v3.schema.ts
 var EntityActionV3Schema = EntityActionV2Schema.extend({
-  type: z78.literal("roll").optional()
+  type: z80.literal("roll").optional()
 });
 
 // src/models/entity-action.v4.schema.ts
 var EntityActionV4Schema = EntityActionV3Schema.extend({
-  lists: z79.array(ActionListLineV42Schema).optional(),
-  entityLists: z79.array(ActionEntityListLineV42Schema).optional()
+  lists: z81.array(ActionListLineV42Schema).optional(),
+  entityLists: z81.array(ActionEntityListLineV42Schema).optional()
 });
 
 // src/models/entity-action.v5.schema.ts
 var EntityActionV5Schema = EntityActionV4Schema.extend({
-  prompts: z80.array(ActionPromptV44Schema).optional()
+  prompts: z82.array(ActionPromptV44Schema).optional()
 });
 
 // src/models/entity-action.v6.schema.ts
 var EntityActionV6Schema = EntityActionV5Schema.extend(withActionZoneV45);
 
+// src/models/entity-action.v7.schema.ts
+var EntityActionV7Schema = EntityActionV6Schema.extend(withActionZoneV48);
+
+// src/models/entity.v17.schema.ts
+import { z as z100 } from "zod/v3";
+
+// src/models/entity.v16.schema.ts
+import { z as z98 } from "zod/v3";
+
 // src/models/entity.v13.schema.ts
-import { z as z94 } from "zod/v3";
+import { z as z96 } from "zod/v3";
 
 // src/models/entity.v11.schema.ts
-import { z as z92 } from "zod/v3";
+import { z as z94 } from "zod/v3";
 
 // src/mixins/with-scenes.v2.schema.ts
-import { z as z81 } from "zod/v3";
-var WithScenesV2Schema = z81.object({
-  scenesUids: z81.array(SceneUidSchema).default([])
+import { z as z83 } from "zod/v3";
+var WithScenesV2Schema = z83.object({
+  scenesUids: z83.array(SceneUidSchema).default([])
 });
 
 // src/models/entity.v10.schema.ts
-import { z as z91 } from "zod/v3";
+import { z as z93 } from "zod/v3";
 
 // src/models/entity.v9.schema.ts
-import { z as z90 } from "zod/v3";
+import { z as z92 } from "zod/v3";
 
 // src/models/entity.v8.schema.ts
-import { z as z89 } from "zod/v3";
+import { z as z91 } from "zod/v3";
 
 // src/models/entity-shortcut.v31.schema.ts
-import { z as z82 } from "zod/v3";
-var ShortcutActionFromV31Schema = z82.discriminatedUnion("kind", [
-  z82.object({ kind: z82.literal("subject") }),
-  z82.object({ kind: z82.literal("linked"), entityUid: EntityUidSchema }),
-  z82.object({ kind: z82.literal("held"), spawnUid: EntitySpawnUidSchema })
+import { z as z84 } from "zod/v3";
+var ShortcutActionFromV31Schema = z84.discriminatedUnion("kind", [
+  z84.object({ kind: z84.literal("subject") }),
+  z84.object({ kind: z84.literal("linked"), entityUid: EntityUidSchema }),
+  z84.object({ kind: z84.literal("held"), spawnUid: EntitySpawnUidSchema })
 ]);
-var EntityShortcutV31Schema = z82.discriminatedUnion("kind", [
-  z82.object({
-    kind: z82.literal("action"),
-    actionKey: z82.string(),
+var EntityShortcutV31Schema = z84.discriminatedUnion("kind", [
+  z84.object({
+    kind: z84.literal("action"),
+    actionKey: z84.string(),
     from: ShortcutActionFromV31Schema
   }),
-  z82.object({ kind: z82.literal("item"), spawnUid: EntitySpawnUidSchema })
+  z84.object({ kind: z84.literal("item"), spawnUid: EntitySpawnUidSchema })
 ]);
-var EntityShortcutRowV31Schema = z82.object({
-  slots: z82.array(EntityShortcutV31Schema.nullable())
+var EntityShortcutRowV31Schema = z84.object({
+  slots: z84.array(EntityShortcutV31Schema.nullable())
 });
 
 // src/models/entity.v7.schema.ts
-import { z as z88 } from "zod/v3";
+import { z as z90 } from "zod/v3";
 
 // src/models/entity.v6.schema.ts
-import { z as z87 } from "zod/v3";
+import { z as z89 } from "zod/v3";
 
 // src/models/entity.v4.schema.ts
-import { z as z86 } from "zod/v3";
+import { z as z88 } from "zod/v3";
 
 // src/models/entity.v3.schema.ts
-import { z as z85 } from "zod/v3";
+import { z as z87 } from "zod/v3";
 
 // src/mixins/with-archive.v2.schema.ts
-import { z as z83 } from "zod/v3";
-var WithArchiveV2Schema = z83.object({
-  isArchived: z83.boolean().default(false)
+import { z as z85 } from "zod/v3";
+var WithArchiveV2Schema = z85.object({
+  isArchived: z85.boolean().default(false)
 });
 
 // src/mixins/with-pages.v2.schema.ts
-import { z as z84 } from "zod/v3";
-var WithPagesV2Schema = z84.object({
-  pagesOrder: z84.array(PageUidSchema).default([])
+import { z as z86 } from "zod/v3";
+var WithPagesV2Schema = z86.object({
+  pagesOrder: z86.array(PageUidSchema).default([])
 });
 
 // src/models/entity.v3.schema.ts
-var EntityBaseV3Schema = z85.object({
+var EntityBaseV3Schema = z87.object({
   uid: EntityUidSchema,
-  displayName: z85.string().optional(),
-  description: z85.string().optional(),
-  tagsUid: z85.array(TagUidSchema).default([]),
-  sheetOverrides: z85.record(DatasetUidSchema, SheetUidSchema).optional()
+  displayName: z87.string().optional(),
+  description: z87.string().optional(),
+  tagsUid: z87.array(TagUidSchema).default([]),
+  sheetOverrides: z87.record(DatasetUidSchema, SheetUidSchema).optional()
 }).merge(WithNameV1Schema).merge(WithImagesUrlsV3Schema).merge(WithArchiveV2Schema).merge(WithPagesV2Schema).merge(WithDataV1Schema).merge(WithAssetsV1Schema);
 var CharacterEntityV3Schema = EntityBaseV3Schema.extend({
-  type: z85.literal("character")
+  type: z87.literal("character")
 });
 var CreatureEntityV3Schema = EntityBaseV3Schema.extend({
-  type: z85.literal("creature")
+  type: z87.literal("creature")
 });
 var GroupEntityV3Schema = EntityBaseV3Schema.extend({
-  type: z85.literal("group"),
-  ranks: z85.array(GroupRankV1Schema).default([]),
-  charactersUids: z85.array(EntityUidSchema).default([])
+  type: z87.literal("group"),
+  ranks: z87.array(GroupRankV1Schema).default([]),
+  charactersUids: z87.array(EntityUidSchema).default([])
 });
 var PlaceEntityV3Schema = EntityBaseV3Schema.merge(
   WithScenesV2Schema
-).extend({ type: z85.literal("place") });
+).extend({ type: z87.literal("place") });
 var ItemEntityV3Schema = EntityBaseV3Schema.extend({
-  type: z85.literal("item")
+  type: z87.literal("item")
 });
 var NoteEntityV3Schema = EntityBaseV3Schema.extend({
-  type: z85.literal("note")
+  type: z87.literal("note")
 });
 var AbilityEntityV3Schema = EntityBaseV3Schema.extend({
-  type: z85.literal("ability")
+  type: z87.literal("ability")
 });
 var StoryEntityV3Schema = EntityBaseV3Schema.extend({
-  type: z85.literal("story")
+  type: z87.literal("story")
 });
 var EventEntityV3Schema = EntityBaseV3Schema.extend({
-  type: z85.literal("event")
+  type: z87.literal("event")
 });
-var EntityV3Schema = z85.discriminatedUnion("type", [
+var EntityV3Schema = z87.discriminatedUnion("type", [
   CharacterEntityV3Schema,
   CreatureEntityV3Schema,
   GroupEntityV3Schema,
@@ -1943,35 +1987,35 @@ var EntityV3Schema = z85.discriminatedUnion("type", [
 // src/models/entity.v4.schema.ts
 var EntityBaseV4Schema = EntityBaseV3Schema.merge(WithCreditV1Schema);
 var CharacterEntityV4Schema = EntityBaseV4Schema.extend({
-  type: z86.literal("character")
+  type: z88.literal("character")
 });
 var CreatureEntityV4Schema = EntityBaseV4Schema.extend({
-  type: z86.literal("creature")
+  type: z88.literal("creature")
 });
 var GroupEntityV4Schema = EntityBaseV4Schema.extend({
-  type: z86.literal("group"),
-  ranks: z86.array(GroupRankV1Schema).default([]),
-  charactersUids: z86.array(EntityUidSchema).default([])
+  type: z88.literal("group"),
+  ranks: z88.array(GroupRankV1Schema).default([]),
+  charactersUids: z88.array(EntityUidSchema).default([])
 });
 var PlaceEntityV4Schema = EntityBaseV4Schema.merge(
   WithScenesV2Schema
-).extend({ type: z86.literal("place") });
+).extend({ type: z88.literal("place") });
 var ItemEntityV4Schema = EntityBaseV4Schema.extend({
-  type: z86.literal("item")
+  type: z88.literal("item")
 });
 var NoteEntityV4Schema = EntityBaseV4Schema.extend({
-  type: z86.literal("note")
+  type: z88.literal("note")
 });
 var AbilityEntityV4Schema = EntityBaseV4Schema.extend({
-  type: z86.literal("ability")
+  type: z88.literal("ability")
 });
 var StoryEntityV4Schema = EntityBaseV4Schema.extend({
-  type: z86.literal("story")
+  type: z88.literal("story")
 });
 var EventEntityV4Schema = EntityBaseV4Schema.extend({
-  type: z86.literal("event")
+  type: z88.literal("event")
 });
-var EntityV4Schema = z86.discriminatedUnion("type", [
+var EntityV4Schema = z88.discriminatedUnion("type", [
   CharacterEntityV4Schema,
   CreatureEntityV4Schema,
   GroupEntityV4Schema,
@@ -1985,38 +2029,38 @@ var EntityV4Schema = z86.discriminatedUnion("type", [
 
 // src/models/entity.v6.schema.ts
 var EntityBaseV6Schema = EntityBaseV4Schema.extend({
-  actions: z87.array(EntityActionV2Schema).default([])
+  actions: z89.array(EntityActionV2Schema).default([])
 });
 var CharacterEntityV6Schema = EntityBaseV6Schema.extend({
-  type: z87.literal("character")
+  type: z89.literal("character")
 });
 var CreatureEntityV6Schema = EntityBaseV6Schema.extend({
-  type: z87.literal("creature")
+  type: z89.literal("creature")
 });
 var GroupEntityV6Schema = EntityBaseV6Schema.extend({
-  type: z87.literal("group"),
-  ranks: z87.array(GroupRankV1Schema).default([]),
-  charactersUids: z87.array(EntityUidSchema).default([])
+  type: z89.literal("group"),
+  ranks: z89.array(GroupRankV1Schema).default([]),
+  charactersUids: z89.array(EntityUidSchema).default([])
 });
 var PlaceEntityV6Schema = EntityBaseV6Schema.merge(
   WithScenesV2Schema
-).extend({ type: z87.literal("place") });
+).extend({ type: z89.literal("place") });
 var ItemEntityV6Schema = EntityBaseV6Schema.extend({
-  type: z87.literal("item")
+  type: z89.literal("item")
 });
 var NoteEntityV6Schema = EntityBaseV6Schema.extend({
-  type: z87.literal("note")
+  type: z89.literal("note")
 });
 var AbilityEntityV6Schema = EntityBaseV6Schema.extend({
-  type: z87.literal("ability")
+  type: z89.literal("ability")
 });
 var StoryEntityV6Schema = EntityBaseV6Schema.extend({
-  type: z87.literal("story")
+  type: z89.literal("story")
 });
 var EventEntityV6Schema = EntityBaseV6Schema.extend({
-  type: z87.literal("event")
+  type: z89.literal("event")
 });
-var EntityV6Schema = z87.discriminatedUnion("type", [
+var EntityV6Schema = z89.discriminatedUnion("type", [
   CharacterEntityV6Schema,
   CreatureEntityV6Schema,
   GroupEntityV6Schema,
@@ -2033,35 +2077,35 @@ var EntityBaseV7Schema = EntityBaseV6Schema.extend({
   subtypeUid: EntitySubtypeUidSchema.optional()
 });
 var CharacterEntityV7Schema = EntityBaseV7Schema.extend({
-  type: z88.literal("character")
+  type: z90.literal("character")
 });
 var CreatureEntityV7Schema = EntityBaseV7Schema.extend({
-  type: z88.literal("creature")
+  type: z90.literal("creature")
 });
 var GroupEntityV7Schema = EntityBaseV7Schema.extend({
-  type: z88.literal("group"),
-  ranks: z88.array(GroupRankV1Schema).default([]),
-  charactersUids: z88.array(EntityUidSchema).default([])
+  type: z90.literal("group"),
+  ranks: z90.array(GroupRankV1Schema).default([]),
+  charactersUids: z90.array(EntityUidSchema).default([])
 });
 var PlaceEntityV7Schema = EntityBaseV7Schema.merge(
   WithScenesV2Schema
-).extend({ type: z88.literal("place") });
+).extend({ type: z90.literal("place") });
 var ItemEntityV7Schema = EntityBaseV7Schema.extend({
-  type: z88.literal("item")
+  type: z90.literal("item")
 });
 var NoteEntityV7Schema = EntityBaseV7Schema.extend({
-  type: z88.literal("note")
+  type: z90.literal("note")
 });
 var AbilityEntityV7Schema = EntityBaseV7Schema.extend({
-  type: z88.literal("ability")
+  type: z90.literal("ability")
 });
 var StoryEntityV7Schema = EntityBaseV7Schema.extend({
-  type: z88.literal("story")
+  type: z90.literal("story")
 });
 var EventEntityV7Schema = EntityBaseV7Schema.extend({
-  type: z88.literal("event")
+  type: z90.literal("event")
 });
-var EntityV7Schema = z88.discriminatedUnion("type", [
+var EntityV7Schema = z90.discriminatedUnion("type", [
   CharacterEntityV7Schema,
   CreatureEntityV7Schema,
   GroupEntityV7Schema,
@@ -2074,51 +2118,51 @@ var EntityV7Schema = z88.discriminatedUnion("type", [
 ]);
 
 // src/models/entity.v8.schema.ts
-var ItemKindV31Schema = z89.discriminatedUnion("kind", [
-  z89.object({
-    kind: z89.literal("container"),
-    slots: z89.number().int().positive()
+var ItemKindV31Schema = z91.discriminatedUnion("kind", [
+  z91.object({
+    kind: z91.literal("container"),
+    slots: z91.number().int().positive()
   }),
-  z89.object({ kind: z89.literal("countable") })
+  z91.object({ kind: z91.literal("countable") })
 ]);
 var EntityBaseV8Schema = EntityBaseV7Schema.extend({
-  actions: z89.array(EntityActionV3Schema).default([]),
-  modes: z89.array(EntityModeV31Schema).default([]),
-  stackOrder: z89.array(StackOrderEntryV31Schema).optional(),
+  actions: z91.array(EntityActionV3Schema).default([]),
+  modes: z91.array(EntityModeV31Schema).default([]),
+  stackOrder: z91.array(StackOrderEntryV31Schema).optional(),
   item: ItemKindV31Schema.optional(),
-  synonyms: z89.array(z89.string()).optional(),
-  shortcutRows: z89.array(EntityShortcutRowV31Schema).optional()
+  synonyms: z91.array(z91.string()).optional(),
+  shortcutRows: z91.array(EntityShortcutRowV31Schema).optional()
 });
 var CharacterEntityV8Schema = EntityBaseV8Schema.extend({
-  type: z89.literal("character")
+  type: z91.literal("character")
 });
 var CreatureEntityV8Schema = EntityBaseV8Schema.extend({
-  type: z89.literal("creature")
+  type: z91.literal("creature")
 });
 var GroupEntityV8Schema = EntityBaseV8Schema.extend({
-  type: z89.literal("group"),
-  ranks: z89.array(GroupRankV1Schema).default([]),
-  charactersUids: z89.array(EntityUidSchema).default([])
+  type: z91.literal("group"),
+  ranks: z91.array(GroupRankV1Schema).default([]),
+  charactersUids: z91.array(EntityUidSchema).default([])
 });
 var PlaceEntityV8Schema = EntityBaseV8Schema.merge(
   WithScenesV2Schema
-).extend({ type: z89.literal("place") });
+).extend({ type: z91.literal("place") });
 var ItemEntityV8Schema = EntityBaseV8Schema.extend({
-  type: z89.literal("item")
+  type: z91.literal("item")
 });
 var NoteEntityV8Schema = EntityBaseV8Schema.extend({
-  type: z89.literal("note")
+  type: z91.literal("note")
 });
 var AbilityEntityV8Schema = EntityBaseV8Schema.extend({
-  type: z89.literal("ability")
+  type: z91.literal("ability")
 });
 var StoryEntityV8Schema = EntityBaseV8Schema.extend({
-  type: z89.literal("story")
+  type: z91.literal("story")
 });
 var EventEntityV8Schema = EntityBaseV8Schema.extend({
-  type: z89.literal("event")
+  type: z91.literal("event")
 });
-var EntityV8Schema = z89.discriminatedUnion("type", [
+var EntityV8Schema = z91.discriminatedUnion("type", [
   CharacterEntityV8Schema,
   CreatureEntityV8Schema,
   GroupEntityV8Schema,
@@ -2135,35 +2179,35 @@ var EntityBaseV9Schema = EntityBaseV8Schema.omit({
   credit: true
 }).merge(WithArtistCreditV1Schema);
 var CharacterEntityV9Schema = EntityBaseV9Schema.extend({
-  type: z90.literal("character")
+  type: z92.literal("character")
 });
 var CreatureEntityV9Schema = EntityBaseV9Schema.extend({
-  type: z90.literal("creature")
+  type: z92.literal("creature")
 });
 var GroupEntityV9Schema = EntityBaseV9Schema.extend({
-  type: z90.literal("group"),
-  ranks: z90.array(GroupRankV1Schema).default([]),
-  charactersUids: z90.array(EntityUidSchema).default([])
+  type: z92.literal("group"),
+  ranks: z92.array(GroupRankV1Schema).default([]),
+  charactersUids: z92.array(EntityUidSchema).default([])
 });
 var PlaceEntityV9Schema = EntityBaseV9Schema.merge(
   WithScenesV2Schema
-).extend({ type: z90.literal("place") });
+).extend({ type: z92.literal("place") });
 var ItemEntityV9Schema = EntityBaseV9Schema.extend({
-  type: z90.literal("item")
+  type: z92.literal("item")
 });
 var NoteEntityV9Schema = EntityBaseV9Schema.extend({
-  type: z90.literal("note")
+  type: z92.literal("note")
 });
 var AbilityEntityV9Schema = EntityBaseV9Schema.extend({
-  type: z90.literal("ability")
+  type: z92.literal("ability")
 });
 var StoryEntityV9Schema = EntityBaseV9Schema.extend({
-  type: z90.literal("story")
+  type: z92.literal("story")
 });
 var EventEntityV9Schema = EntityBaseV9Schema.extend({
-  type: z90.literal("event")
+  type: z92.literal("event")
 });
-var EntityV9Schema = z90.discriminatedUnion("type", [
+var EntityV9Schema = z92.discriminatedUnion("type", [
   CharacterEntityV9Schema,
   CreatureEntityV9Schema,
   GroupEntityV9Schema,
@@ -2179,38 +2223,38 @@ var EntityV9Schema = z90.discriminatedUnion("type", [
 var EntityBaseV10Schema = EntityBaseV9Schema.merge(
   WithIconV1Schema
 ).extend({
-  hue: z91.number().nullable().optional()
+  hue: z93.number().nullable().optional()
 });
 var CharacterEntityV10Schema = EntityBaseV10Schema.extend({
-  type: z91.literal("character")
+  type: z93.literal("character")
 });
 var CreatureEntityV10Schema = EntityBaseV10Schema.extend({
-  type: z91.literal("creature")
+  type: z93.literal("creature")
 });
 var GroupEntityV10Schema = EntityBaseV10Schema.extend({
-  type: z91.literal("group"),
-  ranks: z91.array(GroupRankV1Schema).default([]),
-  charactersUids: z91.array(EntityUidSchema).default([])
+  type: z93.literal("group"),
+  ranks: z93.array(GroupRankV1Schema).default([]),
+  charactersUids: z93.array(EntityUidSchema).default([])
 });
 var PlaceEntityV10Schema = EntityBaseV10Schema.merge(
   WithScenesV2Schema
-).extend({ type: z91.literal("place") });
+).extend({ type: z93.literal("place") });
 var ItemEntityV10Schema = EntityBaseV10Schema.extend({
-  type: z91.literal("item")
+  type: z93.literal("item")
 });
 var NoteEntityV10Schema = EntityBaseV10Schema.extend({
-  type: z91.literal("note")
+  type: z93.literal("note")
 });
 var AbilityEntityV10Schema = EntityBaseV10Schema.extend({
-  type: z91.literal("ability")
+  type: z93.literal("ability")
 });
 var StoryEntityV10Schema = EntityBaseV10Schema.extend({
-  type: z91.literal("story")
+  type: z93.literal("story")
 });
 var EventEntityV10Schema = EntityBaseV10Schema.extend({
-  type: z91.literal("event")
+  type: z93.literal("event")
 });
-var EntityV10Schema = z91.discriminatedUnion("type", [
+var EntityV10Schema = z93.discriminatedUnion("type", [
   CharacterEntityV10Schema,
   CreatureEntityV10Schema,
   GroupEntityV10Schema,
@@ -2224,38 +2268,38 @@ var EntityV10Schema = z91.discriminatedUnion("type", [
 
 // src/models/entity.v11.schema.ts
 var EntityBaseV11Schema = EntityBaseV10Schema.extend({
-  modes: z92.array(EntityModeV35Schema).default([])
+  modes: z94.array(EntityModeV35Schema).default([])
 });
 var CharacterEntityV11Schema = EntityBaseV11Schema.extend({
-  type: z92.literal("character")
+  type: z94.literal("character")
 });
 var CreatureEntityV11Schema = EntityBaseV11Schema.extend({
-  type: z92.literal("creature")
+  type: z94.literal("creature")
 });
 var GroupEntityV11Schema = EntityBaseV11Schema.extend({
-  type: z92.literal("group"),
-  ranks: z92.array(GroupRankV1Schema).default([]),
-  charactersUids: z92.array(EntityUidSchema).default([])
+  type: z94.literal("group"),
+  ranks: z94.array(GroupRankV1Schema).default([]),
+  charactersUids: z94.array(EntityUidSchema).default([])
 });
 var PlaceEntityV11Schema = EntityBaseV11Schema.merge(
   WithScenesV2Schema
-).extend({ type: z92.literal("place") });
+).extend({ type: z94.literal("place") });
 var ItemEntityV11Schema = EntityBaseV11Schema.extend({
-  type: z92.literal("item")
+  type: z94.literal("item")
 });
 var NoteEntityV11Schema = EntityBaseV11Schema.extend({
-  type: z92.literal("note")
+  type: z94.literal("note")
 });
 var AbilityEntityV11Schema = EntityBaseV11Schema.extend({
-  type: z92.literal("ability")
+  type: z94.literal("ability")
 });
 var StoryEntityV11Schema = EntityBaseV11Schema.extend({
-  type: z92.literal("story")
+  type: z94.literal("story")
 });
 var EventEntityV11Schema = EntityBaseV11Schema.extend({
-  type: z92.literal("event")
+  type: z94.literal("event")
 });
-var EntityV11Schema = z92.discriminatedUnion("type", [
+var EntityV11Schema = z94.discriminatedUnion("type", [
   CharacterEntityV11Schema,
   CreatureEntityV11Schema,
   GroupEntityV11Schema,
@@ -2268,11 +2312,11 @@ var EntityV11Schema = z92.discriminatedUnion("type", [
 ]);
 
 // src/models/entity.v12.schema.ts
-import { z as z93 } from "zod/v3";
+import { z as z95 } from "zod/v3";
 var CharacterEntityV12Schema = CharacterEntityV11Schema.extend({
-  activeModes: z93.array(EntityModeUidSchema).optional()
+  activeModes: z95.array(EntityModeUidSchema).optional()
 });
-var EntityV12Schema = z93.discriminatedUnion("type", [
+var EntityV12Schema = z95.discriminatedUnion("type", [
   CharacterEntityV12Schema,
   CreatureEntityV11Schema,
   GroupEntityV11Schema,
@@ -2285,7 +2329,7 @@ var EntityV12Schema = z93.discriminatedUnion("type", [
 ]);
 
 // src/models/entity.v13.schema.ts
-var actions = { actions: z94.array(EntityActionV4Schema).default([]) };
+var actions = { actions: z96.array(EntityActionV4Schema).default([]) };
 var EntityBaseV13Schema = EntityBaseV11Schema.extend(actions);
 var CharacterEntityV13Schema = CharacterEntityV12Schema.extend(actions);
 var CreatureEntityV13Schema = CreatureEntityV11Schema.extend(actions);
@@ -2296,7 +2340,7 @@ var NoteEntityV13Schema = NoteEntityV11Schema.extend(actions);
 var AbilityEntityV13Schema = AbilityEntityV11Schema.extend(actions);
 var StoryEntityV13Schema = StoryEntityV11Schema.extend(actions);
 var EventEntityV13Schema = EventEntityV11Schema.extend(actions);
-var EntityV13Schema = z94.discriminatedUnion("type", [
+var EntityV13Schema = z96.discriminatedUnion("type", [
   CharacterEntityV13Schema,
   CreatureEntityV13Schema,
   GroupEntityV13Schema,
@@ -2309,22 +2353,22 @@ var EntityV13Schema = z94.discriminatedUnion("type", [
 ]);
 
 // src/models/entity.v14.schema.ts
-import { z as z95 } from "zod/v3";
-var EntityTypeV14Schema = z95.enum([
+import { z as z97 } from "zod/v3";
+var EntityTypeV14Schema = z97.enum([
   ...EntityTypeV1Schema.options,
   "aspect",
   "vehicle"
 ]);
-var unique = { unique: z95.literal(true).optional() };
+var unique = { unique: z97.literal(true).optional() };
 var CreatureEntityV14Schema = CreatureEntityV13Schema.extend(unique);
 var ItemEntityV14Schema = ItemEntityV13Schema.extend(unique);
 var AspectEntityV14Schema = EntityBaseV13Schema.extend({
-  type: z95.literal("aspect")
+  type: z97.literal("aspect")
 });
 var VehicleEntityV14Schema = EntityBaseV13Schema.merge(
   WithScenesV2Schema
-).extend({ type: z95.literal("vehicle"), ...unique });
-var EntityV14Schema = z95.discriminatedUnion("type", [
+).extend({ type: z97.literal("vehicle"), ...unique });
+var EntityV14Schema = z97.discriminatedUnion("type", [
   CharacterEntityV13Schema,
   CreatureEntityV14Schema,
   GroupEntityV13Schema,
@@ -2339,7 +2383,7 @@ var EntityV14Schema = z95.discriminatedUnion("type", [
 ]);
 
 // src/models/entity.v16.schema.ts
-var actions2 = { actions: z96.array(EntityActionV6Schema).default([]) };
+var actions2 = { actions: z98.array(EntityActionV6Schema).default([]) };
 var EntityBaseV16Schema = EntityBaseV13Schema.extend(actions2);
 var CharacterEntityV16Schema = CharacterEntityV13Schema.extend(actions2);
 var CreatureEntityV16Schema = CreatureEntityV14Schema.extend(actions2);
@@ -2352,7 +2396,7 @@ var AspectEntityV16Schema = AspectEntityV14Schema.extend(actions2);
 var VehicleEntityV16Schema = VehicleEntityV14Schema.extend(actions2);
 var StoryEntityV16Schema = StoryEntityV13Schema.extend(actions2);
 var EventEntityV16Schema = EventEntityV13Schema.extend(actions2);
-var EntityV16Schema = z96.discriminatedUnion("type", [
+var EntityV16Schema = z98.discriminatedUnion("type", [
   CharacterEntityV16Schema,
   CreatureEntityV16Schema,
   GroupEntityV16Schema,
@@ -2367,19 +2411,19 @@ var EntityV16Schema = z96.discriminatedUnion("type", [
 ]);
 
 // src/models/item-kind.v47.schema.ts
-import { z as z97 } from "zod/v3";
-var CurrencyV47Schema = z97.object({
-  abbreviation: z97.string().regex(/\S/),
-  position: z97.enum(["before", "after"]),
-  writesPrices: z97.boolean()
+import { z as z99 } from "zod/v3";
+var CurrencyV47Schema = z99.object({
+  abbreviation: z99.string().regex(/\S/),
+  position: z99.enum(["before", "after"]),
+  writesPrices: z99.boolean()
 });
-var ItemKindV47Schema = z97.discriminatedUnion("kind", [
-  z97.object({
-    kind: z97.literal("container"),
-    slots: z97.number().int().positive()
+var ItemKindV47Schema = z99.discriminatedUnion("kind", [
+  z99.object({
+    kind: z99.literal("container"),
+    slots: z99.number().int().positive()
   }),
-  z97.object({
-    kind: z97.literal("countable"),
+  z99.object({
+    kind: z99.literal("countable"),
     currency: CurrencyV47Schema.optional()
   })
 ]);
@@ -2398,7 +2442,7 @@ var AspectEntityV17Schema = AspectEntityV16Schema.extend(item);
 var VehicleEntityV17Schema = VehicleEntityV16Schema.extend(item);
 var StoryEntityV17Schema = StoryEntityV16Schema.extend(item);
 var EventEntityV17Schema = EventEntityV16Schema.extend(item);
-var EntityV17Schema = z98.discriminatedUnion("type", [
+var EntityV17Schema = z100.discriminatedUnion("type", [
   CharacterEntityV17Schema,
   CreatureEntityV17Schema,
   GroupEntityV17Schema,
@@ -2412,14 +2456,42 @@ var EntityV17Schema = z98.discriminatedUnion("type", [
   EventEntityV17Schema
 ]);
 
+// src/models/entity.v18.schema.ts
+var actions3 = { actions: z101.array(EntityActionV7Schema).default([]) };
+var EntityBaseV18Schema = EntityBaseV17Schema.extend(actions3);
+var CharacterEntityV18Schema = CharacterEntityV17Schema.extend(actions3);
+var CreatureEntityV18Schema = CreatureEntityV17Schema.extend(actions3);
+var GroupEntityV18Schema = GroupEntityV17Schema.extend(actions3);
+var PlaceEntityV18Schema = PlaceEntityV17Schema.extend(actions3);
+var ItemEntityV18Schema = ItemEntityV17Schema.extend(actions3);
+var NoteEntityV18Schema = NoteEntityV17Schema.extend(actions3);
+var AbilityEntityV18Schema = AbilityEntityV17Schema.extend(actions3);
+var AspectEntityV18Schema = AspectEntityV17Schema.extend(actions3);
+var VehicleEntityV18Schema = VehicleEntityV17Schema.extend(actions3);
+var StoryEntityV18Schema = StoryEntityV17Schema.extend(actions3);
+var EventEntityV18Schema = EventEntityV17Schema.extend(actions3);
+var EntityV18Schema = z101.discriminatedUnion("type", [
+  CharacterEntityV18Schema,
+  CreatureEntityV18Schema,
+  GroupEntityV18Schema,
+  PlaceEntityV18Schema,
+  ItemEntityV18Schema,
+  NoteEntityV18Schema,
+  AbilityEntityV18Schema,
+  AspectEntityV18Schema,
+  VehicleEntityV18Schema,
+  StoryEntityV18Schema,
+  EventEntityV18Schema
+]);
+
 // src/models/entity-subtype.v30.schema.ts
-import { z as z99 } from "zod/v3";
-var EntitySubtypeV30Schema = z99.object({
+import { z as z102 } from "zod/v3";
+var EntitySubtypeV30Schema = z102.object({
   uid: EntitySubtypeUidSchema,
   name: TranslatableTextV2Schema,
   baseType: EntityTypeV1Schema,
   // A bare icon name, as `with-icon.v1` describes.
-  icon: z99.string().optional(),
+  icon: z102.string().optional(),
   help: TranslatableTextV2Schema.optional()
 });
 
@@ -2429,46 +2501,57 @@ var EntitySubtypeV43Schema = EntitySubtypeV30Schema.extend({
 });
 
 // src/models/entity-spawn.v3.schema.ts
-import { z as z101 } from "zod/v3";
+import { z as z104 } from "zod/v3";
 
 // src/models/entity-spawn.v2.schema.ts
-import { z as z100 } from "zod/v3";
-var SpawnOwnerV2Schema = z100.discriminatedUnion("kind", [
-  z100.object({ kind: z100.literal("entity"), uid: EntityUidSchema }),
-  z100.object({ kind: z100.literal("spawn"), uid: EntitySpawnUidSchema })
+import { z as z103 } from "zod/v3";
+var SpawnOwnerV2Schema = z103.discriminatedUnion("kind", [
+  z103.object({ kind: z103.literal("entity"), uid: EntityUidSchema }),
+  z103.object({ kind: z103.literal("spawn"), uid: EntitySpawnUidSchema })
 ]);
-var EntitySpawnV2Schema = z100.object({
+var EntitySpawnV2Schema = z103.object({
   uid: EntitySpawnUidSchema,
   entityUid: EntityUidSchema,
   owner: SpawnOwnerV2Schema.optional(),
-  label: z100.string().optional(),
-  activeModes: z100.array(EntityModeUidSchema).optional(),
-  stackOrder: z100.array(StackOrderEntryV31Schema).optional()
+  label: z103.string().optional(),
+  activeModes: z103.array(EntityModeUidSchema).optional(),
+  stackOrder: z103.array(StackOrderEntryV31Schema).optional()
 }).merge(WithDataV1Schema);
 
 // src/models/entity-spawn.v3.schema.ts
 var EntitySpawnV3Schema = EntitySpawnV2Schema.extend({
-  choices: z101.record(z101.string(), z101.array(ListOptionV35Schema)).optional()
+  choices: z104.record(z104.string(), z104.array(ListOptionV35Schema)).optional()
 });
 
+// src/models/random-table.v48.schema.ts
+import { z as z106 } from "zod/v3";
+
 // src/models/random-table.v7.schema.ts
-import { z as z102 } from "zod/v3";
-var RandomTableRowV7Schema = z102.object({
+import { z as z105 } from "zod/v3";
+var RandomTableRowV7Schema = z105.object({
   uid: RandomTableRowUidSchema,
-  range: z102.number().default(1),
-  content: z102.string(),
-  randomTableRefs: z102.record(RandomTableUidSchema).optional()
+  range: z105.number().default(1),
+  content: z105.string(),
+  randomTableRefs: z105.record(RandomTableUidSchema).optional()
 });
-var RandomTableV7Schema = z102.object({
+var RandomTableV7Schema = z105.object({
   uid: RandomTableUidSchema,
-  title: z102.string(),
-  rows: z102.array(RandomTableRowV7Schema).default([]),
-  diceFormula: z102.string().optional()
+  title: z105.string(),
+  rows: z105.array(RandomTableRowV7Schema).default([]),
+  diceFormula: z105.string().optional()
+});
+
+// src/models/random-table.v48.schema.ts
+var RandomTableRowV48Schema = RandomTableRowV7Schema.extend({
+  key: z106.string().optional()
+});
+var RandomTableV48Schema = RandomTableV7Schema.extend({
+  rows: z106.array(RandomTableRowV48Schema).default([])
 });
 
 // src/models/requirement.v1.schema.ts
-import { z as z103 } from "zod/v3";
-var ByppFileUrlV1Schema = z103.string().url().refine(
+import { z as z107 } from "zod/v3";
+var ByppFileUrlV1Schema = z107.string().url().refine(
   (url) => {
     try {
       return /\.bypp$/i.test(new URL(url).pathname);
@@ -2478,65 +2561,65 @@ var ByppFileUrlV1Schema = z103.string().url().refine(
   },
   { message: "must be the address of a .bypp file" }
 );
-var RequirementSourceV1Schema = z103.object({
+var RequirementSourceV1Schema = z107.object({
   byppUrl: ByppFileUrlV1Schema,
-  bundleName: z103.string().optional(),
-  bundleVersion: z103.string().optional()
+  bundleName: z107.string().optional(),
+  bundleVersion: z107.string().optional()
 });
-var RequirementV1Schema = z103.object({
-  category: z103.string(),
-  uid: z103.string(),
-  name: z103.string().optional(),
+var RequirementV1Schema = z107.object({
+  category: z107.string(),
+  uid: z107.string(),
+  name: z107.string().optional(),
   from: RequirementSourceV1Schema.optional()
 });
 
 // src/models/scene.v2.schema.ts
-import { z as z104 } from "zod/v3";
-var SceneV2Schema = z104.object({ uid: SceneUidSchema }).merge(WithNameV1Schema).extend({
+import { z as z108 } from "zod/v3";
+var SceneV2Schema = z108.object({ uid: SceneUidSchema }).merge(WithNameV1Schema).extend({
   mapUid: SceneMapUidSchema.optional(),
   backgroundUid: SceneBackgroundUidSchema.optional(),
-  lightPositionX: z104.number().optional(),
-  lightPositionY: z104.number().optional(),
-  lightPositionZ: z104.number().optional(),
-  lightIntensity: z104.number().optional(),
-  lightColor: z104.string().optional(),
-  useCustomLightPosition: z104.boolean().optional(),
-  indoorLight: z104.boolean().optional()
+  lightPositionX: z108.number().optional(),
+  lightPositionY: z108.number().optional(),
+  lightPositionZ: z108.number().optional(),
+  lightIntensity: z108.number().optional(),
+  lightColor: z108.string().optional(),
+  useCustomLightPosition: z108.boolean().optional(),
+  indoorLight: z108.boolean().optional()
 });
 
 // src/models/scene-background.v5.schema.ts
-import { z as z108 } from "zod/v3";
+import { z as z112 } from "zod/v3";
 
 // src/models/scene-background.v4.schema.ts
-import { z as z107 } from "zod/v3";
+import { z as z111 } from "zod/v3";
 
 // src/models/scene-background.v3.schema.ts
-import { z as z106 } from "zod/v3";
+import { z as z110 } from "zod/v3";
 
 // src/models/scene-background.v2.schema.ts
-import { z as z105 } from "zod/v3";
-var SceneBackgroundBaseV2Schema = z105.object({ uid: SceneBackgroundUidSchema }).merge(WithNameV1Schema).extend({
-  opacity: z105.number().optional()
+import { z as z109 } from "zod/v3";
+var SceneBackgroundBaseV2Schema = z109.object({ uid: SceneBackgroundUidSchema }).merge(WithNameV1Schema).extend({
+  opacity: z109.number().optional()
 });
 var CustomImageSceneBackgroundV2Schema = SceneBackgroundBaseV2Schema.merge(WithImagesUrlsV2Schema).extend({
-  type: z105.literal("customImage")
+  type: z109.literal("customImage")
 });
 var CustomVideoSceneBackgroundV2Schema = SceneBackgroundBaseV2Schema.merge(WithVideoUrlsV2Schema).extend({
-  type: z105.literal("customVideo")
+  type: z109.literal("customVideo")
 });
-var SceneBackgroundV2Schema = z105.discriminatedUnion("type", [
+var SceneBackgroundV2Schema = z109.discriminatedUnion("type", [
   CustomImageSceneBackgroundV2Schema,
   CustomVideoSceneBackgroundV2Schema
 ]);
 
 // src/models/scene-background.v3.schema.ts
 var CustomImageSceneBackgroundV3Schema = SceneBackgroundBaseV2Schema.merge(WithImagesUrlsV3Schema).extend({
-  type: z106.literal("customImage")
+  type: z110.literal("customImage")
 });
 var CustomVideoSceneBackgroundV3Schema = SceneBackgroundBaseV2Schema.merge(WithVideoUrlsV2Schema).extend({
-  type: z106.literal("customVideo")
+  type: z110.literal("customVideo")
 });
-var SceneBackgroundV3Schema = z106.discriminatedUnion("type", [
+var SceneBackgroundV3Schema = z110.discriminatedUnion("type", [
   CustomImageSceneBackgroundV3Schema,
   CustomVideoSceneBackgroundV3Schema
 ]);
@@ -2544,7 +2627,7 @@ var SceneBackgroundV3Schema = z106.discriminatedUnion("type", [
 // src/models/scene-background.v4.schema.ts
 var CustomImageSceneBackgroundV4Schema = CustomImageSceneBackgroundV3Schema.merge(WithCreditV1Schema);
 var CustomVideoSceneBackgroundV4Schema = CustomVideoSceneBackgroundV3Schema.merge(WithCreditV1Schema);
-var SceneBackgroundV4Schema = z107.discriminatedUnion("type", [
+var SceneBackgroundV4Schema = z111.discriminatedUnion("type", [
   CustomImageSceneBackgroundV4Schema,
   CustomVideoSceneBackgroundV4Schema
 ]);
@@ -2556,38 +2639,38 @@ var CustomImageSceneBackgroundV5Schema = CustomImageSceneBackgroundV4Schema.omit
 var CustomVideoSceneBackgroundV5Schema = CustomVideoSceneBackgroundV4Schema.omit({ credit: true }).merge(
   WithArtistCreditV1Schema
 );
-var SceneBackgroundV5Schema = z108.discriminatedUnion("type", [
+var SceneBackgroundV5Schema = z112.discriminatedUnion("type", [
   CustomImageSceneBackgroundV5Schema,
   CustomVideoSceneBackgroundV5Schema
 ]);
 
 // src/models/scene-map.v5.schema.ts
-import { z as z112 } from "zod/v3";
+import { z as z116 } from "zod/v3";
 
 // src/models/scene-map.v4.schema.ts
-import { z as z111 } from "zod/v3";
+import { z as z115 } from "zod/v3";
 
 // src/models/scene-map.v3.schema.ts
-import { z as z110 } from "zod/v3";
+import { z as z114 } from "zod/v3";
 
 // src/models/scene-map.v2.schema.ts
-import { z as z109 } from "zod/v3";
+import { z as z113 } from "zod/v3";
 var KNOWN_VTT_SOURCE_FORMATS = ["dd2vtt", "uvtt", "fvtt"];
-var SceneMapBaseV2Schema = z109.object({ uid: SceneMapUidSchema }).merge(WithNameV1Schema).extend({
+var SceneMapBaseV2Schema = z113.object({ uid: SceneMapUidSchema }).merge(WithNameV1Schema).extend({
   grid: GridDataV1Schema,
-  sourceFormat: z109.string().optional()
+  sourceFormat: z113.string().optional()
 });
 var CustomImageSceneMapV2Schema = SceneMapBaseV2Schema.merge(
   WithImagesUrlsV2Schema
 ).extend({
-  type: z109.literal("customImage")
+  type: z113.literal("customImage")
 });
 var CustomVideoSceneMapV2Schema = SceneMapBaseV2Schema.merge(
   WithVideoUrlsV2Schema
 ).extend({
-  type: z109.literal("customVideo")
+  type: z113.literal("customVideo")
 });
-var SceneMapV2Schema = z109.discriminatedUnion("type", [
+var SceneMapV2Schema = z113.discriminatedUnion("type", [
   CustomImageSceneMapV2Schema,
   CustomVideoSceneMapV2Schema
 ]);
@@ -2596,14 +2679,14 @@ var SceneMapV2Schema = z109.discriminatedUnion("type", [
 var CustomImageSceneMapV3Schema = SceneMapBaseV2Schema.merge(
   WithImagesUrlsV3Schema
 ).extend({
-  type: z110.literal("customImage")
+  type: z114.literal("customImage")
 });
 var CustomVideoSceneMapV3Schema = SceneMapBaseV2Schema.merge(
   WithVideoUrlsV2Schema
 ).extend({
-  type: z110.literal("customVideo")
+  type: z114.literal("customVideo")
 });
-var SceneMapV3Schema = z110.discriminatedUnion("type", [
+var SceneMapV3Schema = z114.discriminatedUnion("type", [
   CustomImageSceneMapV3Schema,
   CustomVideoSceneMapV3Schema
 ]);
@@ -2615,7 +2698,7 @@ var CustomImageSceneMapV4Schema = CustomImageSceneMapV3Schema.merge(
 var CustomVideoSceneMapV4Schema = CustomVideoSceneMapV3Schema.merge(
   WithCreditV1Schema
 );
-var SceneMapV4Schema = z111.discriminatedUnion("type", [
+var SceneMapV4Schema = z115.discriminatedUnion("type", [
   CustomImageSceneMapV4Schema,
   CustomVideoSceneMapV4Schema
 ]);
@@ -2627,83 +2710,83 @@ var CustomImageSceneMapV5Schema = CustomImageSceneMapV4Schema.omit({
 var CustomVideoSceneMapV5Schema = CustomVideoSceneMapV4Schema.omit({
   credit: true
 }).merge(WithArtistCreditV1Schema);
-var SceneMapV5Schema = z112.discriminatedUnion("type", [
+var SceneMapV5Schema = z116.discriminatedUnion("type", [
   CustomImageSceneMapV5Schema,
   CustomVideoSceneMapV5Schema
 ]);
 
 // src/models/sheet.v8.schema.ts
-import { z as z118 } from "zod/v3";
+import { z as z122 } from "zod/v3";
 
 // src/models/sheet.v5.schema.ts
-import { z as z117 } from "zod/v3";
+import { z as z121 } from "zod/v3";
 
 // src/mixins/with-style.v3.schema.ts
-import { z as z114 } from "zod/v3";
+import { z as z118 } from "zod/v3";
 
 // src/mixins/with-style.v2.schema.ts
-import { z as z113 } from "zod/v3";
-var ObjectFitV6Schema = z113.enum([
+import { z as z117 } from "zod/v3";
+var ObjectFitV6Schema = z117.enum([
   "cover",
   "contain",
   "fill",
   "none",
   "scale-down"
 ]);
-var WidgetBackgroundV6Schema = z113.object({
+var WidgetBackgroundV6Schema = z117.object({
   assetUid: AssetUidSchema,
   objectFit: ObjectFitV6Schema.optional()
 });
-var StyleV2Schema = z113.object({
-  justifyContent: z113.string().optional(),
-  alignItems: z113.string().optional(),
-  flexDirection: z113.string().optional(),
-  lineHeight: z113.number().optional(),
-  fontFamilyId: z113.string().optional(),
-  fontScale: z113.number().optional(),
-  color: z113.string().optional(),
-  paddingTop: z113.number().optional(),
-  paddingRight: z113.number().optional(),
-  paddingBottom: z113.number().optional(),
-  paddingLeft: z113.number().optional(),
+var StyleV2Schema = z117.object({
+  justifyContent: z117.string().optional(),
+  alignItems: z117.string().optional(),
+  flexDirection: z117.string().optional(),
+  lineHeight: z117.number().optional(),
+  fontFamilyId: z117.string().optional(),
+  fontScale: z117.number().optional(),
+  color: z117.string().optional(),
+  paddingTop: z117.number().optional(),
+  paddingRight: z117.number().optional(),
+  paddingBottom: z117.number().optional(),
+  paddingLeft: z117.number().optional(),
   // New in v2:
-  borderWidth: z113.number().optional(),
-  borderStyle: z113.string().optional(),
-  borderColor: z113.string().optional(),
-  borderRadius: z113.string().optional(),
+  borderWidth: z117.number().optional(),
+  borderStyle: z117.string().optional(),
+  borderColor: z117.string().optional(),
+  borderRadius: z117.string().optional(),
   background: WidgetBackgroundV6Schema.optional()
 }).nullable().optional();
-var WithStyleV2Schema = z113.object({
+var WithStyleV2Schema = z117.object({
   style: StyleV2Schema
 });
 
 // src/mixins/with-style.v3.schema.ts
 var StyleV3Schema = StyleV2Schema.unwrap().unwrap().extend({
-  rotation: z114.number().optional()
+  rotation: z118.number().optional()
 }).nullable().optional();
-var WithStyleV3Schema = z114.object({
+var WithStyleV3Schema = z118.object({
   style: StyleV3Schema
 });
 
 // src/models/sheet.v4.schema.ts
-import { z as z116 } from "zod/v3";
+import { z as z120 } from "zod/v3";
 
 // src/models/sheet.v3.schema.ts
-import { z as z115 } from "zod/v3";
-var SheetV3Schema = z115.object({ uid: SheetUidSchema }).merge(WithImagesUrlsV2Schema).extend({
-  name: z115.string().optional(),
-  widgetUids: z115.array(WidgetUidSchema).default([]),
+import { z as z119 } from "zod/v3";
+var SheetV3Schema = z119.object({ uid: SheetUidSchema }).merge(WithImagesUrlsV2Schema).extend({
+  name: z119.string().optional(),
+  widgetUids: z119.array(WidgetUidSchema).default([]),
   compatibleDatasetUid: DatasetUidSchema.optional()
 });
 
 // src/models/sheet.v4.schema.ts
 var SheetV4Schema = SheetV3Schema.extend({
-  styles: z116.record(z116.string(), StyleV2Schema).optional()
+  styles: z120.record(z120.string(), StyleV2Schema).optional()
 });
 
 // src/models/sheet.v5.schema.ts
 var SheetV5Schema = SheetV4Schema.extend({
-  styles: z117.record(z117.string(), StyleV3Schema).optional()
+  styles: z121.record(z121.string(), StyleV3Schema).optional()
 });
 
 // src/models/sheet.v6.schema.ts
@@ -2714,7 +2797,7 @@ var SheetV7Schema = SheetV6Schema.merge(WithCreditV1Schema);
 
 // src/models/sheet.v8.schema.ts
 var SheetV8Schema = SheetV7Schema.extend({
-  height: z118.number().positive().optional()
+  height: z122.number().positive().optional()
 });
 
 // src/models/sheet.v9.schema.ts
@@ -2723,10 +2806,10 @@ var SheetV9Schema = SheetV8Schema.omit({ credit: true }).merge(
 );
 
 // src/models/tag.v2.schema.ts
-import { z as z119 } from "zod/v3";
-var TagV2Schema = z119.object({ uid: TagUidSchema }).merge(WithNameV1Schema).extend({
+import { z as z123 } from "zod/v3";
+var TagV2Schema = z123.object({ uid: TagUidSchema }).merge(WithNameV1Schema).extend({
   categoryUid: TagCategoryUidSchema.optional(),
-  useAsFolder: z119.boolean().default(false)
+  useAsFolder: z123.boolean().default(false)
 });
 
 // src/models/tag.v3.schema.ts
@@ -2736,43 +2819,43 @@ var TagV3Schema = TagV2Schema.merge(WithIconV1Schema);
 var TagCategoryV2Schema = TagCategoryV1Schema.merge(WithIconV1Schema);
 
 // src/models/theme.v25.schema.ts
-import { z as z123 } from "zod/v3";
+import { z as z127 } from "zod/v3";
 
 // src/mixins/with-style.v6.schema.ts
-import { z as z122 } from "zod/v3";
+import { z as z126 } from "zod/v3";
 
 // src/mixins/with-style.v5.schema.ts
-import { z as z121 } from "zod/v3";
+import { z as z125 } from "zod/v3";
 
 // src/mixins/with-style.v4.schema.ts
-import { z as z120 } from "zod/v3";
+import { z as z124 } from "zod/v3";
 var StyleV4Schema = StyleV3Schema.unwrap().unwrap().extend({
-  fontWeight: z120.string().optional(),
-  fontStyle: z120.string().optional()
+  fontWeight: z124.string().optional(),
+  fontStyle: z124.string().optional()
 }).nullable().optional();
-var WithStyleV4Schema = z120.object({
+var WithStyleV4Schema = z124.object({
   style: StyleV4Schema
 });
 
 // src/mixins/with-style.v5.schema.ts
 var StyleV5Schema = StyleV4Schema.unwrap().unwrap().extend({
-  marginTop: z121.number().optional(),
-  marginRight: z121.number().optional(),
-  marginBottom: z121.number().optional(),
-  marginLeft: z121.number().optional(),
-  backgroundColor: z121.string().optional(),
-  textDecoration: z121.string().optional(),
-  backgroundRepeat: z121.boolean().optional()
+  marginTop: z125.number().optional(),
+  marginRight: z125.number().optional(),
+  marginBottom: z125.number().optional(),
+  marginLeft: z125.number().optional(),
+  backgroundColor: z125.string().optional(),
+  textDecoration: z125.string().optional(),
+  backgroundRepeat: z125.boolean().optional()
 }).nullable().optional();
-var WithStyleV5Schema = z121.object({
+var WithStyleV5Schema = z125.object({
   style: StyleV5Schema
 });
 
 // src/mixins/with-style.v6.schema.ts
-var SideV6Schema = z122.number();
-var SidesV6Schema = z122.union([
+var SideV6Schema = z126.number();
+var SidesV6Schema = z126.union([
   SideV6Schema,
-  z122.array(SideV6Schema).refine((sides) => sides.length === 2 || sides.length === 4, {
+  z126.array(SideV6Schema).refine((sides) => sides.length === 2 || sides.length === 4, {
     message: "two values for vertical and horizontal, or four clockwise"
   })
 ]);
@@ -2781,31 +2864,34 @@ var StyleV6Schema = StyleV5Schema.unwrap().unwrap().extend({
   padding: SidesV6Schema.optional(),
   borderWidth: SidesV6Schema.optional()
 }).nullable().optional();
-var WithStyleV6Schema = z122.object({
+var WithStyleV6Schema = z126.object({
   style: StyleV6Schema
 });
 
 // src/models/theme.v25.schema.ts
 var ThemeStyleV25Schema = StyleV6Schema.unwrap().unwrap();
-var ThemeTagStyleV25Schema = z123.object({
+var ThemeTagStyleV25Schema = z127.object({
   tagUid: TagUidSchema,
   style: ThemeStyleV25Schema
 });
-var ThemeV25Schema = z123.object({
-  slug: z123.string().optional(),
-  elements: z123.record(z123.string(), ThemeStyleV25Schema).default({}),
-  tagStyles: z123.array(ThemeTagStyleV25Schema).default([])
+var ThemeV25Schema = z127.object({
+  slug: z127.string().optional(),
+  elements: z127.record(z127.string(), ThemeStyleV25Schema).default({}),
+  tagStyles: z127.array(ThemeTagStyleV25Schema).default([])
 });
 
+// src/models/variable.v21.schema.ts
+import { z as z130 } from "zod/v3";
+
 // src/models/variable.v20.schema.ts
-import { z as z125 } from "zod/v3";
+import { z as z129 } from "zod/v3";
 
 // src/models/variable.v19.schema.ts
-import { z as z124 } from "zod/v3";
-var prompts = { prompts: z124.array(ActionPromptV44Schema).optional() };
+import { z as z128 } from "zod/v3";
+var prompts = { prompts: z128.array(ActionPromptV44Schema).optional() };
 var ActionSectionsV44Schema = ActionSectionsV42Schema.extend(prompts);
 var RollVariableV19Schema = RollVariableV18Schema.extend(prompts);
-var VariableV19Schema = z124.discriminatedUnion("type", [
+var VariableV19Schema = z128.discriminatedUnion("type", [
   NumberVariableV17Schema,
   TextVariableV16Schema,
   BooleanVariableV16Schema,
@@ -2824,7 +2910,7 @@ var VariableV19Schema = z124.discriminatedUnion("type", [
 // src/models/variable.v20.schema.ts
 var ActionSectionsV45Schema = ActionSectionsV44Schema.extend(withActionZoneV45);
 var RollVariableV20Schema = RollVariableV19Schema.extend(withActionZoneV45);
-var VariableV20Schema = z125.discriminatedUnion("type", [
+var VariableV20Schema = z129.discriminatedUnion("type", [
   NumberVariableV17Schema,
   TextVariableV16Schema,
   BooleanVariableV16Schema,
@@ -2840,42 +2926,61 @@ var VariableV20Schema = z125.discriminatedUnion("type", [
   EntitySpawnRefVariableV16Schema
 ]);
 
+// src/models/variable.v21.schema.ts
+var ActionSectionsV48Schema = ActionSectionsV45Schema.extend(withActionZoneV48);
+var RollVariableV21Schema = RollVariableV20Schema.extend(withActionZoneV48);
+var VariableV21Schema = z130.discriminatedUnion("type", [
+  NumberVariableV17Schema,
+  TextVariableV16Schema,
+  BooleanVariableV16Schema,
+  ChoiceVariableV16Schema,
+  FormulaVariableV17Schema,
+  RollVariableV21Schema,
+  DataTableRefVariableV16Schema,
+  DataTableLookupVariableV16Schema,
+  ImageVariableV16Schema,
+  DataTableDirectLookupVariableV16Schema,
+  EntityRefVariableV16Schema,
+  EntityLookupVariableV16Schema,
+  EntitySpawnRefVariableV16Schema
+]);
+
 // src/models/widget.v46.schema.ts
-import { z as z138 } from "zod/v3";
+import { z as z143 } from "zod/v3";
 
 // src/models/widget.v19.schema.ts
-import { z as z137 } from "zod/v3";
+import { z as z142 } from "zod/v3";
 
 // src/models/widget.v18.schema.ts
-import { z as z136 } from "zod/v3";
+import { z as z141 } from "zod/v3";
 
 // src/models/widget.v17.schema.ts
-import { z as z135 } from "zod/v3";
+import { z as z140 } from "zod/v3";
 
 // src/models/widget.v16.schema.ts
-import { z as z134 } from "zod/v3";
+import { z as z139 } from "zod/v3";
 
 // src/models/widget.v15.schema.ts
-import { z as z133 } from "zod/v3";
+import { z as z138 } from "zod/v3";
 
 // src/models/widget.v6.schema.ts
-import { z as z128 } from "zod/v3";
+import { z as z133 } from "zod/v3";
 
 // src/models/widget.v5.schema.ts
-import { z as z127 } from "zod/v3";
+import { z as z132 } from "zod/v3";
 
 // src/models/entity-image-format.v5.schema.ts
-import { z as z126 } from "zod/v3";
+import { z as z131 } from "zod/v3";
 var ENTITY_IMAGE_RENDITIONS = [
   "original",
   "thumbnail",
   "square",
   "closeup"
 ];
-var EntityImageFormatV5Schema = z126.enum(ENTITY_IMAGE_RENDITIONS);
+var EntityImageFormatV5Schema = z131.enum(ENTITY_IMAGE_RENDITIONS);
 
 // src/models/widget.v5.schema.ts
-var EntityImageObjectFitV5Schema = z127.enum([
+var EntityImageObjectFitV5Schema = z132.enum([
   "contain",
   "cover",
   "fill",
@@ -2883,11 +2988,11 @@ var EntityImageObjectFitV5Schema = z127.enum([
   "scale-down"
 ]);
 var WidgetEntityImageV5Schema = WidgetBaseV1Schema.extend({
-  type: z127.literal("entityImage"),
+  type: z132.literal("entityImage"),
   formatSlug: EntityImageFormatV5Schema.optional(),
   objectFit: EntityImageObjectFitV5Schema.optional()
 });
-var WidgetV5Schema = z127.discriminatedUnion("type", [
+var WidgetV5Schema = z132.discriminatedUnion("type", [
   WidgetEmptyV1Schema,
   WidgetBigNumberV1Schema,
   WidgetPlainTextV1Schema,
@@ -2909,7 +3014,7 @@ var WidgetInlineListV6Schema = WidgetInlineListV1Schema.merge(WithStyleV2Schema)
 var WidgetPipsV6Schema = WidgetPipsV1Schema.merge(WithStyleV2Schema);
 var WidgetBarV6Schema = WidgetBarV1Schema.merge(WithStyleV2Schema);
 var WidgetEntityImageV6Schema = WidgetEntityImageV5Schema.merge(WithStyleV2Schema);
-var WidgetV6Schema = z128.discriminatedUnion("type", [
+var WidgetV6Schema = z133.discriminatedUnion("type", [
   WidgetEmptyV6Schema,
   WidgetBigNumberV6Schema,
   WidgetPlainTextV6Schema,
@@ -2922,16 +3027,16 @@ var WidgetV6Schema = z128.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v7.schema.ts
-import { z as z129 } from "zod/v3";
+import { z as z134 } from "zod/v3";
 var WidgetWheelV7Schema = WidgetBaseV1Schema.merge(
   WithStyleV3Schema
 ).extend({
-  type: z129.literal("wheel"),
-  readingPosition: z129.string().optional(),
-  labelOrientation: z129.string().optional(),
-  radius: z129.number().optional()
+  type: z134.literal("wheel"),
+  readingPosition: z134.string().optional(),
+  labelOrientation: z134.string().optional(),
+  radius: z134.number().optional()
 });
-var WidgetV7Schema = z129.discriminatedUnion("type", [
+var WidgetV7Schema = z134.discriminatedUnion("type", [
   WidgetEmptyV6Schema.merge(WithStyleV3Schema),
   WidgetBigNumberV6Schema.merge(WithStyleV3Schema),
   WidgetPlainTextV6Schema.merge(WithStyleV3Schema),
@@ -2945,16 +3050,16 @@ var WidgetV7Schema = z129.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v8.schema.ts
-import { z as z130 } from "zod/v3";
-var WithWidgetActionsV8Schema = z130.object({
-  actionsVariablesUids: z130.array(VariableUidSchema).optional()
+import { z as z135 } from "zod/v3";
+var WithWidgetActionsV8Schema = z135.object({
+  actionsVariablesUids: z135.array(VariableUidSchema).optional()
 });
 var WidgetActionRollV8Schema = WidgetBaseV1Schema.merge(
   WithStyleV3Schema
 ).merge(WithWidgetActionsV8Schema).extend({
-  type: z130.literal("actionRoll")
+  type: z135.literal("actionRoll")
 });
-var WidgetV8Schema = z130.discriminatedUnion("type", [
+var WidgetV8Schema = z135.discriminatedUnion("type", [
   WidgetEmptyV6Schema.merge(WithStyleV3Schema).merge(WithWidgetActionsV8Schema),
   WidgetBigNumberV6Schema.merge(WithStyleV3Schema).merge(
     WithWidgetActionsV8Schema
@@ -2981,9 +3086,9 @@ var WidgetV8Schema = z130.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v9.schema.ts
-import { z as z131 } from "zod/v3";
+import { z as z136 } from "zod/v3";
 var WidgetActionRollV9Schema = WidgetActionRollV8Schema.merge(WithCreditV1Schema);
-var WidgetV9Schema = z131.discriminatedUnion("type", [
+var WidgetV9Schema = z136.discriminatedUnion("type", [
   WidgetEmptyV6Schema.merge(WithStyleV3Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
   WidgetBigNumberV6Schema.merge(WithStyleV3Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
   WidgetPlainTextV6Schema.merge(WithStyleV3Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
@@ -3000,14 +3105,14 @@ var WidgetV9Schema = z131.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v14.schema.ts
-import { z as z132 } from "zod/v3";
+import { z as z137 } from "zod/v3";
 var WidgetEntityGridV14Schema = WidgetBaseV1Schema.extend({
-  type: z132.literal("entityGrid"),
-  gapX: z132.number().optional(),
-  gapY: z132.number().optional(),
-  imageWidth: z132.number().optional()
+  type: z137.literal("entityGrid"),
+  gapX: z137.number().optional(),
+  gapY: z137.number().optional(),
+  imageWidth: z137.number().optional()
 }).merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema);
-var WidgetV14Schema = z132.discriminatedUnion("type", [
+var WidgetV14Schema = z137.discriminatedUnion("type", [
   WidgetEmptyV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
   WidgetBigNumberV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
   WidgetPlainTextV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
@@ -3023,14 +3128,14 @@ var WidgetV14Schema = z132.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v15.schema.ts
-var PipsLayoutV15Schema = z133.enum(["wrap", "path"]);
+var PipsLayoutV15Schema = z138.enum(["wrap", "path"]);
 var WidgetPipsV15Schema = WidgetPipsV6Schema.extend({
   layout: PipsLayoutV15Schema.optional(),
-  curve: z133.number().optional(),
-  startAngle: z133.number().optional(),
-  closed: z133.boolean().optional()
+  curve: z138.number().optional(),
+  startAngle: z138.number().optional(),
+  closed: z138.boolean().optional()
 }).merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema);
-var WidgetV15Schema = z133.discriminatedUnion("type", [
+var WidgetV15Schema = z138.discriminatedUnion("type", [
   WidgetEmptyV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
   WidgetBigNumberV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
   WidgetPlainTextV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
@@ -3066,7 +3171,7 @@ var WidgetPipsV16Schema = WidgetPipsV15Schema.omit(NO_CREDIT2).merge(
 );
 var WidgetActionRollV16Schema = actionRoll.omit(NO_CREDIT2).merge(WithArtistCreditV1Schema);
 var WidgetEntityGridV16Schema = entityGrid.omit(NO_CREDIT2).merge(WithArtistCreditV1Schema);
-var WidgetV16Schema = z134.discriminatedUnion("type", [
+var WidgetV16Schema = z139.discriminatedUnion("type", [
   empty.omit(NO_CREDIT2).merge(WithArtistCreditV1Schema),
   bigNumber.omit(NO_CREDIT2).merge(WithArtistCreditV1Schema),
   plainText.omit(NO_CREDIT2).merge(WithArtistCreditV1Schema),
@@ -3082,11 +3187,11 @@ var WidgetV16Schema = z134.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v17.schema.ts
-var WidgetLaneV17Schema = z135.object({
-  index: z135.number().int().nonnegative(),
-  weight: z135.number(),
-  audience: z135.string().optional(),
-  grow: z135.number().positive().optional()
+var WidgetLaneV17Schema = z140.object({
+  index: z140.number().int().nonnegative(),
+  weight: z140.number(),
+  audience: z140.string().optional(),
+  grow: z140.number().positive().optional()
 });
 var WITH_LANE = { lane: WidgetLaneV17Schema.optional() };
 var [
@@ -3104,7 +3209,7 @@ var [
 var WidgetPipsV17Schema = WidgetPipsV16Schema.extend(WITH_LANE);
 var WidgetActionRollV17Schema = WidgetActionRollV16Schema.extend(WITH_LANE);
 var WidgetEntityGridV17Schema = WidgetEntityGridV16Schema.extend(WITH_LANE);
-var WidgetV17Schema = z135.discriminatedUnion("type", [
+var WidgetV17Schema = z140.discriminatedUnion("type", [
   empty2.extend(WITH_LANE),
   bigNumber2.extend(WITH_LANE),
   plainText2.extend(WITH_LANE),
@@ -3120,13 +3225,13 @@ var WidgetV17Schema = z135.discriminatedUnion("type", [
 ]);
 
 // src/models/widget.v18.schema.ts
-var WidgetSlotV18Schema = z136.object({
-  kind: z136.string(),
-  weight: z136.number(),
+var WidgetSlotV18Schema = z141.object({
+  kind: z141.string(),
+  weight: z141.number(),
   laneUid: AttributesSetLaneUidSchema.optional(),
-  place: z136.string().optional(),
-  visibility: z136.string().optional(),
-  audience: z136.string().optional()
+  place: z141.string().optional(),
+  visibility: z141.string().optional(),
+  audience: z141.string().optional()
 });
 var WITH_SLOT = { slot: WidgetSlotV18Schema.optional() };
 var NO_LANE = { lane: true };
@@ -3147,7 +3252,7 @@ var WidgetPipsV18Schema = WidgetPipsV17Schema.omit(NO_LANE).extend(
 );
 var WidgetActionRollV18Schema = WidgetActionRollV17Schema.omit(NO_LANE).extend(WITH_SLOT);
 var WidgetEntityGridV18Schema = WidgetEntityGridV17Schema.omit(NO_LANE).extend(WITH_SLOT);
-var WidgetV18Schema = z136.discriminatedUnion("type", [
+var WidgetV18Schema = z141.discriminatedUnion("type", [
   empty3.omit(NO_LANE).extend(WITH_SLOT),
   bigNumber3.omit(NO_LANE).extend(WITH_SLOT),
   plainText3.omit(NO_LANE).extend(WITH_SLOT),
@@ -3176,9 +3281,9 @@ var [
   wheel4
 ] = WidgetV18Schema.options;
 var WidgetBigNumberV19Schema = bigNumber4.extend({
-  icon: z137.string().optional()
+  icon: z142.string().optional()
 });
-var WidgetV19Schema = z137.discriminatedUnion("type", [
+var WidgetV19Schema = z142.discriminatedUnion("type", [
   empty4,
   WidgetBigNumberV19Schema,
   plainText4,
@@ -3209,9 +3314,9 @@ var [
   entityGrid2
 ] = WidgetV19Schema.options;
 var WidgetBigNumberV46Schema = WidgetBigNumberV19Schema.extend({
-  showMax: z138.boolean().optional()
+  showMax: z143.boolean().optional()
 });
-var WidgetV46Schema = z138.discriminatedUnion("type", [
+var WidgetV46Schema = z143.discriminatedUnion("type", [
   empty5,
   WidgetBigNumberV46Schema,
   plainText5,
@@ -3227,61 +3332,61 @@ var WidgetV46Schema = z138.discriminatedUnion("type", [
 ]);
 
 // src/schemas/bypp.v4.schema.ts
-import { z as z142 } from "zod/v3";
+import { z as z147 } from "zod/v3";
 
 // src/models/dialect.v2.schema.ts
-import { z as z139 } from "zod/v3";
-var DialectFontV2Schema = z139.object({
-  fontFamily: z139.string(),
-  fontUrl: z139.string().url()
+import { z as z144 } from "zod/v3";
+var DialectFontV2Schema = z144.object({
+  fontFamily: z144.string(),
+  fontUrl: z144.string().url()
 });
-var DialectV2Schema = z139.object({
+var DialectV2Schema = z144.object({
   uid: DialectUidSchema,
-  name: z139.string(),
+  name: z144.string(),
   font: DialectFontV2Schema,
-  order: z139.number().optional(),
-  spokenByEntitiesUids: z139.array(EntityUidSchema).default([])
+  order: z144.number().optional(),
+  spokenByEntitiesUids: z144.array(EntityUidSchema).default([])
 });
 
 // src/models/entity.v2.schema.ts
-import { z as z140 } from "zod/v3";
-var EntityBaseV2Schema = z140.object({
+import { z as z145 } from "zod/v3";
+var EntityBaseV2Schema = z145.object({
   uid: EntityUidSchema,
-  displayName: z140.string().optional(),
-  description: z140.string().optional(),
-  tagsUid: z140.array(TagUidSchema).default([]),
-  sheetOverrides: z140.record(DatasetUidSchema, SheetUidSchema).optional()
+  displayName: z145.string().optional(),
+  description: z145.string().optional(),
+  tagsUid: z145.array(TagUidSchema).default([]),
+  sheetOverrides: z145.record(DatasetUidSchema, SheetUidSchema).optional()
 }).merge(WithNameV1Schema).merge(WithImagesUrlsV2Schema).merge(WithArchiveV2Schema).merge(WithPagesV2Schema).merge(WithDataV1Schema).merge(WithAssetsV1Schema);
 var CharacterEntityV2Schema = EntityBaseV2Schema.extend({
-  type: z140.literal("character")
+  type: z145.literal("character")
 });
 var CreatureEntityV2Schema = EntityBaseV2Schema.extend({
-  type: z140.literal("creature")
+  type: z145.literal("creature")
 });
 var GroupEntityV2Schema = EntityBaseV2Schema.extend({
-  type: z140.literal("group"),
-  ranks: z140.array(GroupRankV1Schema).default([]),
-  charactersUids: z140.array(EntityUidSchema).default([])
+  type: z145.literal("group"),
+  ranks: z145.array(GroupRankV1Schema).default([]),
+  charactersUids: z145.array(EntityUidSchema).default([])
 });
 var PlaceEntityV2Schema = EntityBaseV2Schema.merge(
   WithScenesV2Schema
-).extend({ type: z140.literal("place") });
+).extend({ type: z145.literal("place") });
 var ItemEntityV2Schema = EntityBaseV2Schema.extend({
-  type: z140.literal("item")
+  type: z145.literal("item")
 });
 var NoteEntityV2Schema = EntityBaseV2Schema.extend({
-  type: z140.literal("note")
+  type: z145.literal("note")
 });
 var AbilityEntityV2Schema = EntityBaseV2Schema.extend({
-  type: z140.literal("ability")
+  type: z145.literal("ability")
 });
 var StoryEntityV2Schema = EntityBaseV2Schema.extend({
-  type: z140.literal("story")
+  type: z145.literal("story")
 });
 var EventEntityV2Schema = EntityBaseV2Schema.extend({
-  type: z140.literal("event")
+  type: z145.literal("event")
 });
-var EntityV2Schema = z140.discriminatedUnion("type", [
+var EntityV2Schema = z145.discriminatedUnion("type", [
   CharacterEntityV2Schema,
   CreatureEntityV2Schema,
   GroupEntityV2Schema,
@@ -3294,217 +3399,29 @@ var EntityV2Schema = z140.discriminatedUnion("type", [
 ]);
 
 // src/models/random-table.v2.schema.ts
-import { z as z141 } from "zod/v3";
-var RandomTableRowV2Schema = z141.object({
+import { z as z146 } from "zod/v3";
+var RandomTableRowV2Schema = z146.object({
   uid: RandomTableRowUidSchema,
-  range: z141.number().default(1),
-  content: z141.string(),
+  range: z146.number().default(1),
+  content: z146.string(),
   randomTableUid: RandomTableUidSchema.optional()
 });
-var RandomTableV2Schema = z141.object({
+var RandomTableV2Schema = z146.object({
   uid: RandomTableUidSchema,
-  title: z141.string(),
-  rows: z141.array(RandomTableRowV2Schema).default([])
+  title: z146.string(),
+  rows: z146.array(RandomTableRowV2Schema).default([])
 });
 
 // src/schemas/bypp.v4.schema.ts
-var ParentAttributionV4Schema = z142.object({
-  bundleName: z142.string().min(1),
-  authorName: z142.string().min(1),
+var ParentAttributionV4Schema = z147.object({
+  bundleName: z147.string().min(1),
+  authorName: z147.string().min(1),
   license: CcLicenseV3Schema,
-  sourceUrl: z142.string().url().optional()
+  sourceUrl: z147.string().url().optional()
 });
-var BeyondPaperV4Schema = z142.object({
+var BeyondPaperV4Schema = z147.object({
   // Format metadata
-  version: z142.literal(4),
-  format: z142.literal("bypp"),
-  // Bundle metadata
-  name: z142.string(),
-  exportedAt: z142.string(),
-  bundleVersion: z142.string(),
-  // Licensing & attribution
-  license: CcLicenseV3Schema,
-  licenseVersion: z142.literal("4.0"),
-  attribution: AttributionV3Schema,
-  parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z142.array(z142.string().url()).optional(),
-  // Content — every category defaults to `[]`. Producers may omit any
-  // unused category to cut file size; readers always see a concrete array.
-  dialects: z142.array(DialectV2Schema).default([]),
-  entities: z142.array(EntityV2Schema).default([]),
-  pages: z142.array(PageV1Schema).default([]),
-  chunks: z142.array(ChunkV2Schema).default([]),
-  datasets: z142.array(DatasetV2Schema).default([]),
-  variables: z142.array(VariableV2Schema).default([]),
-  widgets: z142.array(WidgetV1Schema).default([]),
-  sheets: z142.array(SheetV3Schema).default([]),
-  dataTables: z142.array(DataTableV3Schema).default([]),
-  randomTables: z142.array(RandomTableV2Schema).default([]),
-  tags: z142.array(TagV2Schema).default([]),
-  tagCategories: z142.array(TagCategoryV1Schema).default([]),
-  scenes: z142.array(SceneV2Schema).default([]),
-  sceneMaps: z142.array(SceneMapV2Schema).default([]),
-  sceneBackgrounds: z142.array(SceneBackgroundV2Schema).default([]),
-  assets: z142.array(AssetV2Schema).default([])
-});
-
-// src/schemas/bypp.v47.schema.ts
-var BeyondPaperV47Schema = z143.object({
-  // Format metadata
-  version: z143.literal(47),
-  format: z143.literal("bypp"),
-  // Bundle metadata
-  name: z143.string(),
-  exportedAt: z143.string(),
-  bundleVersion: z143.string(),
-  // The bundle's cover. Optional: a bundle with no cover simply omits it,
-  // and so does every document produced before v14.
-  image: BundleImageV15Schema.optional(),
-  // Licensing & attribution
-  license: CcLicenseV3Schema,
-  licenseVersion: z143.literal("4.0"),
-  attribution: AttributionV3Schema,
-  parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z143.array(z143.string().url()).optional(),
-  // Everyone else who worked on the bundle, in display order. Absent from
-  // every document produced before v29.
-  credits: z143.array(BundleCreditV29Schema).default([]),
-  // Who made its media files, once each (see `artist.v33.schema`); a file
-  // points at one through its `artistCredit`. Absent from every document
-  // produced before v33.
-  artists: z143.array(ArtistV33Schema).default([]),
-  // What the document reads but does not carry — items another bundle, linked
-  // alongside, is expected to provide. Empty for a self-contained document.
-  requires: z143.array(RequirementV1Schema).default([]),
-  // How the document wants its own prose to look. Optional, and absent from
-  // every document produced before v25.
-  theme: ThemeV25Schema.optional(),
-  // Content — every category defaults to `[]`. Producers may omit any
-  // unused category to cut file size; readers always see a concrete array.
-  dialects: z143.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
-  // from every document produced before v30.
-  entitySubtypes: z143.array(EntitySubtypeV43Schema).default([]),
-  entities: z143.array(EntityV17Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
-  // Absent from every document produced before v28.
-  entitySpawns: z143.array(EntitySpawnV3Schema).default([]),
-  pages: z143.array(PageV1Schema).default([]),
-  chunks: z143.array(ChunkV46Schema).default([]),
-  datasets: z143.array(DatasetV8Schema).default([]),
-  // What it shows in play, apart from its datasets (see
-  // `attributes-set.v40.schema`). Absent from every document before v40.
-  attributesSets: z143.array(AttributesSetV40Schema).default([]),
-  variables: z143.array(VariableV20Schema).default([]),
-  widgets: z143.array(WidgetV46Schema).default([]),
-  sheets: z143.array(SheetV9Schema).default([]),
-  dataTables: z143.array(DataTableV4Schema).default([]),
-  randomTables: z143.array(RandomTableV7Schema).default([]),
-  tags: z143.array(TagV3Schema).default([]),
-  tagCategories: z143.array(TagCategoryV2Schema).default([]),
-  scenes: z143.array(SceneV2Schema).default([]),
-  sceneMaps: z143.array(SceneMapV5Schema).default([]),
-  sceneBackgrounds: z143.array(SceneBackgroundV5Schema).default([]),
-  assets: z143.array(AssetV4Schema).default([])
-});
-
-// src/schemas/bypp.v1.schema.ts
-import { z as z144 } from "zod/v3";
-var BeyondPaperV1Schema = z144.object({
-  // Format metadata
-  version: z144.literal(1),
-  format: z144.literal("bypp"),
-  // Bundle metadata
-  name: z144.string(),
-  exportedAt: z144.string(),
-  bundleVersion: z144.string(),
-  // Content
-  dialects: z144.array(DialectV1Schema),
-  entities: z144.array(EntityV1Schema),
-  pages: z144.array(PageV1Schema),
-  chunks: z144.array(ChunkV1Schema),
-  datasets: z144.array(DatasetV1Schema),
-  variables: z144.array(VariableV1Schema),
-  widgets: z144.array(WidgetV1Schema),
-  randomTables: z144.array(RandomTableV1Schema),
-  tags: z144.array(TagV1Schema),
-  tagCategories: z144.array(TagCategoryV1Schema),
-  scenes: z144.array(SceneV1Schema),
-  sceneMaps: z144.array(SceneMapV1Schema),
-  sceneBackgrounds: z144.array(SceneBackgroundV1Schema),
-  assets: z144.array(AssetV1Schema)
-});
-
-// src/schemas/bypp.v2.schema.ts
-import { z as z145 } from "zod/v3";
-var BeyondPaperV2Schema = z145.object({
-  // Format metadata
-  version: z145.literal(2),
-  format: z145.literal("bypp"),
-  // Bundle metadata
-  name: z145.string(),
-  exportedAt: z145.string(),
-  bundleVersion: z145.string(),
-  // Content
-  dialects: z145.array(DialectV1Schema),
-  entities: z145.array(EntityV1Schema),
-  pages: z145.array(PageV1Schema),
-  chunks: z145.array(ChunkV1Schema),
-  datasets: z145.array(DatasetV1Schema),
-  variables: z145.array(VariableV2Schema),
-  widgets: z145.array(WidgetV1Schema),
-  sheets: z145.array(SheetV2Schema),
-  dataTables: z145.array(DataTableV2Schema),
-  randomTables: z145.array(RandomTableV1Schema),
-  tags: z145.array(TagV1Schema),
-  tagCategories: z145.array(TagCategoryV1Schema),
-  scenes: z145.array(SceneV1Schema),
-  sceneMaps: z145.array(SceneMapV1Schema),
-  sceneBackgrounds: z145.array(SceneBackgroundV1Schema),
-  assets: z145.array(AssetV1Schema)
-});
-
-// src/schemas/bypp.v5.schema.ts
-import { z as z146 } from "zod/v3";
-var BeyondPaperV5Schema = z146.object({
-  // Format metadata
-  version: z146.literal(5),
-  format: z146.literal("bypp"),
-  // Bundle metadata
-  name: z146.string(),
-  exportedAt: z146.string(),
-  bundleVersion: z146.string(),
-  // Licensing & attribution
-  license: CcLicenseV3Schema,
-  licenseVersion: z146.literal("4.0"),
-  attribution: AttributionV3Schema,
-  parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z146.array(z146.string().url()).optional(),
-  // Content — every category defaults to `[]`. Producers may omit any
-  // unused category to cut file size; readers always see a concrete array.
-  dialects: z146.array(DialectV2Schema).default([]),
-  entities: z146.array(EntityV2Schema).default([]),
-  pages: z146.array(PageV1Schema).default([]),
-  chunks: z146.array(ChunkV2Schema).default([]),
-  datasets: z146.array(DatasetV2Schema).default([]),
-  variables: z146.array(VariableV5Schema).default([]),
-  widgets: z146.array(WidgetV5Schema).default([]),
-  sheets: z146.array(SheetV3Schema).default([]),
-  dataTables: z146.array(DataTableV3Schema).default([]),
-  randomTables: z146.array(RandomTableV2Schema).default([]),
-  tags: z146.array(TagV2Schema).default([]),
-  tagCategories: z146.array(TagCategoryV1Schema).default([]),
-  scenes: z146.array(SceneV2Schema).default([]),
-  sceneMaps: z146.array(SceneMapV2Schema).default([]),
-  sceneBackgrounds: z146.array(SceneBackgroundV2Schema).default([]),
-  assets: z146.array(AssetV2Schema).default([])
-});
-
-// src/schemas/bypp.v6.schema.ts
-import { z as z147 } from "zod/v3";
-var BeyondPaperV6Schema = z147.object({
-  // Format metadata
-  version: z147.literal(6),
+  version: z147.literal(4),
   format: z147.literal("bypp"),
   // Bundle metadata
   name: z147.string(),
@@ -3523,8 +3440,8 @@ var BeyondPaperV6Schema = z147.object({
   pages: z147.array(PageV1Schema).default([]),
   chunks: z147.array(ChunkV2Schema).default([]),
   datasets: z147.array(DatasetV2Schema).default([]),
-  variables: z147.array(VariableV6Schema).default([]),
-  widgets: z147.array(WidgetV5Schema).default([]),
+  variables: z147.array(VariableV2Schema).default([]),
+  widgets: z147.array(WidgetV1Schema).default([]),
   sheets: z147.array(SheetV3Schema).default([]),
   dataTables: z147.array(DataTableV3Schema).default([]),
   randomTables: z147.array(RandomTableV2Schema).default([]),
@@ -3536,119 +3453,127 @@ var BeyondPaperV6Schema = z147.object({
   assets: z147.array(AssetV2Schema).default([])
 });
 
-// src/schemas/bypp.v7.schema.ts
-import { z as z148 } from "zod/v3";
-var BeyondPaperV7Schema = z148.object({
+// src/schemas/bypp.v48.schema.ts
+var BeyondPaperV48Schema = z148.object({
   // Format metadata
-  version: z148.literal(7),
+  version: z148.literal(48),
   format: z148.literal("bypp"),
   // Bundle metadata
   name: z148.string(),
   exportedAt: z148.string(),
   bundleVersion: z148.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV15Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z148.literal("4.0"),
   attribution: AttributionV3Schema,
   parentAttribution: ParentAttributionV4Schema.optional(),
   creatorLinks: z148.array(z148.string().url()).optional(),
+  // Everyone else who worked on the bundle, in display order. Absent from
+  // every document produced before v29.
+  credits: z148.array(BundleCreditV29Schema).default([]),
+  // Who made its media files, once each (see `artist.v33.schema`); a file
+  // points at one through its `artistCredit`. Absent from every document
+  // produced before v33.
+  artists: z148.array(ArtistV33Schema).default([]),
+  // What the document reads but does not carry — items another bundle, linked
+  // alongside, is expected to provide. Empty for a self-contained document.
+  requires: z148.array(RequirementV1Schema).default([]),
+  // How the document wants its own prose to look. Optional, and absent from
+  // every document produced before v25.
+  theme: ThemeV25Schema.optional(),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
-  dialects: z148.array(DialectV2Schema).default([]),
-  entities: z148.array(EntityV2Schema).default([]),
+  dialects: z148.array(DialectV3Schema).default([]),
+  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // from every document produced before v30.
+  entitySubtypes: z148.array(EntitySubtypeV43Schema).default([]),
+  entities: z148.array(EntityV18Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  // Absent from every document produced before v28.
+  entitySpawns: z148.array(EntitySpawnV3Schema).default([]),
   pages: z148.array(PageV1Schema).default([]),
-  chunks: z148.array(ChunkV2Schema).default([]),
-  datasets: z148.array(DatasetV2Schema).default([]),
-  variables: z148.array(VariableV6Schema).default([]),
-  widgets: z148.array(WidgetV5Schema).default([]),
-  sheets: z148.array(SheetV3Schema).default([]),
-  dataTables: z148.array(DataTableV3Schema).default([]),
-  randomTables: z148.array(RandomTableV7Schema).default([]),
-  tags: z148.array(TagV2Schema).default([]),
-  tagCategories: z148.array(TagCategoryV1Schema).default([]),
+  chunks: z148.array(ChunkV46Schema).default([]),
+  datasets: z148.array(DatasetV9Schema).default([]),
+  // What it shows in play, apart from its datasets (see
+  // `attributes-set.v40.schema`). Absent from every document before v40.
+  attributesSets: z148.array(AttributesSetV40Schema).default([]),
+  variables: z148.array(VariableV21Schema).default([]),
+  widgets: z148.array(WidgetV46Schema).default([]),
+  sheets: z148.array(SheetV9Schema).default([]),
+  dataTables: z148.array(DataTableV4Schema).default([]),
+  randomTables: z148.array(RandomTableV48Schema).default([]),
+  tags: z148.array(TagV3Schema).default([]),
+  tagCategories: z148.array(TagCategoryV2Schema).default([]),
   scenes: z148.array(SceneV2Schema).default([]),
-  sceneMaps: z148.array(SceneMapV2Schema).default([]),
-  sceneBackgrounds: z148.array(SceneBackgroundV2Schema).default([]),
-  assets: z148.array(AssetV2Schema).default([])
+  sceneMaps: z148.array(SceneMapV5Schema).default([]),
+  sceneBackgrounds: z148.array(SceneBackgroundV5Schema).default([]),
+  assets: z148.array(AssetV4Schema).default([])
 });
 
-// src/schemas/bypp.v8.schema.ts
+// src/schemas/bypp.v1.schema.ts
 import { z as z149 } from "zod/v3";
-var BeyondPaperV8Schema = z149.object({
+var BeyondPaperV1Schema = z149.object({
   // Format metadata
-  version: z149.literal(8),
+  version: z149.literal(1),
   format: z149.literal("bypp"),
   // Bundle metadata
   name: z149.string(),
   exportedAt: z149.string(),
   bundleVersion: z149.string(),
-  // Licensing & attribution
-  license: CcLicenseV3Schema,
-  licenseVersion: z149.literal("4.0"),
-  attribution: AttributionV3Schema,
-  parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z149.array(z149.string().url()).optional(),
-  // Content — every category defaults to `[]`. Producers may omit any
-  // unused category to cut file size; readers always see a concrete array.
-  dialects: z149.array(DialectV2Schema).default([]),
-  entities: z149.array(EntityV2Schema).default([]),
-  pages: z149.array(PageV1Schema).default([]),
-  chunks: z149.array(ChunkV2Schema).default([]),
-  datasets: z149.array(DatasetV2Schema).default([]),
-  variables: z149.array(VariableV6Schema).default([]),
-  widgets: z149.array(WidgetV6Schema).default([]),
-  sheets: z149.array(SheetV4Schema).default([]),
-  dataTables: z149.array(DataTableV3Schema).default([]),
-  randomTables: z149.array(RandomTableV7Schema).default([]),
-  tags: z149.array(TagV2Schema).default([]),
-  tagCategories: z149.array(TagCategoryV1Schema).default([]),
-  scenes: z149.array(SceneV2Schema).default([]),
-  sceneMaps: z149.array(SceneMapV2Schema).default([]),
-  sceneBackgrounds: z149.array(SceneBackgroundV2Schema).default([]),
-  assets: z149.array(AssetV2Schema).default([])
+  // Content
+  dialects: z149.array(DialectV1Schema),
+  entities: z149.array(EntityV1Schema),
+  pages: z149.array(PageV1Schema),
+  chunks: z149.array(ChunkV1Schema),
+  datasets: z149.array(DatasetV1Schema),
+  variables: z149.array(VariableV1Schema),
+  widgets: z149.array(WidgetV1Schema),
+  randomTables: z149.array(RandomTableV1Schema),
+  tags: z149.array(TagV1Schema),
+  tagCategories: z149.array(TagCategoryV1Schema),
+  scenes: z149.array(SceneV1Schema),
+  sceneMaps: z149.array(SceneMapV1Schema),
+  sceneBackgrounds: z149.array(SceneBackgroundV1Schema),
+  assets: z149.array(AssetV1Schema)
 });
 
-// src/schemas/bypp.v9.schema.ts
+// src/schemas/bypp.v2.schema.ts
 import { z as z150 } from "zod/v3";
-var BeyondPaperV9Schema = z150.object({
+var BeyondPaperV2Schema = z150.object({
   // Format metadata
-  version: z150.literal(9),
+  version: z150.literal(2),
   format: z150.literal("bypp"),
   // Bundle metadata
   name: z150.string(),
   exportedAt: z150.string(),
   bundleVersion: z150.string(),
-  // Licensing & attribution
-  license: CcLicenseV3Schema,
-  licenseVersion: z150.literal("4.0"),
-  attribution: AttributionV3Schema,
-  parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z150.array(z150.string().url()).optional(),
-  // Content — every category defaults to `[]`. Producers may omit any
-  // unused category to cut file size; readers always see a concrete array.
-  dialects: z150.array(DialectV2Schema).default([]),
-  entities: z150.array(EntityV2Schema).default([]),
-  pages: z150.array(PageV1Schema).default([]),
-  chunks: z150.array(ChunkV2Schema).default([]),
-  datasets: z150.array(DatasetV2Schema).default([]),
-  variables: z150.array(VariableV7Schema).default([]),
-  widgets: z150.array(WidgetV7Schema).default([]),
-  sheets: z150.array(SheetV5Schema).default([]),
-  dataTables: z150.array(DataTableV3Schema).default([]),
-  randomTables: z150.array(RandomTableV7Schema).default([]),
-  tags: z150.array(TagV2Schema).default([]),
-  tagCategories: z150.array(TagCategoryV1Schema).default([]),
-  scenes: z150.array(SceneV2Schema).default([]),
-  sceneMaps: z150.array(SceneMapV2Schema).default([]),
-  sceneBackgrounds: z150.array(SceneBackgroundV2Schema).default([]),
-  assets: z150.array(AssetV2Schema).default([])
+  // Content
+  dialects: z150.array(DialectV1Schema),
+  entities: z150.array(EntityV1Schema),
+  pages: z150.array(PageV1Schema),
+  chunks: z150.array(ChunkV1Schema),
+  datasets: z150.array(DatasetV1Schema),
+  variables: z150.array(VariableV2Schema),
+  widgets: z150.array(WidgetV1Schema),
+  sheets: z150.array(SheetV2Schema),
+  dataTables: z150.array(DataTableV2Schema),
+  randomTables: z150.array(RandomTableV1Schema),
+  tags: z150.array(TagV1Schema),
+  tagCategories: z150.array(TagCategoryV1Schema),
+  scenes: z150.array(SceneV1Schema),
+  sceneMaps: z150.array(SceneMapV1Schema),
+  sceneBackgrounds: z150.array(SceneBackgroundV1Schema),
+  assets: z150.array(AssetV1Schema)
 });
 
-// src/schemas/bypp.v10.schema.ts
+// src/schemas/bypp.v5.schema.ts
 import { z as z151 } from "zod/v3";
-var BeyondPaperV10Schema = z151.object({
+var BeyondPaperV5Schema = z151.object({
   // Format metadata
-  version: z151.literal(10),
+  version: z151.literal(5),
   format: z151.literal("bypp"),
   // Bundle metadata
   name: z151.string(),
@@ -3663,28 +3588,28 @@ var BeyondPaperV10Schema = z151.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z151.array(DialectV2Schema).default([]),
-  entities: z151.array(EntityV3Schema).default([]),
+  entities: z151.array(EntityV2Schema).default([]),
   pages: z151.array(PageV1Schema).default([]),
   chunks: z151.array(ChunkV2Schema).default([]),
   datasets: z151.array(DatasetV2Schema).default([]),
-  variables: z151.array(VariableV7Schema).default([]),
-  widgets: z151.array(WidgetV7Schema).default([]),
-  sheets: z151.array(SheetV6Schema).default([]),
+  variables: z151.array(VariableV5Schema).default([]),
+  widgets: z151.array(WidgetV5Schema).default([]),
+  sheets: z151.array(SheetV3Schema).default([]),
   dataTables: z151.array(DataTableV3Schema).default([]),
-  randomTables: z151.array(RandomTableV7Schema).default([]),
+  randomTables: z151.array(RandomTableV2Schema).default([]),
   tags: z151.array(TagV2Schema).default([]),
   tagCategories: z151.array(TagCategoryV1Schema).default([]),
   scenes: z151.array(SceneV2Schema).default([]),
-  sceneMaps: z151.array(SceneMapV3Schema).default([]),
-  sceneBackgrounds: z151.array(SceneBackgroundV3Schema).default([]),
+  sceneMaps: z151.array(SceneMapV2Schema).default([]),
+  sceneBackgrounds: z151.array(SceneBackgroundV2Schema).default([]),
   assets: z151.array(AssetV2Schema).default([])
 });
 
-// src/schemas/bypp.v11.schema.ts
+// src/schemas/bypp.v6.schema.ts
 import { z as z152 } from "zod/v3";
-var BeyondPaperV11Schema = z152.object({
+var BeyondPaperV6Schema = z152.object({
   // Format metadata
-  version: z152.literal(11),
+  version: z152.literal(6),
   format: z152.literal("bypp"),
   // Bundle metadata
   name: z152.string(),
@@ -3699,28 +3624,28 @@ var BeyondPaperV11Schema = z152.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z152.array(DialectV2Schema).default([]),
-  entities: z152.array(EntityV3Schema).default([]),
+  entities: z152.array(EntityV2Schema).default([]),
   pages: z152.array(PageV1Schema).default([]),
-  chunks: z152.array(ChunkV11Schema).default([]),
+  chunks: z152.array(ChunkV2Schema).default([]),
   datasets: z152.array(DatasetV2Schema).default([]),
-  variables: z152.array(VariableV7Schema).default([]),
-  widgets: z152.array(WidgetV7Schema).default([]),
-  sheets: z152.array(SheetV6Schema).default([]),
+  variables: z152.array(VariableV6Schema).default([]),
+  widgets: z152.array(WidgetV5Schema).default([]),
+  sheets: z152.array(SheetV3Schema).default([]),
   dataTables: z152.array(DataTableV3Schema).default([]),
-  randomTables: z152.array(RandomTableV7Schema).default([]),
+  randomTables: z152.array(RandomTableV2Schema).default([]),
   tags: z152.array(TagV2Schema).default([]),
   tagCategories: z152.array(TagCategoryV1Schema).default([]),
   scenes: z152.array(SceneV2Schema).default([]),
-  sceneMaps: z152.array(SceneMapV3Schema).default([]),
-  sceneBackgrounds: z152.array(SceneBackgroundV3Schema).default([]),
+  sceneMaps: z152.array(SceneMapV2Schema).default([]),
+  sceneBackgrounds: z152.array(SceneBackgroundV2Schema).default([]),
   assets: z152.array(AssetV2Schema).default([])
 });
 
-// src/schemas/bypp.v12.schema.ts
+// src/schemas/bypp.v7.schema.ts
 import { z as z153 } from "zod/v3";
-var BeyondPaperV12Schema = z153.object({
+var BeyondPaperV7Schema = z153.object({
   // Format metadata
-  version: z153.literal(12),
+  version: z153.literal(7),
   format: z153.literal("bypp"),
   // Bundle metadata
   name: z153.string(),
@@ -3735,28 +3660,28 @@ var BeyondPaperV12Schema = z153.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z153.array(DialectV2Schema).default([]),
-  entities: z153.array(EntityV3Schema).default([]),
+  entities: z153.array(EntityV2Schema).default([]),
   pages: z153.array(PageV1Schema).default([]),
-  chunks: z153.array(ChunkV11Schema).default([]),
+  chunks: z153.array(ChunkV2Schema).default([]),
   datasets: z153.array(DatasetV2Schema).default([]),
-  variables: z153.array(VariableV7Schema).default([]),
-  widgets: z153.array(WidgetV8Schema).default([]),
-  sheets: z153.array(SheetV6Schema).default([]),
+  variables: z153.array(VariableV6Schema).default([]),
+  widgets: z153.array(WidgetV5Schema).default([]),
+  sheets: z153.array(SheetV3Schema).default([]),
   dataTables: z153.array(DataTableV3Schema).default([]),
   randomTables: z153.array(RandomTableV7Schema).default([]),
   tags: z153.array(TagV2Schema).default([]),
   tagCategories: z153.array(TagCategoryV1Schema).default([]),
   scenes: z153.array(SceneV2Schema).default([]),
-  sceneMaps: z153.array(SceneMapV3Schema).default([]),
-  sceneBackgrounds: z153.array(SceneBackgroundV3Schema).default([]),
+  sceneMaps: z153.array(SceneMapV2Schema).default([]),
+  sceneBackgrounds: z153.array(SceneBackgroundV2Schema).default([]),
   assets: z153.array(AssetV2Schema).default([])
 });
 
-// src/schemas/bypp.v13.schema.ts
+// src/schemas/bypp.v8.schema.ts
 import { z as z154 } from "zod/v3";
-var BeyondPaperV13Schema = z154.object({
+var BeyondPaperV8Schema = z154.object({
   // Format metadata
-  version: z154.literal(13),
+  version: z154.literal(8),
   format: z154.literal("bypp"),
   // Bundle metadata
   name: z154.string(),
@@ -3771,41 +3696,33 @@ var BeyondPaperV13Schema = z154.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z154.array(DialectV2Schema).default([]),
-  entities: z154.array(EntityV4Schema).default([]),
+  entities: z154.array(EntityV2Schema).default([]),
   pages: z154.array(PageV1Schema).default([]),
-  chunks: z154.array(ChunkV11Schema).default([]),
+  chunks: z154.array(ChunkV2Schema).default([]),
   datasets: z154.array(DatasetV2Schema).default([]),
-  variables: z154.array(VariableV7Schema).default([]),
-  widgets: z154.array(WidgetV9Schema).default([]),
-  sheets: z154.array(SheetV7Schema).default([]),
+  variables: z154.array(VariableV6Schema).default([]),
+  widgets: z154.array(WidgetV6Schema).default([]),
+  sheets: z154.array(SheetV4Schema).default([]),
   dataTables: z154.array(DataTableV3Schema).default([]),
   randomTables: z154.array(RandomTableV7Schema).default([]),
   tags: z154.array(TagV2Schema).default([]),
   tagCategories: z154.array(TagCategoryV1Schema).default([]),
   scenes: z154.array(SceneV2Schema).default([]),
-  sceneMaps: z154.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z154.array(SceneBackgroundV4Schema).default([]),
-  assets: z154.array(AssetV3Schema).default([])
+  sceneMaps: z154.array(SceneMapV2Schema).default([]),
+  sceneBackgrounds: z154.array(SceneBackgroundV2Schema).default([]),
+  assets: z154.array(AssetV2Schema).default([])
 });
 
-// src/schemas/bypp.v14.schema.ts
+// src/schemas/bypp.v9.schema.ts
 import { z as z155 } from "zod/v3";
-
-// src/models/bundle-image.v14.schema.ts
-var BundleImageV14Schema = WithImagesUrlsV3Schema.merge(WithCreditV1Schema);
-
-// src/schemas/bypp.v14.schema.ts
-var BeyondPaperV14Schema = z155.object({
+var BeyondPaperV9Schema = z155.object({
   // Format metadata
-  version: z155.literal(14),
+  version: z155.literal(9),
   format: z155.literal("bypp"),
   // Bundle metadata
   name: z155.string(),
   exportedAt: z155.string(),
   bundleVersion: z155.string(),
-  // The bundle's cover. Optional: a bundle with no cover simply omits it,
-  // and so does every document produced before v14.
-  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z155.literal("4.0"),
@@ -3815,36 +3732,33 @@ var BeyondPaperV14Schema = z155.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z155.array(DialectV2Schema).default([]),
-  entities: z155.array(EntityV4Schema).default([]),
+  entities: z155.array(EntityV2Schema).default([]),
   pages: z155.array(PageV1Schema).default([]),
-  chunks: z155.array(ChunkV11Schema).default([]),
+  chunks: z155.array(ChunkV2Schema).default([]),
   datasets: z155.array(DatasetV2Schema).default([]),
   variables: z155.array(VariableV7Schema).default([]),
-  widgets: z155.array(WidgetV9Schema).default([]),
-  sheets: z155.array(SheetV7Schema).default([]),
+  widgets: z155.array(WidgetV7Schema).default([]),
+  sheets: z155.array(SheetV5Schema).default([]),
   dataTables: z155.array(DataTableV3Schema).default([]),
   randomTables: z155.array(RandomTableV7Schema).default([]),
   tags: z155.array(TagV2Schema).default([]),
   tagCategories: z155.array(TagCategoryV1Schema).default([]),
   scenes: z155.array(SceneV2Schema).default([]),
-  sceneMaps: z155.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z155.array(SceneBackgroundV4Schema).default([]),
-  assets: z155.array(AssetV3Schema).default([])
+  sceneMaps: z155.array(SceneMapV2Schema).default([]),
+  sceneBackgrounds: z155.array(SceneBackgroundV2Schema).default([]),
+  assets: z155.array(AssetV2Schema).default([])
 });
 
-// src/schemas/bypp.v15.schema.ts
+// src/schemas/bypp.v10.schema.ts
 import { z as z156 } from "zod/v3";
-var BeyondPaperV15Schema = z156.object({
+var BeyondPaperV10Schema = z156.object({
   // Format metadata
-  version: z156.literal(15),
+  version: z156.literal(10),
   format: z156.literal("bypp"),
   // Bundle metadata
   name: z156.string(),
   exportedAt: z156.string(),
   bundleVersion: z156.string(),
-  // The bundle's cover. Optional: a bundle with no cover simply omits it,
-  // and so does every document produced before v14.
-  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z156.literal("4.0"),
@@ -3853,37 +3767,34 @@ var BeyondPaperV15Schema = z156.object({
   creatorLinks: z156.array(z156.string().url()).optional(),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
-  dialects: z156.array(DialectV3Schema).default([]),
-  entities: z156.array(EntityV4Schema).default([]),
+  dialects: z156.array(DialectV2Schema).default([]),
+  entities: z156.array(EntityV3Schema).default([]),
   pages: z156.array(PageV1Schema).default([]),
-  chunks: z156.array(ChunkV11Schema).default([]),
+  chunks: z156.array(ChunkV2Schema).default([]),
   datasets: z156.array(DatasetV2Schema).default([]),
   variables: z156.array(VariableV7Schema).default([]),
-  widgets: z156.array(WidgetV9Schema).default([]),
-  sheets: z156.array(SheetV7Schema).default([]),
+  widgets: z156.array(WidgetV7Schema).default([]),
+  sheets: z156.array(SheetV6Schema).default([]),
   dataTables: z156.array(DataTableV3Schema).default([]),
   randomTables: z156.array(RandomTableV7Schema).default([]),
   tags: z156.array(TagV2Schema).default([]),
   tagCategories: z156.array(TagCategoryV1Schema).default([]),
   scenes: z156.array(SceneV2Schema).default([]),
-  sceneMaps: z156.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z156.array(SceneBackgroundV4Schema).default([]),
-  assets: z156.array(AssetV3Schema).default([])
+  sceneMaps: z156.array(SceneMapV3Schema).default([]),
+  sceneBackgrounds: z156.array(SceneBackgroundV3Schema).default([]),
+  assets: z156.array(AssetV2Schema).default([])
 });
 
-// src/schemas/bypp.v16.schema.ts
+// src/schemas/bypp.v11.schema.ts
 import { z as z157 } from "zod/v3";
-var BeyondPaperV16Schema = z157.object({
+var BeyondPaperV11Schema = z157.object({
   // Format metadata
-  version: z157.literal(16),
+  version: z157.literal(11),
   format: z157.literal("bypp"),
   // Bundle metadata
   name: z157.string(),
   exportedAt: z157.string(),
   bundleVersion: z157.string(),
-  // The bundle's cover. Optional: a bundle with no cover simply omits it,
-  // and so does every document produced before v14.
-  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z157.literal("4.0"),
@@ -3892,37 +3803,34 @@ var BeyondPaperV16Schema = z157.object({
   creatorLinks: z157.array(z157.string().url()).optional(),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
-  dialects: z157.array(DialectV3Schema).default([]),
-  entities: z157.array(EntityV4Schema).default([]),
+  dialects: z157.array(DialectV2Schema).default([]),
+  entities: z157.array(EntityV3Schema).default([]),
   pages: z157.array(PageV1Schema).default([]),
   chunks: z157.array(ChunkV11Schema).default([]),
   datasets: z157.array(DatasetV2Schema).default([]),
-  variables: z157.array(VariableV8Schema).default([]),
-  widgets: z157.array(WidgetV9Schema).default([]),
-  sheets: z157.array(SheetV7Schema).default([]),
+  variables: z157.array(VariableV7Schema).default([]),
+  widgets: z157.array(WidgetV7Schema).default([]),
+  sheets: z157.array(SheetV6Schema).default([]),
   dataTables: z157.array(DataTableV3Schema).default([]),
   randomTables: z157.array(RandomTableV7Schema).default([]),
   tags: z157.array(TagV2Schema).default([]),
   tagCategories: z157.array(TagCategoryV1Schema).default([]),
   scenes: z157.array(SceneV2Schema).default([]),
-  sceneMaps: z157.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z157.array(SceneBackgroundV4Schema).default([]),
-  assets: z157.array(AssetV3Schema).default([])
+  sceneMaps: z157.array(SceneMapV3Schema).default([]),
+  sceneBackgrounds: z157.array(SceneBackgroundV3Schema).default([]),
+  assets: z157.array(AssetV2Schema).default([])
 });
 
-// src/schemas/bypp.v17.schema.ts
+// src/schemas/bypp.v12.schema.ts
 import { z as z158 } from "zod/v3";
-var BeyondPaperV17Schema = z158.object({
+var BeyondPaperV12Schema = z158.object({
   // Format metadata
-  version: z158.literal(17),
+  version: z158.literal(12),
   format: z158.literal("bypp"),
   // Bundle metadata
   name: z158.string(),
   exportedAt: z158.string(),
   bundleVersion: z158.string(),
-  // The bundle's cover. Optional: a bundle with no cover simply omits it,
-  // and so does every document produced before v14.
-  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z158.literal("4.0"),
@@ -3931,90 +3839,109 @@ var BeyondPaperV17Schema = z158.object({
   creatorLinks: z158.array(z158.string().url()).optional(),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
-  dialects: z158.array(DialectV3Schema).default([]),
-  entities: z158.array(EntityV4Schema).default([]),
+  dialects: z158.array(DialectV2Schema).default([]),
+  entities: z158.array(EntityV3Schema).default([]),
   pages: z158.array(PageV1Schema).default([]),
   chunks: z158.array(ChunkV11Schema).default([]),
   datasets: z158.array(DatasetV2Schema).default([]),
-  variables: z158.array(VariableV8Schema).default([]),
-  widgets: z158.array(WidgetV9Schema).default([]),
-  sheets: z158.array(SheetV7Schema).default([]),
+  variables: z158.array(VariableV7Schema).default([]),
+  widgets: z158.array(WidgetV8Schema).default([]),
+  sheets: z158.array(SheetV6Schema).default([]),
   dataTables: z158.array(DataTableV3Schema).default([]),
   randomTables: z158.array(RandomTableV7Schema).default([]),
-  tags: z158.array(TagV3Schema).default([]),
-  tagCategories: z158.array(TagCategoryV2Schema).default([]),
+  tags: z158.array(TagV2Schema).default([]),
+  tagCategories: z158.array(TagCategoryV1Schema).default([]),
   scenes: z158.array(SceneV2Schema).default([]),
-  sceneMaps: z158.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z158.array(SceneBackgroundV4Schema).default([]),
-  assets: z158.array(AssetV3Schema).default([])
+  sceneMaps: z158.array(SceneMapV3Schema).default([]),
+  sceneBackgrounds: z158.array(SceneBackgroundV3Schema).default([]),
+  assets: z158.array(AssetV2Schema).default([])
 });
 
-// src/schemas/bypp.v18.schema.ts
+// src/schemas/bypp.v13.schema.ts
 import { z as z159 } from "zod/v3";
-var BeyondPaperV18Schema = z159.object({
+var BeyondPaperV13Schema = z159.object({
   // Format metadata
-  version: z159.literal(18),
+  version: z159.literal(13),
   format: z159.literal("bypp"),
   // Bundle metadata
   name: z159.string(),
   exportedAt: z159.string(),
   bundleVersion: z159.string(),
-  // The bundle's cover. Optional: a bundle with no cover simply omits it,
-  // and so does every document produced before v14.
-  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z159.literal("4.0"),
   attribution: AttributionV3Schema,
   parentAttribution: ParentAttributionV4Schema.optional(),
   creatorLinks: z159.array(z159.string().url()).optional(),
-  // What the document reads but does not carry — items another bundle, linked
-  // alongside, is expected to provide. Empty for a self-contained document.
-  requires: z159.array(RequirementV1Schema).default([]),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
-  dialects: z159.array(DialectV3Schema).default([]),
+  dialects: z159.array(DialectV2Schema).default([]),
   entities: z159.array(EntityV4Schema).default([]),
   pages: z159.array(PageV1Schema).default([]),
   chunks: z159.array(ChunkV11Schema).default([]),
   datasets: z159.array(DatasetV2Schema).default([]),
-  variables: z159.array(VariableV8Schema).default([]),
+  variables: z159.array(VariableV7Schema).default([]),
   widgets: z159.array(WidgetV9Schema).default([]),
   sheets: z159.array(SheetV7Schema).default([]),
   dataTables: z159.array(DataTableV3Schema).default([]),
   randomTables: z159.array(RandomTableV7Schema).default([]),
-  tags: z159.array(TagV3Schema).default([]),
-  tagCategories: z159.array(TagCategoryV2Schema).default([]),
+  tags: z159.array(TagV2Schema).default([]),
+  tagCategories: z159.array(TagCategoryV1Schema).default([]),
   scenes: z159.array(SceneV2Schema).default([]),
   sceneMaps: z159.array(SceneMapV4Schema).default([]),
   sceneBackgrounds: z159.array(SceneBackgroundV4Schema).default([]),
   assets: z159.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v19.schema.ts
-import { z as z161 } from "zod/v3";
-
-// src/models/widget.v10.schema.ts
+// src/schemas/bypp.v14.schema.ts
 import { z as z160 } from "zod/v3";
-var WidgetEntityGridV10Schema = WidgetBaseV1Schema.extend({
-  type: z160.literal("entityGrid"),
-  gapX: z160.number().optional(),
-  gapY: z160.number().optional(),
-  listOptionStyle: z160.string().optional(),
-  formatSlug: EntityImageFormatV5Schema.optional(),
-  objectFit: EntityImageObjectFitV5Schema.optional(),
-  imageWidth: z160.number().optional(),
-  imageHeight: z160.number().optional()
-}).merge(WithStyleV3Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema);
-var WidgetV10Schema = z160.discriminatedUnion("type", [
-  ...WidgetV9Schema.options,
-  WidgetEntityGridV10Schema
-]);
 
-// src/schemas/bypp.v19.schema.ts
-var BeyondPaperV19Schema = z161.object({
+// src/models/bundle-image.v14.schema.ts
+var BundleImageV14Schema = WithImagesUrlsV3Schema.merge(WithCreditV1Schema);
+
+// src/schemas/bypp.v14.schema.ts
+var BeyondPaperV14Schema = z160.object({
   // Format metadata
-  version: z161.literal(19),
+  version: z160.literal(14),
+  format: z160.literal("bypp"),
+  // Bundle metadata
+  name: z160.string(),
+  exportedAt: z160.string(),
+  bundleVersion: z160.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV14Schema.optional(),
+  // Licensing & attribution
+  license: CcLicenseV3Schema,
+  licenseVersion: z160.literal("4.0"),
+  attribution: AttributionV3Schema,
+  parentAttribution: ParentAttributionV4Schema.optional(),
+  creatorLinks: z160.array(z160.string().url()).optional(),
+  // Content — every category defaults to `[]`. Producers may omit any
+  // unused category to cut file size; readers always see a concrete array.
+  dialects: z160.array(DialectV2Schema).default([]),
+  entities: z160.array(EntityV4Schema).default([]),
+  pages: z160.array(PageV1Schema).default([]),
+  chunks: z160.array(ChunkV11Schema).default([]),
+  datasets: z160.array(DatasetV2Schema).default([]),
+  variables: z160.array(VariableV7Schema).default([]),
+  widgets: z160.array(WidgetV9Schema).default([]),
+  sheets: z160.array(SheetV7Schema).default([]),
+  dataTables: z160.array(DataTableV3Schema).default([]),
+  randomTables: z160.array(RandomTableV7Schema).default([]),
+  tags: z160.array(TagV2Schema).default([]),
+  tagCategories: z160.array(TagCategoryV1Schema).default([]),
+  scenes: z160.array(SceneV2Schema).default([]),
+  sceneMaps: z160.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z160.array(SceneBackgroundV4Schema).default([]),
+  assets: z160.array(AssetV3Schema).default([])
+});
+
+// src/schemas/bypp.v15.schema.ts
+import { z as z161 } from "zod/v3";
+var BeyondPaperV15Schema = z161.object({
+  // Format metadata
+  version: z161.literal(15),
   format: z161.literal("bypp"),
   // Bundle metadata
   name: z161.string(),
@@ -4029,9 +3956,6 @@ var BeyondPaperV19Schema = z161.object({
   attribution: AttributionV3Schema,
   parentAttribution: ParentAttributionV4Schema.optional(),
   creatorLinks: z161.array(z161.string().url()).optional(),
-  // What the document reads but does not carry — items another bundle, linked
-  // alongside, is expected to provide. Empty for a self-contained document.
-  requires: z161.array(RequirementV1Schema).default([]),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z161.array(DialectV3Schema).default([]),
@@ -4039,85 +3963,102 @@ var BeyondPaperV19Schema = z161.object({
   pages: z161.array(PageV1Schema).default([]),
   chunks: z161.array(ChunkV11Schema).default([]),
   datasets: z161.array(DatasetV2Schema).default([]),
-  variables: z161.array(VariableV9Schema).default([]),
-  widgets: z161.array(WidgetV10Schema).default([]),
+  variables: z161.array(VariableV7Schema).default([]),
+  widgets: z161.array(WidgetV9Schema).default([]),
   sheets: z161.array(SheetV7Schema).default([]),
   dataTables: z161.array(DataTableV3Schema).default([]),
   randomTables: z161.array(RandomTableV7Schema).default([]),
-  tags: z161.array(TagV3Schema).default([]),
-  tagCategories: z161.array(TagCategoryV2Schema).default([]),
+  tags: z161.array(TagV2Schema).default([]),
+  tagCategories: z161.array(TagCategoryV1Schema).default([]),
   scenes: z161.array(SceneV2Schema).default([]),
   sceneMaps: z161.array(SceneMapV4Schema).default([]),
   sceneBackgrounds: z161.array(SceneBackgroundV4Schema).default([]),
   assets: z161.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v20.schema.ts
-import { z as z164 } from "zod/v3";
-
-// src/models/entity.v5.schema.ts
-import { z as z163 } from "zod/v3";
-
-// src/models/entity-action.v1.schema.ts
+// src/schemas/bypp.v16.schema.ts
 import { z as z162 } from "zod/v3";
-var EntityActionV1Schema = z162.object({
-  uid: EntityActionUidSchema,
-  label: TranslatableTextV2Schema,
-  visual: ActionVisualV1Schema.optional(),
-  hue: z162.number().nullable().optional(),
-  type: z162.literal("roll"),
-  diceFormula: z162.string().optional()
-});
-
-// src/models/entity.v5.schema.ts
-var EntityBaseV5Schema = EntityBaseV4Schema.extend({
-  actions: z163.array(EntityActionV1Schema).default([])
-});
-var CharacterEntityV5Schema = EntityBaseV5Schema.extend({
-  type: z163.literal("character")
-});
-var CreatureEntityV5Schema = EntityBaseV5Schema.extend({
-  type: z163.literal("creature")
-});
-var GroupEntityV5Schema = EntityBaseV5Schema.extend({
-  type: z163.literal("group"),
-  ranks: z163.array(GroupRankV1Schema).default([]),
-  charactersUids: z163.array(EntityUidSchema).default([])
-});
-var PlaceEntityV5Schema = EntityBaseV5Schema.merge(
-  WithScenesV2Schema
-).extend({ type: z163.literal("place") });
-var ItemEntityV5Schema = EntityBaseV5Schema.extend({
-  type: z163.literal("item")
-});
-var NoteEntityV5Schema = EntityBaseV5Schema.extend({
-  type: z163.literal("note")
-});
-var AbilityEntityV5Schema = EntityBaseV5Schema.extend({
-  type: z163.literal("ability")
-});
-var StoryEntityV5Schema = EntityBaseV5Schema.extend({
-  type: z163.literal("story")
-});
-var EventEntityV5Schema = EntityBaseV5Schema.extend({
-  type: z163.literal("event")
-});
-var EntityV5Schema = z163.discriminatedUnion("type", [
-  CharacterEntityV5Schema,
-  CreatureEntityV5Schema,
-  GroupEntityV5Schema,
-  PlaceEntityV5Schema,
-  ItemEntityV5Schema,
-  NoteEntityV5Schema,
-  AbilityEntityV5Schema,
-  StoryEntityV5Schema,
-  EventEntityV5Schema
-]);
-
-// src/schemas/bypp.v20.schema.ts
-var BeyondPaperV20Schema = z164.object({
+var BeyondPaperV16Schema = z162.object({
   // Format metadata
-  version: z164.literal(20),
+  version: z162.literal(16),
+  format: z162.literal("bypp"),
+  // Bundle metadata
+  name: z162.string(),
+  exportedAt: z162.string(),
+  bundleVersion: z162.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV14Schema.optional(),
+  // Licensing & attribution
+  license: CcLicenseV3Schema,
+  licenseVersion: z162.literal("4.0"),
+  attribution: AttributionV3Schema,
+  parentAttribution: ParentAttributionV4Schema.optional(),
+  creatorLinks: z162.array(z162.string().url()).optional(),
+  // Content — every category defaults to `[]`. Producers may omit any
+  // unused category to cut file size; readers always see a concrete array.
+  dialects: z162.array(DialectV3Schema).default([]),
+  entities: z162.array(EntityV4Schema).default([]),
+  pages: z162.array(PageV1Schema).default([]),
+  chunks: z162.array(ChunkV11Schema).default([]),
+  datasets: z162.array(DatasetV2Schema).default([]),
+  variables: z162.array(VariableV8Schema).default([]),
+  widgets: z162.array(WidgetV9Schema).default([]),
+  sheets: z162.array(SheetV7Schema).default([]),
+  dataTables: z162.array(DataTableV3Schema).default([]),
+  randomTables: z162.array(RandomTableV7Schema).default([]),
+  tags: z162.array(TagV2Schema).default([]),
+  tagCategories: z162.array(TagCategoryV1Schema).default([]),
+  scenes: z162.array(SceneV2Schema).default([]),
+  sceneMaps: z162.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z162.array(SceneBackgroundV4Schema).default([]),
+  assets: z162.array(AssetV3Schema).default([])
+});
+
+// src/schemas/bypp.v17.schema.ts
+import { z as z163 } from "zod/v3";
+var BeyondPaperV17Schema = z163.object({
+  // Format metadata
+  version: z163.literal(17),
+  format: z163.literal("bypp"),
+  // Bundle metadata
+  name: z163.string(),
+  exportedAt: z163.string(),
+  bundleVersion: z163.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV14Schema.optional(),
+  // Licensing & attribution
+  license: CcLicenseV3Schema,
+  licenseVersion: z163.literal("4.0"),
+  attribution: AttributionV3Schema,
+  parentAttribution: ParentAttributionV4Schema.optional(),
+  creatorLinks: z163.array(z163.string().url()).optional(),
+  // Content — every category defaults to `[]`. Producers may omit any
+  // unused category to cut file size; readers always see a concrete array.
+  dialects: z163.array(DialectV3Schema).default([]),
+  entities: z163.array(EntityV4Schema).default([]),
+  pages: z163.array(PageV1Schema).default([]),
+  chunks: z163.array(ChunkV11Schema).default([]),
+  datasets: z163.array(DatasetV2Schema).default([]),
+  variables: z163.array(VariableV8Schema).default([]),
+  widgets: z163.array(WidgetV9Schema).default([]),
+  sheets: z163.array(SheetV7Schema).default([]),
+  dataTables: z163.array(DataTableV3Schema).default([]),
+  randomTables: z163.array(RandomTableV7Schema).default([]),
+  tags: z163.array(TagV3Schema).default([]),
+  tagCategories: z163.array(TagCategoryV2Schema).default([]),
+  scenes: z163.array(SceneV2Schema).default([]),
+  sceneMaps: z163.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z163.array(SceneBackgroundV4Schema).default([]),
+  assets: z163.array(AssetV3Schema).default([])
+});
+
+// src/schemas/bypp.v18.schema.ts
+import { z as z164 } from "zod/v3";
+var BeyondPaperV18Schema = z164.object({
+  // Format metadata
+  version: z164.literal(18),
   format: z164.literal("bypp"),
   // Bundle metadata
   name: z164.string(),
@@ -4138,12 +4079,12 @@ var BeyondPaperV20Schema = z164.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z164.array(DialectV3Schema).default([]),
-  entities: z164.array(EntityV5Schema).default([]),
+  entities: z164.array(EntityV4Schema).default([]),
   pages: z164.array(PageV1Schema).default([]),
   chunks: z164.array(ChunkV11Schema).default([]),
   datasets: z164.array(DatasetV2Schema).default([]),
-  variables: z164.array(VariableV9Schema).default([]),
-  widgets: z164.array(WidgetV10Schema).default([]),
+  variables: z164.array(VariableV8Schema).default([]),
+  widgets: z164.array(WidgetV9Schema).default([]),
   sheets: z164.array(SheetV7Schema).default([]),
   dataTables: z164.array(DataTableV3Schema).default([]),
   randomTables: z164.array(RandomTableV7Schema).default([]),
@@ -4155,133 +4096,133 @@ var BeyondPaperV20Schema = z164.object({
   assets: z164.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v21.schema.ts
-import { z as z165 } from "zod/v3";
-var BeyondPaperV21Schema = z165.object({
-  // Format metadata
-  version: z165.literal(21),
-  format: z165.literal("bypp"),
-  // Bundle metadata
-  name: z165.string(),
-  exportedAt: z165.string(),
-  bundleVersion: z165.string(),
-  // The bundle's cover. Optional: a bundle with no cover simply omits it,
-  // and so does every document produced before v14.
-  image: BundleImageV14Schema.optional(),
-  // Licensing & attribution
-  license: CcLicenseV3Schema,
-  licenseVersion: z165.literal("4.0"),
-  attribution: AttributionV3Schema,
-  parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z165.array(z165.string().url()).optional(),
-  // What the document reads but does not carry — items another bundle, linked
-  // alongside, is expected to provide. Empty for a self-contained document.
-  requires: z165.array(RequirementV1Schema).default([]),
-  // Content — every category defaults to `[]`. Producers may omit any
-  // unused category to cut file size; readers always see a concrete array.
-  dialects: z165.array(DialectV3Schema).default([]),
-  entities: z165.array(EntityV5Schema).default([]),
-  pages: z165.array(PageV1Schema).default([]),
-  chunks: z165.array(ChunkV12Schema).default([]),
-  datasets: z165.array(DatasetV2Schema).default([]),
-  variables: z165.array(VariableV9Schema).default([]),
-  widgets: z165.array(WidgetV10Schema).default([]),
-  sheets: z165.array(SheetV7Schema).default([]),
-  dataTables: z165.array(DataTableV3Schema).default([]),
-  randomTables: z165.array(RandomTableV7Schema).default([]),
-  tags: z165.array(TagV3Schema).default([]),
-  tagCategories: z165.array(TagCategoryV2Schema).default([]),
-  scenes: z165.array(SceneV2Schema).default([]),
-  sceneMaps: z165.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z165.array(SceneBackgroundV4Schema).default([]),
-  assets: z165.array(AssetV3Schema).default([])
-});
-
-// src/schemas/bypp.v22.schema.ts
-import { z as z167 } from "zod/v3";
-
-// src/models/widget.v11.schema.ts
+// src/schemas/bypp.v19.schema.ts
 import { z as z166 } from "zod/v3";
-var WidgetV11Schema = z166.discriminatedUnion("type", [
-  WidgetEmptyV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetBigNumberV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetPlainTextV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetToggleV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetBulletListV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetInlineListV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetPipsV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetBarV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetEntityImageV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetWheelV7Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetActionRollV9Schema.merge(WithStyleV4Schema),
-  WidgetEntityGridV10Schema.merge(WithStyleV4Schema)
+
+// src/models/widget.v10.schema.ts
+import { z as z165 } from "zod/v3";
+var WidgetEntityGridV10Schema = WidgetBaseV1Schema.extend({
+  type: z165.literal("entityGrid"),
+  gapX: z165.number().optional(),
+  gapY: z165.number().optional(),
+  listOptionStyle: z165.string().optional(),
+  formatSlug: EntityImageFormatV5Schema.optional(),
+  objectFit: EntityImageObjectFitV5Schema.optional(),
+  imageWidth: z165.number().optional(),
+  imageHeight: z165.number().optional()
+}).merge(WithStyleV3Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema);
+var WidgetV10Schema = z165.discriminatedUnion("type", [
+  ...WidgetV9Schema.options,
+  WidgetEntityGridV10Schema
 ]);
 
-// src/schemas/bypp.v22.schema.ts
-var BeyondPaperV22Schema = z167.object({
+// src/schemas/bypp.v19.schema.ts
+var BeyondPaperV19Schema = z166.object({
   // Format metadata
-  version: z167.literal(22),
-  format: z167.literal("bypp"),
+  version: z166.literal(19),
+  format: z166.literal("bypp"),
   // Bundle metadata
-  name: z167.string(),
-  exportedAt: z167.string(),
-  bundleVersion: z167.string(),
+  name: z166.string(),
+  exportedAt: z166.string(),
+  bundleVersion: z166.string(),
   // The bundle's cover. Optional: a bundle with no cover simply omits it,
   // and so does every document produced before v14.
   image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
-  licenseVersion: z167.literal("4.0"),
+  licenseVersion: z166.literal("4.0"),
   attribution: AttributionV3Schema,
   parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z167.array(z167.string().url()).optional(),
+  creatorLinks: z166.array(z166.string().url()).optional(),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
-  requires: z167.array(RequirementV1Schema).default([]),
+  requires: z166.array(RequirementV1Schema).default([]),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
-  dialects: z167.array(DialectV3Schema).default([]),
-  entities: z167.array(EntityV5Schema).default([]),
-  pages: z167.array(PageV1Schema).default([]),
-  chunks: z167.array(ChunkV12Schema).default([]),
-  datasets: z167.array(DatasetV2Schema).default([]),
-  variables: z167.array(VariableV9Schema).default([]),
-  widgets: z167.array(WidgetV11Schema).default([]),
-  sheets: z167.array(SheetV7Schema).default([]),
-  dataTables: z167.array(DataTableV3Schema).default([]),
-  randomTables: z167.array(RandomTableV7Schema).default([]),
-  tags: z167.array(TagV3Schema).default([]),
-  tagCategories: z167.array(TagCategoryV2Schema).default([]),
-  scenes: z167.array(SceneV2Schema).default([]),
-  sceneMaps: z167.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z167.array(SceneBackgroundV4Schema).default([]),
-  assets: z167.array(AssetV3Schema).default([])
+  dialects: z166.array(DialectV3Schema).default([]),
+  entities: z166.array(EntityV4Schema).default([]),
+  pages: z166.array(PageV1Schema).default([]),
+  chunks: z166.array(ChunkV11Schema).default([]),
+  datasets: z166.array(DatasetV2Schema).default([]),
+  variables: z166.array(VariableV9Schema).default([]),
+  widgets: z166.array(WidgetV10Schema).default([]),
+  sheets: z166.array(SheetV7Schema).default([]),
+  dataTables: z166.array(DataTableV3Schema).default([]),
+  randomTables: z166.array(RandomTableV7Schema).default([]),
+  tags: z166.array(TagV3Schema).default([]),
+  tagCategories: z166.array(TagCategoryV2Schema).default([]),
+  scenes: z166.array(SceneV2Schema).default([]),
+  sceneMaps: z166.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z166.array(SceneBackgroundV4Schema).default([]),
+  assets: z166.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v23.schema.ts
+// src/schemas/bypp.v20.schema.ts
 import { z as z169 } from "zod/v3";
 
-// src/models/widget.v12.schema.ts
+// src/models/entity.v5.schema.ts
 import { z as z168 } from "zod/v3";
-var WidgetV12Schema = z168.discriminatedUnion("type", [
-  WidgetEmptyV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetBigNumberV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetPlainTextV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetToggleV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetBulletListV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetInlineListV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetPipsV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetBarV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetEntityImageV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetWheelV7Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetActionRollV9Schema.merge(WithStyleV5Schema),
-  WidgetEntityGridV10Schema.merge(WithStyleV5Schema)
+
+// src/models/entity-action.v1.schema.ts
+import { z as z167 } from "zod/v3";
+var EntityActionV1Schema = z167.object({
+  uid: EntityActionUidSchema,
+  label: TranslatableTextV2Schema,
+  visual: ActionVisualV1Schema.optional(),
+  hue: z167.number().nullable().optional(),
+  type: z167.literal("roll"),
+  diceFormula: z167.string().optional()
+});
+
+// src/models/entity.v5.schema.ts
+var EntityBaseV5Schema = EntityBaseV4Schema.extend({
+  actions: z168.array(EntityActionV1Schema).default([])
+});
+var CharacterEntityV5Schema = EntityBaseV5Schema.extend({
+  type: z168.literal("character")
+});
+var CreatureEntityV5Schema = EntityBaseV5Schema.extend({
+  type: z168.literal("creature")
+});
+var GroupEntityV5Schema = EntityBaseV5Schema.extend({
+  type: z168.literal("group"),
+  ranks: z168.array(GroupRankV1Schema).default([]),
+  charactersUids: z168.array(EntityUidSchema).default([])
+});
+var PlaceEntityV5Schema = EntityBaseV5Schema.merge(
+  WithScenesV2Schema
+).extend({ type: z168.literal("place") });
+var ItemEntityV5Schema = EntityBaseV5Schema.extend({
+  type: z168.literal("item")
+});
+var NoteEntityV5Schema = EntityBaseV5Schema.extend({
+  type: z168.literal("note")
+});
+var AbilityEntityV5Schema = EntityBaseV5Schema.extend({
+  type: z168.literal("ability")
+});
+var StoryEntityV5Schema = EntityBaseV5Schema.extend({
+  type: z168.literal("story")
+});
+var EventEntityV5Schema = EntityBaseV5Schema.extend({
+  type: z168.literal("event")
+});
+var EntityV5Schema = z168.discriminatedUnion("type", [
+  CharacterEntityV5Schema,
+  CreatureEntityV5Schema,
+  GroupEntityV5Schema,
+  PlaceEntityV5Schema,
+  ItemEntityV5Schema,
+  NoteEntityV5Schema,
+  AbilityEntityV5Schema,
+  StoryEntityV5Schema,
+  EventEntityV5Schema
 ]);
 
-// src/schemas/bypp.v23.schema.ts
-var BeyondPaperV23Schema = z169.object({
+// src/schemas/bypp.v20.schema.ts
+var BeyondPaperV20Schema = z169.object({
   // Format metadata
-  version: z169.literal(23),
+  version: z169.literal(20),
   format: z169.literal("bypp"),
   // Bundle metadata
   name: z169.string(),
@@ -4304,10 +4245,10 @@ var BeyondPaperV23Schema = z169.object({
   dialects: z169.array(DialectV3Schema).default([]),
   entities: z169.array(EntityV5Schema).default([]),
   pages: z169.array(PageV1Schema).default([]),
-  chunks: z169.array(ChunkV12Schema).default([]),
+  chunks: z169.array(ChunkV11Schema).default([]),
   datasets: z169.array(DatasetV2Schema).default([]),
   variables: z169.array(VariableV9Schema).default([]),
-  widgets: z169.array(WidgetV12Schema).default([]),
+  widgets: z169.array(WidgetV10Schema).default([]),
   sheets: z169.array(SheetV7Schema).default([]),
   dataTables: z169.array(DataTableV3Schema).default([]),
   randomTables: z169.array(RandomTableV7Schema).default([]),
@@ -4319,72 +4260,72 @@ var BeyondPaperV23Schema = z169.object({
   assets: z169.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v24.schema.ts
-import { z as z171 } from "zod/v3";
-
-// src/models/widget.v13.schema.ts
+// src/schemas/bypp.v21.schema.ts
 import { z as z170 } from "zod/v3";
-var WidgetV13Schema = z170.discriminatedUnion("type", [
-  WidgetEmptyV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetBigNumberV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetPlainTextV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetToggleV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetBulletListV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetInlineListV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetPipsV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetBarV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetEntityImageV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetWheelV7Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
-  WidgetActionRollV9Schema.merge(WithStyleV6Schema),
-  WidgetEntityGridV10Schema.merge(WithStyleV6Schema)
-]);
-
-// src/schemas/bypp.v24.schema.ts
-var BeyondPaperV24Schema = z171.object({
+var BeyondPaperV21Schema = z170.object({
   // Format metadata
-  version: z171.literal(24),
-  format: z171.literal("bypp"),
+  version: z170.literal(21),
+  format: z170.literal("bypp"),
   // Bundle metadata
-  name: z171.string(),
-  exportedAt: z171.string(),
-  bundleVersion: z171.string(),
+  name: z170.string(),
+  exportedAt: z170.string(),
+  bundleVersion: z170.string(),
   // The bundle's cover. Optional: a bundle with no cover simply omits it,
   // and so does every document produced before v14.
   image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
-  licenseVersion: z171.literal("4.0"),
+  licenseVersion: z170.literal("4.0"),
   attribution: AttributionV3Schema,
   parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z171.array(z171.string().url()).optional(),
+  creatorLinks: z170.array(z170.string().url()).optional(),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
-  requires: z171.array(RequirementV1Schema).default([]),
+  requires: z170.array(RequirementV1Schema).default([]),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
-  dialects: z171.array(DialectV3Schema).default([]),
-  entities: z171.array(EntityV5Schema).default([]),
-  pages: z171.array(PageV1Schema).default([]),
-  chunks: z171.array(ChunkV12Schema).default([]),
-  datasets: z171.array(DatasetV2Schema).default([]),
-  variables: z171.array(VariableV9Schema).default([]),
-  widgets: z171.array(WidgetV13Schema).default([]),
-  sheets: z171.array(SheetV7Schema).default([]),
-  dataTables: z171.array(DataTableV3Schema).default([]),
-  randomTables: z171.array(RandomTableV7Schema).default([]),
-  tags: z171.array(TagV3Schema).default([]),
-  tagCategories: z171.array(TagCategoryV2Schema).default([]),
-  scenes: z171.array(SceneV2Schema).default([]),
-  sceneMaps: z171.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z171.array(SceneBackgroundV4Schema).default([]),
-  assets: z171.array(AssetV3Schema).default([])
+  dialects: z170.array(DialectV3Schema).default([]),
+  entities: z170.array(EntityV5Schema).default([]),
+  pages: z170.array(PageV1Schema).default([]),
+  chunks: z170.array(ChunkV12Schema).default([]),
+  datasets: z170.array(DatasetV2Schema).default([]),
+  variables: z170.array(VariableV9Schema).default([]),
+  widgets: z170.array(WidgetV10Schema).default([]),
+  sheets: z170.array(SheetV7Schema).default([]),
+  dataTables: z170.array(DataTableV3Schema).default([]),
+  randomTables: z170.array(RandomTableV7Schema).default([]),
+  tags: z170.array(TagV3Schema).default([]),
+  tagCategories: z170.array(TagCategoryV2Schema).default([]),
+  scenes: z170.array(SceneV2Schema).default([]),
+  sceneMaps: z170.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z170.array(SceneBackgroundV4Schema).default([]),
+  assets: z170.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v25.schema.ts
+// src/schemas/bypp.v22.schema.ts
 import { z as z172 } from "zod/v3";
-var BeyondPaperV25Schema = z172.object({
+
+// src/models/widget.v11.schema.ts
+import { z as z171 } from "zod/v3";
+var WidgetV11Schema = z171.discriminatedUnion("type", [
+  WidgetEmptyV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetBigNumberV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetPlainTextV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetToggleV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetBulletListV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetInlineListV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetPipsV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetBarV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetEntityImageV6Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetWheelV7Schema.merge(WithStyleV4Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetActionRollV9Schema.merge(WithStyleV4Schema),
+  WidgetEntityGridV10Schema.merge(WithStyleV4Schema)
+]);
+
+// src/schemas/bypp.v22.schema.ts
+var BeyondPaperV22Schema = z172.object({
   // Format metadata
-  version: z172.literal(25),
+  version: z172.literal(22),
   format: z172.literal("bypp"),
   // Bundle metadata
   name: z172.string(),
@@ -4402,10 +4343,6 @@ var BeyondPaperV25Schema = z172.object({
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z172.array(RequirementV1Schema).default([]),
-  // How the document wants its own prose to look. Optional, and absent from
-  // every document produced before v25: a document that says nothing here is
-  // painted by whatever surrounds it, which is what they all were.
-  theme: ThemeV25Schema.optional(),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z172.array(DialectV3Schema).default([]),
@@ -4414,7 +4351,7 @@ var BeyondPaperV25Schema = z172.object({
   chunks: z172.array(ChunkV12Schema).default([]),
   datasets: z172.array(DatasetV2Schema).default([]),
   variables: z172.array(VariableV9Schema).default([]),
-  widgets: z172.array(WidgetV13Schema).default([]),
+  widgets: z172.array(WidgetV11Schema).default([]),
   sheets: z172.array(SheetV7Schema).default([]),
   dataTables: z172.array(DataTableV3Schema).default([]),
   randomTables: z172.array(RandomTableV7Schema).default([]),
@@ -4426,56 +4363,30 @@ var BeyondPaperV25Schema = z172.object({
   assets: z172.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v26.schema.ts
-import { z as z173 } from "zod/v3";
-var BeyondPaperV26Schema = z173.object({
-  // Format metadata
-  version: z173.literal(26),
-  format: z173.literal("bypp"),
-  // Bundle metadata
-  name: z173.string(),
-  exportedAt: z173.string(),
-  bundleVersion: z173.string(),
-  // The bundle's cover. Optional: a bundle with no cover simply omits it,
-  // and so does every document produced before v14.
-  image: BundleImageV14Schema.optional(),
-  // Licensing & attribution
-  license: CcLicenseV3Schema,
-  licenseVersion: z173.literal("4.0"),
-  attribution: AttributionV3Schema,
-  parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z173.array(z173.string().url()).optional(),
-  // What the document reads but does not carry — items another bundle, linked
-  // alongside, is expected to provide. Empty for a self-contained document.
-  requires: z173.array(RequirementV1Schema).default([]),
-  // How the document wants its own prose to look. Optional, and absent from
-  // every document produced before v25.
-  theme: ThemeV25Schema.optional(),
-  // Content — every category defaults to `[]`. Producers may omit any
-  // unused category to cut file size; readers always see a concrete array.
-  dialects: z173.array(DialectV3Schema).default([]),
-  entities: z173.array(EntityV6Schema).default([]),
-  pages: z173.array(PageV1Schema).default([]),
-  chunks: z173.array(ChunkV12Schema).default([]),
-  datasets: z173.array(DatasetV2Schema).default([]),
-  variables: z173.array(VariableV10Schema).default([]),
-  widgets: z173.array(WidgetV13Schema).default([]),
-  sheets: z173.array(SheetV7Schema).default([]),
-  dataTables: z173.array(DataTableV3Schema).default([]),
-  randomTables: z173.array(RandomTableV7Schema).default([]),
-  tags: z173.array(TagV3Schema).default([]),
-  tagCategories: z173.array(TagCategoryV2Schema).default([]),
-  scenes: z173.array(SceneV2Schema).default([]),
-  sceneMaps: z173.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z173.array(SceneBackgroundV4Schema).default([]),
-  assets: z173.array(AssetV3Schema).default([])
-});
-
-// src/schemas/bypp.v27.schema.ts
+// src/schemas/bypp.v23.schema.ts
 import { z as z174 } from "zod/v3";
-var BeyondPaperV27Schema = z174.object({
+
+// src/models/widget.v12.schema.ts
+import { z as z173 } from "zod/v3";
+var WidgetV12Schema = z173.discriminatedUnion("type", [
+  WidgetEmptyV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetBigNumberV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetPlainTextV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetToggleV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetBulletListV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetInlineListV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetPipsV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetBarV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetEntityImageV6Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetWheelV7Schema.merge(WithStyleV5Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetActionRollV9Schema.merge(WithStyleV5Schema),
+  WidgetEntityGridV10Schema.merge(WithStyleV5Schema)
+]);
+
+// src/schemas/bypp.v23.schema.ts
+var BeyondPaperV23Schema = z174.object({
   // Format metadata
-  version: z174.literal(27),
+  version: z174.literal(23),
   format: z174.literal("bypp"),
   // Bundle metadata
   name: z174.string(),
@@ -4493,20 +4404,17 @@ var BeyondPaperV27Schema = z174.object({
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z174.array(RequirementV1Schema).default([]),
-  // How the document wants its own prose to look. Optional, and absent from
-  // every document produced before v25.
-  theme: ThemeV25Schema.optional(),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z174.array(DialectV3Schema).default([]),
-  entities: z174.array(EntityV6Schema).default([]),
+  entities: z174.array(EntityV5Schema).default([]),
   pages: z174.array(PageV1Schema).default([]),
   chunks: z174.array(ChunkV12Schema).default([]),
   datasets: z174.array(DatasetV2Schema).default([]),
-  variables: z174.array(VariableV11Schema).default([]),
-  widgets: z174.array(WidgetV13Schema).default([]),
+  variables: z174.array(VariableV9Schema).default([]),
+  widgets: z174.array(WidgetV12Schema).default([]),
   sheets: z174.array(SheetV7Schema).default([]),
-  dataTables: z174.array(DataTableV4Schema).default([]),
+  dataTables: z174.array(DataTableV3Schema).default([]),
   randomTables: z174.array(RandomTableV7Schema).default([]),
   tags: z174.array(TagV3Schema).default([]),
   tagCategories: z174.array(TagCategoryV2Schema).default([]),
@@ -4516,22 +4424,30 @@ var BeyondPaperV27Schema = z174.object({
   assets: z174.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v28.schema.ts
+// src/schemas/bypp.v24.schema.ts
 import { z as z176 } from "zod/v3";
 
-// src/models/entity-spawn.v1.schema.ts
+// src/models/widget.v13.schema.ts
 import { z as z175 } from "zod/v3";
-var EntitySpawnV1Schema = z175.object({
-  uid: EntitySpawnUidSchema,
-  entityUid: EntityUidSchema,
-  ownerUid: EntityUidSchema.optional(),
-  label: z175.string().optional()
-}).merge(WithDataV1Schema);
+var WidgetV13Schema = z175.discriminatedUnion("type", [
+  WidgetEmptyV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetBigNumberV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetPlainTextV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetToggleV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetBulletListV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetInlineListV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetPipsV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetBarV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetEntityImageV6Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetWheelV7Schema.merge(WithStyleV6Schema).merge(WithWidgetActionsV8Schema).merge(WithCreditV1Schema),
+  WidgetActionRollV9Schema.merge(WithStyleV6Schema),
+  WidgetEntityGridV10Schema.merge(WithStyleV6Schema)
+]);
 
-// src/schemas/bypp.v28.schema.ts
-var BeyondPaperV28Schema = z176.object({
+// src/schemas/bypp.v24.schema.ts
+var BeyondPaperV24Schema = z176.object({
   // Format metadata
-  version: z176.literal(28),
+  version: z176.literal(24),
   format: z176.literal("bypp"),
   // Bundle metadata
   name: z176.string(),
@@ -4549,23 +4465,17 @@ var BeyondPaperV28Schema = z176.object({
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z176.array(RequirementV1Schema).default([]),
-  // How the document wants its own prose to look. Optional, and absent from
-  // every document produced before v25.
-  theme: ThemeV25Schema.optional(),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z176.array(DialectV3Schema).default([]),
-  entities: z176.array(EntityV6Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v1.schema`).
-  // Absent from every document produced before v28.
-  entitySpawns: z176.array(EntitySpawnV1Schema).default([]),
+  entities: z176.array(EntityV5Schema).default([]),
   pages: z176.array(PageV1Schema).default([]),
   chunks: z176.array(ChunkV12Schema).default([]),
   datasets: z176.array(DatasetV2Schema).default([]),
-  variables: z176.array(VariableV12Schema).default([]),
+  variables: z176.array(VariableV9Schema).default([]),
   widgets: z176.array(WidgetV13Schema).default([]),
   sheets: z176.array(SheetV7Schema).default([]),
-  dataTables: z176.array(DataTableV4Schema).default([]),
+  dataTables: z176.array(DataTableV3Schema).default([]),
   randomTables: z176.array(RandomTableV7Schema).default([]),
   tags: z176.array(TagV3Schema).default([]),
   tagCategories: z176.array(TagCategoryV2Schema).default([]),
@@ -4575,11 +4485,11 @@ var BeyondPaperV28Schema = z176.object({
   assets: z176.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v29.schema.ts
+// src/schemas/bypp.v25.schema.ts
 import { z as z177 } from "zod/v3";
-var BeyondPaperV29Schema = z177.object({
+var BeyondPaperV25Schema = z177.object({
   // Format metadata
-  version: z177.literal(29),
+  version: z177.literal(25),
   format: z177.literal("bypp"),
   // Bundle metadata
   name: z177.string(),
@@ -4594,29 +4504,24 @@ var BeyondPaperV29Schema = z177.object({
   attribution: AttributionV3Schema,
   parentAttribution: ParentAttributionV4Schema.optional(),
   creatorLinks: z177.array(z177.string().url()).optional(),
-  // Everyone else who worked on the bundle, in display order. Absent from
-  // every document produced before v29.
-  credits: z177.array(BundleCreditV29Schema).default([]),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z177.array(RequirementV1Schema).default([]),
   // How the document wants its own prose to look. Optional, and absent from
-  // every document produced before v25.
+  // every document produced before v25: a document that says nothing here is
+  // painted by whatever surrounds it, which is what they all were.
   theme: ThemeV25Schema.optional(),
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z177.array(DialectV3Schema).default([]),
-  entities: z177.array(EntityV6Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v1.schema`).
-  // Absent from every document produced before v28.
-  entitySpawns: z177.array(EntitySpawnV1Schema).default([]),
+  entities: z177.array(EntityV5Schema).default([]),
   pages: z177.array(PageV1Schema).default([]),
   chunks: z177.array(ChunkV12Schema).default([]),
   datasets: z177.array(DatasetV2Schema).default([]),
-  variables: z177.array(VariableV12Schema).default([]),
+  variables: z177.array(VariableV9Schema).default([]),
   widgets: z177.array(WidgetV13Schema).default([]),
   sheets: z177.array(SheetV7Schema).default([]),
-  dataTables: z177.array(DataTableV4Schema).default([]),
+  dataTables: z177.array(DataTableV3Schema).default([]),
   randomTables: z177.array(RandomTableV7Schema).default([]),
   tags: z177.array(TagV3Schema).default([]),
   tagCategories: z177.array(TagCategoryV2Schema).default([]),
@@ -4626,11 +4531,11 @@ var BeyondPaperV29Schema = z177.object({
   assets: z177.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v30.schema.ts
+// src/schemas/bypp.v26.schema.ts
 import { z as z178 } from "zod/v3";
-var BeyondPaperV30Schema = z178.object({
+var BeyondPaperV26Schema = z178.object({
   // Format metadata
-  version: z178.literal(30),
+  version: z178.literal(26),
   format: z178.literal("bypp"),
   // Bundle metadata
   name: z178.string(),
@@ -4645,9 +4550,6 @@ var BeyondPaperV30Schema = z178.object({
   attribution: AttributionV3Schema,
   parentAttribution: ParentAttributionV4Schema.optional(),
   creatorLinks: z178.array(z178.string().url()).optional(),
-  // Everyone else who worked on the bundle, in display order. Absent from
-  // every document produced before v29.
-  credits: z178.array(BundleCreditV29Schema).default([]),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z178.array(RequirementV1Schema).default([]),
@@ -4657,20 +4559,14 @@ var BeyondPaperV30Schema = z178.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z178.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
-  // from every document produced before v30.
-  entitySubtypes: z178.array(EntitySubtypeV30Schema).default([]),
-  entities: z178.array(EntityV7Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v1.schema`).
-  // Absent from every document produced before v28.
-  entitySpawns: z178.array(EntitySpawnV1Schema).default([]),
+  entities: z178.array(EntityV6Schema).default([]),
   pages: z178.array(PageV1Schema).default([]),
   chunks: z178.array(ChunkV12Schema).default([]),
-  datasets: z178.array(DatasetV3Schema).default([]),
-  variables: z178.array(VariableV12Schema).default([]),
+  datasets: z178.array(DatasetV2Schema).default([]),
+  variables: z178.array(VariableV10Schema).default([]),
   widgets: z178.array(WidgetV13Schema).default([]),
   sheets: z178.array(SheetV7Schema).default([]),
-  dataTables: z178.array(DataTableV4Schema).default([]),
+  dataTables: z178.array(DataTableV3Schema).default([]),
   randomTables: z178.array(RandomTableV7Schema).default([]),
   tags: z178.array(TagV3Schema).default([]),
   tagCategories: z178.array(TagCategoryV2Schema).default([]),
@@ -4680,11 +4576,11 @@ var BeyondPaperV30Schema = z178.object({
   assets: z178.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v31.schema.ts
+// src/schemas/bypp.v27.schema.ts
 import { z as z179 } from "zod/v3";
-var BeyondPaperV31Schema = z179.object({
+var BeyondPaperV27Schema = z179.object({
   // Format metadata
-  version: z179.literal(31),
+  version: z179.literal(27),
   format: z179.literal("bypp"),
   // Bundle metadata
   name: z179.string(),
@@ -4699,9 +4595,6 @@ var BeyondPaperV31Schema = z179.object({
   attribution: AttributionV3Schema,
   parentAttribution: ParentAttributionV4Schema.optional(),
   creatorLinks: z179.array(z179.string().url()).optional(),
-  // Everyone else who worked on the bundle, in display order. Absent from
-  // every document produced before v29.
-  credits: z179.array(BundleCreditV29Schema).default([]),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z179.array(RequirementV1Schema).default([]),
@@ -4711,19 +4604,13 @@ var BeyondPaperV31Schema = z179.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z179.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
-  // from every document produced before v30.
-  entitySubtypes: z179.array(EntitySubtypeV30Schema).default([]),
-  entities: z179.array(EntityV8Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v2.schema`).
-  // Absent from every document produced before v28.
-  entitySpawns: z179.array(EntitySpawnV2Schema).default([]),
+  entities: z179.array(EntityV6Schema).default([]),
   pages: z179.array(PageV1Schema).default([]),
   chunks: z179.array(ChunkV12Schema).default([]),
-  datasets: z179.array(DatasetV4Schema).default([]),
-  variables: z179.array(VariableV13Schema).default([]),
-  widgets: z179.array(WidgetV14Schema).default([]),
-  sheets: z179.array(SheetV8Schema).default([]),
+  datasets: z179.array(DatasetV2Schema).default([]),
+  variables: z179.array(VariableV11Schema).default([]),
+  widgets: z179.array(WidgetV13Schema).default([]),
+  sheets: z179.array(SheetV7Schema).default([]),
   dataTables: z179.array(DataTableV4Schema).default([]),
   randomTables: z179.array(RandomTableV7Schema).default([]),
   tags: z179.array(TagV3Schema).default([]),
@@ -4734,65 +4621,22 @@ var BeyondPaperV31Schema = z179.object({
   assets: z179.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v32.schema.ts
-import { z as z180 } from "zod/v3";
-var BeyondPaperV32Schema = z180.object({
-  // Format metadata
-  version: z180.literal(32),
-  format: z180.literal("bypp"),
-  // Bundle metadata
-  name: z180.string(),
-  exportedAt: z180.string(),
-  bundleVersion: z180.string(),
-  // The bundle's cover. Optional: a bundle with no cover simply omits it,
-  // and so does every document produced before v14.
-  image: BundleImageV14Schema.optional(),
-  // Licensing & attribution
-  license: CcLicenseV3Schema,
-  licenseVersion: z180.literal("4.0"),
-  attribution: AttributionV3Schema,
-  parentAttribution: ParentAttributionV4Schema.optional(),
-  creatorLinks: z180.array(z180.string().url()).optional(),
-  // Everyone else who worked on the bundle, in display order. Absent from
-  // every document produced before v29.
-  credits: z180.array(BundleCreditV29Schema).default([]),
-  // What the document reads but does not carry — items another bundle, linked
-  // alongside, is expected to provide. Empty for a self-contained document.
-  requires: z180.array(RequirementV1Schema).default([]),
-  // How the document wants its own prose to look. Optional, and absent from
-  // every document produced before v25.
-  theme: ThemeV25Schema.optional(),
-  // Content — every category defaults to `[]`. Producers may omit any
-  // unused category to cut file size; readers always see a concrete array.
-  dialects: z180.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
-  // from every document produced before v30.
-  entitySubtypes: z180.array(EntitySubtypeV30Schema).default([]),
-  entities: z180.array(EntityV8Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v2.schema`).
-  // Absent from every document produced before v28.
-  entitySpawns: z180.array(EntitySpawnV2Schema).default([]),
-  pages: z180.array(PageV1Schema).default([]),
-  chunks: z180.array(ChunkV12Schema).default([]),
-  datasets: z180.array(DatasetV4Schema).default([]),
-  variables: z180.array(VariableV13Schema).default([]),
-  widgets: z180.array(WidgetV15Schema).default([]),
-  sheets: z180.array(SheetV8Schema).default([]),
-  dataTables: z180.array(DataTableV4Schema).default([]),
-  randomTables: z180.array(RandomTableV7Schema).default([]),
-  tags: z180.array(TagV3Schema).default([]),
-  tagCategories: z180.array(TagCategoryV2Schema).default([]),
-  scenes: z180.array(SceneV2Schema).default([]),
-  sceneMaps: z180.array(SceneMapV4Schema).default([]),
-  sceneBackgrounds: z180.array(SceneBackgroundV4Schema).default([]),
-  assets: z180.array(AssetV3Schema).default([])
-});
-
-// src/schemas/bypp.v33.schema.ts
+// src/schemas/bypp.v28.schema.ts
 import { z as z181 } from "zod/v3";
-var BeyondPaperV33Schema = z181.object({
+
+// src/models/entity-spawn.v1.schema.ts
+import { z as z180 } from "zod/v3";
+var EntitySpawnV1Schema = z180.object({
+  uid: EntitySpawnUidSchema,
+  entityUid: EntityUidSchema,
+  ownerUid: EntityUidSchema.optional(),
+  label: z180.string().optional()
+}).merge(WithDataV1Schema);
+
+// src/schemas/bypp.v28.schema.ts
+var BeyondPaperV28Schema = z181.object({
   // Format metadata
-  version: z181.literal(33),
+  version: z181.literal(28),
   format: z181.literal("bypp"),
   // Bundle metadata
   name: z181.string(),
@@ -4800,20 +4644,13 @@ var BeyondPaperV33Schema = z181.object({
   bundleVersion: z181.string(),
   // The bundle's cover. Optional: a bundle with no cover simply omits it,
   // and so does every document produced before v14.
-  image: BundleImageV15Schema.optional(),
+  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z181.literal("4.0"),
   attribution: AttributionV3Schema,
   parentAttribution: ParentAttributionV4Schema.optional(),
   creatorLinks: z181.array(z181.string().url()).optional(),
-  // Everyone else who worked on the bundle, in display order. Absent from
-  // every document produced before v29.
-  credits: z181.array(BundleCreditV29Schema).default([]),
-  // Who made its media files, once each (see `artist.v33.schema`); a file
-  // points at one through its `artistCredit`. Absent from every document
-  // produced before v33.
-  artists: z181.array(ArtistV33Schema).default([]),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z181.array(RequirementV1Schema).default([]),
@@ -4823,34 +4660,31 @@ var BeyondPaperV33Schema = z181.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z181.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
-  // from every document produced before v30.
-  entitySubtypes: z181.array(EntitySubtypeV30Schema).default([]),
-  entities: z181.array(EntityV9Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v2.schema`).
+  entities: z181.array(EntityV6Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v1.schema`).
   // Absent from every document produced before v28.
-  entitySpawns: z181.array(EntitySpawnV2Schema).default([]),
+  entitySpawns: z181.array(EntitySpawnV1Schema).default([]),
   pages: z181.array(PageV1Schema).default([]),
   chunks: z181.array(ChunkV12Schema).default([]),
-  datasets: z181.array(DatasetV4Schema).default([]),
-  variables: z181.array(VariableV13Schema).default([]),
-  widgets: z181.array(WidgetV16Schema).default([]),
-  sheets: z181.array(SheetV9Schema).default([]),
+  datasets: z181.array(DatasetV2Schema).default([]),
+  variables: z181.array(VariableV12Schema).default([]),
+  widgets: z181.array(WidgetV13Schema).default([]),
+  sheets: z181.array(SheetV7Schema).default([]),
   dataTables: z181.array(DataTableV4Schema).default([]),
   randomTables: z181.array(RandomTableV7Schema).default([]),
   tags: z181.array(TagV3Schema).default([]),
   tagCategories: z181.array(TagCategoryV2Schema).default([]),
   scenes: z181.array(SceneV2Schema).default([]),
-  sceneMaps: z181.array(SceneMapV5Schema).default([]),
-  sceneBackgrounds: z181.array(SceneBackgroundV5Schema).default([]),
-  assets: z181.array(AssetV4Schema).default([])
+  sceneMaps: z181.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z181.array(SceneBackgroundV4Schema).default([]),
+  assets: z181.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v34.schema.ts
+// src/schemas/bypp.v29.schema.ts
 import { z as z182 } from "zod/v3";
-var BeyondPaperV34Schema = z182.object({
+var BeyondPaperV29Schema = z182.object({
   // Format metadata
-  version: z182.literal(34),
+  version: z182.literal(29),
   format: z182.literal("bypp"),
   // Bundle metadata
   name: z182.string(),
@@ -4858,7 +4692,7 @@ var BeyondPaperV34Schema = z182.object({
   bundleVersion: z182.string(),
   // The bundle's cover. Optional: a bundle with no cover simply omits it,
   // and so does every document produced before v14.
-  image: BundleImageV15Schema.optional(),
+  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z182.literal("4.0"),
@@ -4868,10 +4702,6 @@ var BeyondPaperV34Schema = z182.object({
   // Everyone else who worked on the bundle, in display order. Absent from
   // every document produced before v29.
   credits: z182.array(BundleCreditV29Schema).default([]),
-  // Who made its media files, once each (see `artist.v33.schema`); a file
-  // points at one through its `artistCredit`. Absent from every document
-  // produced before v33.
-  artists: z182.array(ArtistV33Schema).default([]),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z182.array(RequirementV1Schema).default([]),
@@ -4881,34 +4711,31 @@ var BeyondPaperV34Schema = z182.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z182.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
-  // from every document produced before v30.
-  entitySubtypes: z182.array(EntitySubtypeV30Schema).default([]),
-  entities: z182.array(EntityV10Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v2.schema`).
+  entities: z182.array(EntityV6Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v1.schema`).
   // Absent from every document produced before v28.
-  entitySpawns: z182.array(EntitySpawnV2Schema).default([]),
+  entitySpawns: z182.array(EntitySpawnV1Schema).default([]),
   pages: z182.array(PageV1Schema).default([]),
   chunks: z182.array(ChunkV12Schema).default([]),
-  datasets: z182.array(DatasetV4Schema).default([]),
-  variables: z182.array(VariableV13Schema).default([]),
-  widgets: z182.array(WidgetV16Schema).default([]),
-  sheets: z182.array(SheetV9Schema).default([]),
+  datasets: z182.array(DatasetV2Schema).default([]),
+  variables: z182.array(VariableV12Schema).default([]),
+  widgets: z182.array(WidgetV13Schema).default([]),
+  sheets: z182.array(SheetV7Schema).default([]),
   dataTables: z182.array(DataTableV4Schema).default([]),
   randomTables: z182.array(RandomTableV7Schema).default([]),
   tags: z182.array(TagV3Schema).default([]),
   tagCategories: z182.array(TagCategoryV2Schema).default([]),
   scenes: z182.array(SceneV2Schema).default([]),
-  sceneMaps: z182.array(SceneMapV5Schema).default([]),
-  sceneBackgrounds: z182.array(SceneBackgroundV5Schema).default([]),
-  assets: z182.array(AssetV4Schema).default([])
+  sceneMaps: z182.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z182.array(SceneBackgroundV4Schema).default([]),
+  assets: z182.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v35.schema.ts
+// src/schemas/bypp.v30.schema.ts
 import { z as z183 } from "zod/v3";
-var BeyondPaperV35Schema = z183.object({
+var BeyondPaperV30Schema = z183.object({
   // Format metadata
-  version: z183.literal(35),
+  version: z183.literal(30),
   format: z183.literal("bypp"),
   // Bundle metadata
   name: z183.string(),
@@ -4916,7 +4743,7 @@ var BeyondPaperV35Schema = z183.object({
   bundleVersion: z183.string(),
   // The bundle's cover. Optional: a bundle with no cover simply omits it,
   // and so does every document produced before v14.
-  image: BundleImageV15Schema.optional(),
+  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z183.literal("4.0"),
@@ -4926,10 +4753,6 @@ var BeyondPaperV35Schema = z183.object({
   // Everyone else who worked on the bundle, in display order. Absent from
   // every document produced before v29.
   credits: z183.array(BundleCreditV29Schema).default([]),
-  // Who made its media files, once each (see `artist.v33.schema`); a file
-  // points at one through its `artistCredit`. Absent from every document
-  // produced before v33.
-  artists: z183.array(ArtistV33Schema).default([]),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z183.array(RequirementV1Schema).default([]),
@@ -4942,31 +4765,31 @@ var BeyondPaperV35Schema = z183.object({
   // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
   entitySubtypes: z183.array(EntitySubtypeV30Schema).default([]),
-  entities: z183.array(EntityV11Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  entities: z183.array(EntityV7Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v1.schema`).
   // Absent from every document produced before v28.
-  entitySpawns: z183.array(EntitySpawnV3Schema).default([]),
+  entitySpawns: z183.array(EntitySpawnV1Schema).default([]),
   pages: z183.array(PageV1Schema).default([]),
   chunks: z183.array(ChunkV12Schema).default([]),
-  datasets: z183.array(DatasetV4Schema).default([]),
-  variables: z183.array(VariableV13Schema).default([]),
-  widgets: z183.array(WidgetV16Schema).default([]),
-  sheets: z183.array(SheetV9Schema).default([]),
+  datasets: z183.array(DatasetV3Schema).default([]),
+  variables: z183.array(VariableV12Schema).default([]),
+  widgets: z183.array(WidgetV13Schema).default([]),
+  sheets: z183.array(SheetV7Schema).default([]),
   dataTables: z183.array(DataTableV4Schema).default([]),
   randomTables: z183.array(RandomTableV7Schema).default([]),
   tags: z183.array(TagV3Schema).default([]),
   tagCategories: z183.array(TagCategoryV2Schema).default([]),
   scenes: z183.array(SceneV2Schema).default([]),
-  sceneMaps: z183.array(SceneMapV5Schema).default([]),
-  sceneBackgrounds: z183.array(SceneBackgroundV5Schema).default([]),
-  assets: z183.array(AssetV4Schema).default([])
+  sceneMaps: z183.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z183.array(SceneBackgroundV4Schema).default([]),
+  assets: z183.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v36.schema.ts
+// src/schemas/bypp.v31.schema.ts
 import { z as z184 } from "zod/v3";
-var BeyondPaperV36Schema = z184.object({
+var BeyondPaperV31Schema = z184.object({
   // Format metadata
-  version: z184.literal(36),
+  version: z184.literal(31),
   format: z184.literal("bypp"),
   // Bundle metadata
   name: z184.string(),
@@ -4974,7 +4797,7 @@ var BeyondPaperV36Schema = z184.object({
   bundleVersion: z184.string(),
   // The bundle's cover. Optional: a bundle with no cover simply omits it,
   // and so does every document produced before v14.
-  image: BundleImageV15Schema.optional(),
+  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z184.literal("4.0"),
@@ -4984,10 +4807,6 @@ var BeyondPaperV36Schema = z184.object({
   // Everyone else who worked on the bundle, in display order. Absent from
   // every document produced before v29.
   credits: z184.array(BundleCreditV29Schema).default([]),
-  // Who made its media files, once each (see `artist.v33.schema`); a file
-  // points at one through its `artistCredit`. Absent from every document
-  // produced before v33.
-  artists: z184.array(ArtistV33Schema).default([]),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z184.array(RequirementV1Schema).default([]),
@@ -5000,31 +4819,31 @@ var BeyondPaperV36Schema = z184.object({
   // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
   entitySubtypes: z184.array(EntitySubtypeV30Schema).default([]),
-  entities: z184.array(EntityV11Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  entities: z184.array(EntityV8Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v2.schema`).
   // Absent from every document produced before v28.
-  entitySpawns: z184.array(EntitySpawnV3Schema).default([]),
+  entitySpawns: z184.array(EntitySpawnV2Schema).default([]),
   pages: z184.array(PageV1Schema).default([]),
   chunks: z184.array(ChunkV12Schema).default([]),
-  datasets: z184.array(DatasetV5Schema).default([]),
-  variables: z184.array(VariableV14Schema).default([]),
-  widgets: z184.array(WidgetV17Schema).default([]),
-  sheets: z184.array(SheetV9Schema).default([]),
+  datasets: z184.array(DatasetV4Schema).default([]),
+  variables: z184.array(VariableV13Schema).default([]),
+  widgets: z184.array(WidgetV14Schema).default([]),
+  sheets: z184.array(SheetV8Schema).default([]),
   dataTables: z184.array(DataTableV4Schema).default([]),
   randomTables: z184.array(RandomTableV7Schema).default([]),
   tags: z184.array(TagV3Schema).default([]),
   tagCategories: z184.array(TagCategoryV2Schema).default([]),
   scenes: z184.array(SceneV2Schema).default([]),
-  sceneMaps: z184.array(SceneMapV5Schema).default([]),
-  sceneBackgrounds: z184.array(SceneBackgroundV5Schema).default([]),
-  assets: z184.array(AssetV4Schema).default([])
+  sceneMaps: z184.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z184.array(SceneBackgroundV4Schema).default([]),
+  assets: z184.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v37.schema.ts
+// src/schemas/bypp.v32.schema.ts
 import { z as z185 } from "zod/v3";
-var BeyondPaperV37Schema = z185.object({
+var BeyondPaperV32Schema = z185.object({
   // Format metadata
-  version: z185.literal(37),
+  version: z185.literal(32),
   format: z185.literal("bypp"),
   // Bundle metadata
   name: z185.string(),
@@ -5032,7 +4851,7 @@ var BeyondPaperV37Schema = z185.object({
   bundleVersion: z185.string(),
   // The bundle's cover. Optional: a bundle with no cover simply omits it,
   // and so does every document produced before v14.
-  image: BundleImageV15Schema.optional(),
+  image: BundleImageV14Schema.optional(),
   // Licensing & attribution
   license: CcLicenseV3Schema,
   licenseVersion: z185.literal("4.0"),
@@ -5042,10 +4861,6 @@ var BeyondPaperV37Schema = z185.object({
   // Everyone else who worked on the bundle, in display order. Absent from
   // every document produced before v29.
   credits: z185.array(BundleCreditV29Schema).default([]),
-  // Who made its media files, once each (see `artist.v33.schema`); a file
-  // points at one through its `artistCredit`. Absent from every document
-  // produced before v33.
-  artists: z185.array(ArtistV33Schema).default([]),
   // What the document reads but does not carry — items another bundle, linked
   // alongside, is expected to provide. Empty for a self-contained document.
   requires: z185.array(RequirementV1Schema).default([]),
@@ -5058,31 +4873,31 @@ var BeyondPaperV37Schema = z185.object({
   // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
   entitySubtypes: z185.array(EntitySubtypeV30Schema).default([]),
-  entities: z185.array(EntityV11Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  entities: z185.array(EntityV8Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v2.schema`).
   // Absent from every document produced before v28.
-  entitySpawns: z185.array(EntitySpawnV3Schema).default([]),
+  entitySpawns: z185.array(EntitySpawnV2Schema).default([]),
   pages: z185.array(PageV1Schema).default([]),
   chunks: z185.array(ChunkV12Schema).default([]),
-  datasets: z185.array(DatasetV6Schema).default([]),
-  variables: z185.array(VariableV15Schema).default([]),
-  widgets: z185.array(WidgetV17Schema).default([]),
-  sheets: z185.array(SheetV9Schema).default([]),
+  datasets: z185.array(DatasetV4Schema).default([]),
+  variables: z185.array(VariableV13Schema).default([]),
+  widgets: z185.array(WidgetV15Schema).default([]),
+  sheets: z185.array(SheetV8Schema).default([]),
   dataTables: z185.array(DataTableV4Schema).default([]),
   randomTables: z185.array(RandomTableV7Schema).default([]),
   tags: z185.array(TagV3Schema).default([]),
   tagCategories: z185.array(TagCategoryV2Schema).default([]),
   scenes: z185.array(SceneV2Schema).default([]),
-  sceneMaps: z185.array(SceneMapV5Schema).default([]),
-  sceneBackgrounds: z185.array(SceneBackgroundV5Schema).default([]),
-  assets: z185.array(AssetV4Schema).default([])
+  sceneMaps: z185.array(SceneMapV4Schema).default([]),
+  sceneBackgrounds: z185.array(SceneBackgroundV4Schema).default([]),
+  assets: z185.array(AssetV3Schema).default([])
 });
 
-// src/schemas/bypp.v38.schema.ts
+// src/schemas/bypp.v33.schema.ts
 import { z as z186 } from "zod/v3";
-var BeyondPaperV38Schema = z186.object({
+var BeyondPaperV33Schema = z186.object({
   // Format metadata
-  version: z186.literal(38),
+  version: z186.literal(33),
   format: z186.literal("bypp"),
   // Bundle metadata
   name: z186.string(),
@@ -5116,15 +4931,15 @@ var BeyondPaperV38Schema = z186.object({
   // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
   entitySubtypes: z186.array(EntitySubtypeV30Schema).default([]),
-  entities: z186.array(EntityV11Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  entities: z186.array(EntityV9Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v2.schema`).
   // Absent from every document produced before v28.
-  entitySpawns: z186.array(EntitySpawnV3Schema).default([]),
+  entitySpawns: z186.array(EntitySpawnV2Schema).default([]),
   pages: z186.array(PageV1Schema).default([]),
   chunks: z186.array(ChunkV12Schema).default([]),
-  datasets: z186.array(DatasetV7Schema).default([]),
-  variables: z186.array(VariableV16Schema).default([]),
-  widgets: z186.array(WidgetV17Schema).default([]),
+  datasets: z186.array(DatasetV4Schema).default([]),
+  variables: z186.array(VariableV13Schema).default([]),
+  widgets: z186.array(WidgetV16Schema).default([]),
   sheets: z186.array(SheetV9Schema).default([]),
   dataTables: z186.array(DataTableV4Schema).default([]),
   randomTables: z186.array(RandomTableV7Schema).default([]),
@@ -5136,11 +4951,11 @@ var BeyondPaperV38Schema = z186.object({
   assets: z186.array(AssetV4Schema).default([])
 });
 
-// src/schemas/bypp.v39.schema.ts
+// src/schemas/bypp.v34.schema.ts
 import { z as z187 } from "zod/v3";
-var BeyondPaperV39Schema = z187.object({
+var BeyondPaperV34Schema = z187.object({
   // Format metadata
-  version: z187.literal(39),
+  version: z187.literal(34),
   format: z187.literal("bypp"),
   // Bundle metadata
   name: z187.string(),
@@ -5174,15 +4989,15 @@ var BeyondPaperV39Schema = z187.object({
   // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
   entitySubtypes: z187.array(EntitySubtypeV30Schema).default([]),
-  entities: z187.array(EntityV12Schema).default([]),
-  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  entities: z187.array(EntityV10Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v2.schema`).
   // Absent from every document produced before v28.
-  entitySpawns: z187.array(EntitySpawnV3Schema).default([]),
+  entitySpawns: z187.array(EntitySpawnV2Schema).default([]),
   pages: z187.array(PageV1Schema).default([]),
   chunks: z187.array(ChunkV12Schema).default([]),
-  datasets: z187.array(DatasetV7Schema).default([]),
-  variables: z187.array(VariableV16Schema).default([]),
-  widgets: z187.array(WidgetV17Schema).default([]),
+  datasets: z187.array(DatasetV4Schema).default([]),
+  variables: z187.array(VariableV13Schema).default([]),
+  widgets: z187.array(WidgetV16Schema).default([]),
   sheets: z187.array(SheetV9Schema).default([]),
   dataTables: z187.array(DataTableV4Schema).default([]),
   randomTables: z187.array(RandomTableV7Schema).default([]),
@@ -5194,11 +5009,11 @@ var BeyondPaperV39Schema = z187.object({
   assets: z187.array(AssetV4Schema).default([])
 });
 
-// src/schemas/bypp.v40.schema.ts
+// src/schemas/bypp.v35.schema.ts
 import { z as z188 } from "zod/v3";
-var BeyondPaperV40Schema = z188.object({
+var BeyondPaperV35Schema = z188.object({
   // Format metadata
-  version: z188.literal(40),
+  version: z188.literal(35),
   format: z188.literal("bypp"),
   // Bundle metadata
   name: z188.string(),
@@ -5232,18 +5047,15 @@ var BeyondPaperV40Schema = z188.object({
   // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
   entitySubtypes: z188.array(EntitySubtypeV30Schema).default([]),
-  entities: z188.array(EntityV12Schema).default([]),
+  entities: z188.array(EntityV11Schema).default([]),
   // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
   // Absent from every document produced before v28.
   entitySpawns: z188.array(EntitySpawnV3Schema).default([]),
   pages: z188.array(PageV1Schema).default([]),
   chunks: z188.array(ChunkV12Schema).default([]),
-  datasets: z188.array(DatasetV8Schema).default([]),
-  // What it shows in play, apart from its datasets (see
-  // `attributes-set.v40.schema`). Absent from every document before v40.
-  attributesSets: z188.array(AttributesSetV40Schema).default([]),
-  variables: z188.array(VariableV16Schema).default([]),
-  widgets: z188.array(WidgetV18Schema).default([]),
+  datasets: z188.array(DatasetV4Schema).default([]),
+  variables: z188.array(VariableV13Schema).default([]),
+  widgets: z188.array(WidgetV16Schema).default([]),
   sheets: z188.array(SheetV9Schema).default([]),
   dataTables: z188.array(DataTableV4Schema).default([]),
   randomTables: z188.array(RandomTableV7Schema).default([]),
@@ -5255,11 +5067,11 @@ var BeyondPaperV40Schema = z188.object({
   assets: z188.array(AssetV4Schema).default([])
 });
 
-// src/schemas/bypp.v41.schema.ts
+// src/schemas/bypp.v36.schema.ts
 import { z as z189 } from "zod/v3";
-var BeyondPaperV41Schema = z189.object({
+var BeyondPaperV36Schema = z189.object({
   // Format metadata
-  version: z189.literal(41),
+  version: z189.literal(36),
   format: z189.literal("bypp"),
   // Bundle metadata
   name: z189.string(),
@@ -5293,18 +5105,15 @@ var BeyondPaperV41Schema = z189.object({
   // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
   entitySubtypes: z189.array(EntitySubtypeV30Schema).default([]),
-  entities: z189.array(EntityV12Schema).default([]),
+  entities: z189.array(EntityV11Schema).default([]),
   // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
   // Absent from every document produced before v28.
   entitySpawns: z189.array(EntitySpawnV3Schema).default([]),
   pages: z189.array(PageV1Schema).default([]),
   chunks: z189.array(ChunkV12Schema).default([]),
-  datasets: z189.array(DatasetV8Schema).default([]),
-  // What it shows in play, apart from its datasets (see
-  // `attributes-set.v40.schema`). Absent from every document before v40.
-  attributesSets: z189.array(AttributesSetV40Schema).default([]),
-  variables: z189.array(VariableV17Schema).default([]),
-  widgets: z189.array(WidgetV19Schema).default([]),
+  datasets: z189.array(DatasetV5Schema).default([]),
+  variables: z189.array(VariableV14Schema).default([]),
+  widgets: z189.array(WidgetV17Schema).default([]),
   sheets: z189.array(SheetV9Schema).default([]),
   dataTables: z189.array(DataTableV4Schema).default([]),
   randomTables: z189.array(RandomTableV7Schema).default([]),
@@ -5316,11 +5125,11 @@ var BeyondPaperV41Schema = z189.object({
   assets: z189.array(AssetV4Schema).default([])
 });
 
-// src/schemas/bypp.v42.schema.ts
+// src/schemas/bypp.v37.schema.ts
 import { z as z190 } from "zod/v3";
-var BeyondPaperV42Schema = z190.object({
+var BeyondPaperV37Schema = z190.object({
   // Format metadata
-  version: z190.literal(42),
+  version: z190.literal(37),
   format: z190.literal("bypp"),
   // Bundle metadata
   name: z190.string(),
@@ -5354,18 +5163,15 @@ var BeyondPaperV42Schema = z190.object({
   // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
   entitySubtypes: z190.array(EntitySubtypeV30Schema).default([]),
-  entities: z190.array(EntityV13Schema).default([]),
+  entities: z190.array(EntityV11Schema).default([]),
   // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
   // Absent from every document produced before v28.
   entitySpawns: z190.array(EntitySpawnV3Schema).default([]),
   pages: z190.array(PageV1Schema).default([]),
   chunks: z190.array(ChunkV12Schema).default([]),
-  datasets: z190.array(DatasetV8Schema).default([]),
-  // What it shows in play, apart from its datasets (see
-  // `attributes-set.v40.schema`). Absent from every document before v40.
-  attributesSets: z190.array(AttributesSetV40Schema).default([]),
-  variables: z190.array(VariableV18Schema).default([]),
-  widgets: z190.array(WidgetV19Schema).default([]),
+  datasets: z190.array(DatasetV6Schema).default([]),
+  variables: z190.array(VariableV15Schema).default([]),
+  widgets: z190.array(WidgetV17Schema).default([]),
   sheets: z190.array(SheetV9Schema).default([]),
   dataTables: z190.array(DataTableV4Schema).default([]),
   randomTables: z190.array(RandomTableV7Schema).default([]),
@@ -5377,11 +5183,11 @@ var BeyondPaperV42Schema = z190.object({
   assets: z190.array(AssetV4Schema).default([])
 });
 
-// src/schemas/bypp.v43.schema.ts
+// src/schemas/bypp.v38.schema.ts
 import { z as z191 } from "zod/v3";
-var BeyondPaperV43Schema = z191.object({
+var BeyondPaperV38Schema = z191.object({
   // Format metadata
-  version: z191.literal(43),
+  version: z191.literal(38),
   format: z191.literal("bypp"),
   // Bundle metadata
   name: z191.string(),
@@ -5412,21 +5218,18 @@ var BeyondPaperV43Schema = z191.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z191.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
-  entitySubtypes: z191.array(EntitySubtypeV43Schema).default([]),
-  entities: z191.array(EntityV14Schema).default([]),
+  entitySubtypes: z191.array(EntitySubtypeV30Schema).default([]),
+  entities: z191.array(EntityV11Schema).default([]),
   // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
   // Absent from every document produced before v28.
   entitySpawns: z191.array(EntitySpawnV3Schema).default([]),
   pages: z191.array(PageV1Schema).default([]),
   chunks: z191.array(ChunkV12Schema).default([]),
-  datasets: z191.array(DatasetV8Schema).default([]),
-  // What it shows in play, apart from its datasets (see
-  // `attributes-set.v40.schema`). Absent from every document before v40.
-  attributesSets: z191.array(AttributesSetV40Schema).default([]),
-  variables: z191.array(VariableV18Schema).default([]),
-  widgets: z191.array(WidgetV19Schema).default([]),
+  datasets: z191.array(DatasetV7Schema).default([]),
+  variables: z191.array(VariableV16Schema).default([]),
+  widgets: z191.array(WidgetV17Schema).default([]),
   sheets: z191.array(SheetV9Schema).default([]),
   dataTables: z191.array(DataTableV4Schema).default([]),
   randomTables: z191.array(RandomTableV7Schema).default([]),
@@ -5438,42 +5241,69 @@ var BeyondPaperV43Schema = z191.object({
   assets: z191.array(AssetV4Schema).default([])
 });
 
-// src/schemas/bypp.v44.schema.ts
-import { z as z193 } from "zod/v3";
-
-// src/models/entity.v15.schema.ts
+// src/schemas/bypp.v39.schema.ts
 import { z as z192 } from "zod/v3";
-var actions3 = { actions: z192.array(EntityActionV5Schema).default([]) };
-var EntityBaseV15Schema = EntityBaseV13Schema.extend(actions3);
-var CharacterEntityV15Schema = CharacterEntityV13Schema.extend(actions3);
-var CreatureEntityV15Schema = CreatureEntityV14Schema.extend(actions3);
-var GroupEntityV15Schema = GroupEntityV13Schema.extend(actions3);
-var PlaceEntityV15Schema = PlaceEntityV13Schema.extend(actions3);
-var ItemEntityV15Schema = ItemEntityV14Schema.extend(actions3);
-var NoteEntityV15Schema = NoteEntityV13Schema.extend(actions3);
-var AbilityEntityV15Schema = AbilityEntityV13Schema.extend(actions3);
-var AspectEntityV15Schema = AspectEntityV14Schema.extend(actions3);
-var VehicleEntityV15Schema = VehicleEntityV14Schema.extend(actions3);
-var StoryEntityV15Schema = StoryEntityV13Schema.extend(actions3);
-var EventEntityV15Schema = EventEntityV13Schema.extend(actions3);
-var EntityV15Schema = z192.discriminatedUnion("type", [
-  CharacterEntityV15Schema,
-  CreatureEntityV15Schema,
-  GroupEntityV15Schema,
-  PlaceEntityV15Schema,
-  ItemEntityV15Schema,
-  NoteEntityV15Schema,
-  AbilityEntityV15Schema,
-  AspectEntityV15Schema,
-  VehicleEntityV15Schema,
-  StoryEntityV15Schema,
-  EventEntityV15Schema
-]);
-
-// src/schemas/bypp.v44.schema.ts
-var BeyondPaperV44Schema = z193.object({
+var BeyondPaperV39Schema = z192.object({
   // Format metadata
-  version: z193.literal(44),
+  version: z192.literal(39),
+  format: z192.literal("bypp"),
+  // Bundle metadata
+  name: z192.string(),
+  exportedAt: z192.string(),
+  bundleVersion: z192.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV15Schema.optional(),
+  // Licensing & attribution
+  license: CcLicenseV3Schema,
+  licenseVersion: z192.literal("4.0"),
+  attribution: AttributionV3Schema,
+  parentAttribution: ParentAttributionV4Schema.optional(),
+  creatorLinks: z192.array(z192.string().url()).optional(),
+  // Everyone else who worked on the bundle, in display order. Absent from
+  // every document produced before v29.
+  credits: z192.array(BundleCreditV29Schema).default([]),
+  // Who made its media files, once each (see `artist.v33.schema`); a file
+  // points at one through its `artistCredit`. Absent from every document
+  // produced before v33.
+  artists: z192.array(ArtistV33Schema).default([]),
+  // What the document reads but does not carry — items another bundle, linked
+  // alongside, is expected to provide. Empty for a self-contained document.
+  requires: z192.array(RequirementV1Schema).default([]),
+  // How the document wants its own prose to look. Optional, and absent from
+  // every document produced before v25.
+  theme: ThemeV25Schema.optional(),
+  // Content — every category defaults to `[]`. Producers may omit any
+  // unused category to cut file size; readers always see a concrete array.
+  dialects: z192.array(DialectV3Schema).default([]),
+  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
+  // from every document produced before v30.
+  entitySubtypes: z192.array(EntitySubtypeV30Schema).default([]),
+  entities: z192.array(EntityV12Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  // Absent from every document produced before v28.
+  entitySpawns: z192.array(EntitySpawnV3Schema).default([]),
+  pages: z192.array(PageV1Schema).default([]),
+  chunks: z192.array(ChunkV12Schema).default([]),
+  datasets: z192.array(DatasetV7Schema).default([]),
+  variables: z192.array(VariableV16Schema).default([]),
+  widgets: z192.array(WidgetV17Schema).default([]),
+  sheets: z192.array(SheetV9Schema).default([]),
+  dataTables: z192.array(DataTableV4Schema).default([]),
+  randomTables: z192.array(RandomTableV7Schema).default([]),
+  tags: z192.array(TagV3Schema).default([]),
+  tagCategories: z192.array(TagCategoryV2Schema).default([]),
+  scenes: z192.array(SceneV2Schema).default([]),
+  sceneMaps: z192.array(SceneMapV5Schema).default([]),
+  sceneBackgrounds: z192.array(SceneBackgroundV5Schema).default([]),
+  assets: z192.array(AssetV4Schema).default([])
+});
+
+// src/schemas/bypp.v40.schema.ts
+import { z as z193 } from "zod/v3";
+var BeyondPaperV40Schema = z193.object({
+  // Format metadata
+  version: z193.literal(40),
   format: z193.literal("bypp"),
   // Bundle metadata
   name: z193.string(),
@@ -5504,10 +5334,10 @@ var BeyondPaperV44Schema = z193.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z193.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
-  entitySubtypes: z193.array(EntitySubtypeV43Schema).default([]),
-  entities: z193.array(EntityV15Schema).default([]),
+  entitySubtypes: z193.array(EntitySubtypeV30Schema).default([]),
+  entities: z193.array(EntityV12Schema).default([]),
   // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
   // Absent from every document produced before v28.
   entitySpawns: z193.array(EntitySpawnV3Schema).default([]),
@@ -5517,8 +5347,8 @@ var BeyondPaperV44Schema = z193.object({
   // What it shows in play, apart from its datasets (see
   // `attributes-set.v40.schema`). Absent from every document before v40.
   attributesSets: z193.array(AttributesSetV40Schema).default([]),
-  variables: z193.array(VariableV19Schema).default([]),
-  widgets: z193.array(WidgetV19Schema).default([]),
+  variables: z193.array(VariableV16Schema).default([]),
+  widgets: z193.array(WidgetV18Schema).default([]),
   sheets: z193.array(SheetV9Schema).default([]),
   dataTables: z193.array(DataTableV4Schema).default([]),
   randomTables: z193.array(RandomTableV7Schema).default([]),
@@ -5530,11 +5360,11 @@ var BeyondPaperV44Schema = z193.object({
   assets: z193.array(AssetV4Schema).default([])
 });
 
-// src/schemas/bypp.v45.schema.ts
+// src/schemas/bypp.v41.schema.ts
 import { z as z194 } from "zod/v3";
-var BeyondPaperV45Schema = z194.object({
+var BeyondPaperV41Schema = z194.object({
   // Format metadata
-  version: z194.literal(45),
+  version: z194.literal(41),
   format: z194.literal("bypp"),
   // Bundle metadata
   name: z194.string(),
@@ -5565,10 +5395,10 @@ var BeyondPaperV45Schema = z194.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z194.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
-  entitySubtypes: z194.array(EntitySubtypeV43Schema).default([]),
-  entities: z194.array(EntityV16Schema).default([]),
+  entitySubtypes: z194.array(EntitySubtypeV30Schema).default([]),
+  entities: z194.array(EntityV12Schema).default([]),
   // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
   // Absent from every document produced before v28.
   entitySpawns: z194.array(EntitySpawnV3Schema).default([]),
@@ -5578,7 +5408,7 @@ var BeyondPaperV45Schema = z194.object({
   // What it shows in play, apart from its datasets (see
   // `attributes-set.v40.schema`). Absent from every document before v40.
   attributesSets: z194.array(AttributesSetV40Schema).default([]),
-  variables: z194.array(VariableV20Schema).default([]),
+  variables: z194.array(VariableV17Schema).default([]),
   widgets: z194.array(WidgetV19Schema).default([]),
   sheets: z194.array(SheetV9Schema).default([]),
   dataTables: z194.array(DataTableV4Schema).default([]),
@@ -5591,11 +5421,11 @@ var BeyondPaperV45Schema = z194.object({
   assets: z194.array(AssetV4Schema).default([])
 });
 
-// src/schemas/bypp.v46.schema.ts
+// src/schemas/bypp.v42.schema.ts
 import { z as z195 } from "zod/v3";
-var BeyondPaperV46Schema = z195.object({
+var BeyondPaperV42Schema = z195.object({
   // Format metadata
-  version: z195.literal(46),
+  version: z195.literal(42),
   format: z195.literal("bypp"),
   // Bundle metadata
   name: z195.string(),
@@ -5626,21 +5456,21 @@ var BeyondPaperV46Schema = z195.object({
   // Content — every category defaults to `[]`. Producers may omit any
   // unused category to cut file size; readers always see a concrete array.
   dialects: z195.array(DialectV3Schema).default([]),
-  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // Shelves on the entity types (see `entity-subtype.v30.schema`). Absent
   // from every document produced before v30.
-  entitySubtypes: z195.array(EntitySubtypeV43Schema).default([]),
-  entities: z195.array(EntityV16Schema).default([]),
+  entitySubtypes: z195.array(EntitySubtypeV30Schema).default([]),
+  entities: z195.array(EntityV13Schema).default([]),
   // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
   // Absent from every document produced before v28.
   entitySpawns: z195.array(EntitySpawnV3Schema).default([]),
   pages: z195.array(PageV1Schema).default([]),
-  chunks: z195.array(ChunkV46Schema).default([]),
+  chunks: z195.array(ChunkV12Schema).default([]),
   datasets: z195.array(DatasetV8Schema).default([]),
   // What it shows in play, apart from its datasets (see
   // `attributes-set.v40.schema`). Absent from every document before v40.
   attributesSets: z195.array(AttributesSetV40Schema).default([]),
-  variables: z195.array(VariableV20Schema).default([]),
-  widgets: z195.array(WidgetV46Schema).default([]),
+  variables: z195.array(VariableV18Schema).default([]),
+  widgets: z195.array(WidgetV19Schema).default([]),
   sheets: z195.array(SheetV9Schema).default([]),
   dataTables: z195.array(DataTableV4Schema).default([]),
   randomTables: z195.array(RandomTableV7Schema).default([]),
@@ -5650,6 +5480,342 @@ var BeyondPaperV46Schema = z195.object({
   sceneMaps: z195.array(SceneMapV5Schema).default([]),
   sceneBackgrounds: z195.array(SceneBackgroundV5Schema).default([]),
   assets: z195.array(AssetV4Schema).default([])
+});
+
+// src/schemas/bypp.v43.schema.ts
+import { z as z196 } from "zod/v3";
+var BeyondPaperV43Schema = z196.object({
+  // Format metadata
+  version: z196.literal(43),
+  format: z196.literal("bypp"),
+  // Bundle metadata
+  name: z196.string(),
+  exportedAt: z196.string(),
+  bundleVersion: z196.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV15Schema.optional(),
+  // Licensing & attribution
+  license: CcLicenseV3Schema,
+  licenseVersion: z196.literal("4.0"),
+  attribution: AttributionV3Schema,
+  parentAttribution: ParentAttributionV4Schema.optional(),
+  creatorLinks: z196.array(z196.string().url()).optional(),
+  // Everyone else who worked on the bundle, in display order. Absent from
+  // every document produced before v29.
+  credits: z196.array(BundleCreditV29Schema).default([]),
+  // Who made its media files, once each (see `artist.v33.schema`); a file
+  // points at one through its `artistCredit`. Absent from every document
+  // produced before v33.
+  artists: z196.array(ArtistV33Schema).default([]),
+  // What the document reads but does not carry — items another bundle, linked
+  // alongside, is expected to provide. Empty for a self-contained document.
+  requires: z196.array(RequirementV1Schema).default([]),
+  // How the document wants its own prose to look. Optional, and absent from
+  // every document produced before v25.
+  theme: ThemeV25Schema.optional(),
+  // Content — every category defaults to `[]`. Producers may omit any
+  // unused category to cut file size; readers always see a concrete array.
+  dialects: z196.array(DialectV3Schema).default([]),
+  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // from every document produced before v30.
+  entitySubtypes: z196.array(EntitySubtypeV43Schema).default([]),
+  entities: z196.array(EntityV14Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  // Absent from every document produced before v28.
+  entitySpawns: z196.array(EntitySpawnV3Schema).default([]),
+  pages: z196.array(PageV1Schema).default([]),
+  chunks: z196.array(ChunkV12Schema).default([]),
+  datasets: z196.array(DatasetV8Schema).default([]),
+  // What it shows in play, apart from its datasets (see
+  // `attributes-set.v40.schema`). Absent from every document before v40.
+  attributesSets: z196.array(AttributesSetV40Schema).default([]),
+  variables: z196.array(VariableV18Schema).default([]),
+  widgets: z196.array(WidgetV19Schema).default([]),
+  sheets: z196.array(SheetV9Schema).default([]),
+  dataTables: z196.array(DataTableV4Schema).default([]),
+  randomTables: z196.array(RandomTableV7Schema).default([]),
+  tags: z196.array(TagV3Schema).default([]),
+  tagCategories: z196.array(TagCategoryV2Schema).default([]),
+  scenes: z196.array(SceneV2Schema).default([]),
+  sceneMaps: z196.array(SceneMapV5Schema).default([]),
+  sceneBackgrounds: z196.array(SceneBackgroundV5Schema).default([]),
+  assets: z196.array(AssetV4Schema).default([])
+});
+
+// src/schemas/bypp.v44.schema.ts
+import { z as z198 } from "zod/v3";
+
+// src/models/entity.v15.schema.ts
+import { z as z197 } from "zod/v3";
+var actions4 = { actions: z197.array(EntityActionV5Schema).default([]) };
+var EntityBaseV15Schema = EntityBaseV13Schema.extend(actions4);
+var CharacterEntityV15Schema = CharacterEntityV13Schema.extend(actions4);
+var CreatureEntityV15Schema = CreatureEntityV14Schema.extend(actions4);
+var GroupEntityV15Schema = GroupEntityV13Schema.extend(actions4);
+var PlaceEntityV15Schema = PlaceEntityV13Schema.extend(actions4);
+var ItemEntityV15Schema = ItemEntityV14Schema.extend(actions4);
+var NoteEntityV15Schema = NoteEntityV13Schema.extend(actions4);
+var AbilityEntityV15Schema = AbilityEntityV13Schema.extend(actions4);
+var AspectEntityV15Schema = AspectEntityV14Schema.extend(actions4);
+var VehicleEntityV15Schema = VehicleEntityV14Schema.extend(actions4);
+var StoryEntityV15Schema = StoryEntityV13Schema.extend(actions4);
+var EventEntityV15Schema = EventEntityV13Schema.extend(actions4);
+var EntityV15Schema = z197.discriminatedUnion("type", [
+  CharacterEntityV15Schema,
+  CreatureEntityV15Schema,
+  GroupEntityV15Schema,
+  PlaceEntityV15Schema,
+  ItemEntityV15Schema,
+  NoteEntityV15Schema,
+  AbilityEntityV15Schema,
+  AspectEntityV15Schema,
+  VehicleEntityV15Schema,
+  StoryEntityV15Schema,
+  EventEntityV15Schema
+]);
+
+// src/schemas/bypp.v44.schema.ts
+var BeyondPaperV44Schema = z198.object({
+  // Format metadata
+  version: z198.literal(44),
+  format: z198.literal("bypp"),
+  // Bundle metadata
+  name: z198.string(),
+  exportedAt: z198.string(),
+  bundleVersion: z198.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV15Schema.optional(),
+  // Licensing & attribution
+  license: CcLicenseV3Schema,
+  licenseVersion: z198.literal("4.0"),
+  attribution: AttributionV3Schema,
+  parentAttribution: ParentAttributionV4Schema.optional(),
+  creatorLinks: z198.array(z198.string().url()).optional(),
+  // Everyone else who worked on the bundle, in display order. Absent from
+  // every document produced before v29.
+  credits: z198.array(BundleCreditV29Schema).default([]),
+  // Who made its media files, once each (see `artist.v33.schema`); a file
+  // points at one through its `artistCredit`. Absent from every document
+  // produced before v33.
+  artists: z198.array(ArtistV33Schema).default([]),
+  // What the document reads but does not carry — items another bundle, linked
+  // alongside, is expected to provide. Empty for a self-contained document.
+  requires: z198.array(RequirementV1Schema).default([]),
+  // How the document wants its own prose to look. Optional, and absent from
+  // every document produced before v25.
+  theme: ThemeV25Schema.optional(),
+  // Content — every category defaults to `[]`. Producers may omit any
+  // unused category to cut file size; readers always see a concrete array.
+  dialects: z198.array(DialectV3Schema).default([]),
+  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // from every document produced before v30.
+  entitySubtypes: z198.array(EntitySubtypeV43Schema).default([]),
+  entities: z198.array(EntityV15Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  // Absent from every document produced before v28.
+  entitySpawns: z198.array(EntitySpawnV3Schema).default([]),
+  pages: z198.array(PageV1Schema).default([]),
+  chunks: z198.array(ChunkV12Schema).default([]),
+  datasets: z198.array(DatasetV8Schema).default([]),
+  // What it shows in play, apart from its datasets (see
+  // `attributes-set.v40.schema`). Absent from every document before v40.
+  attributesSets: z198.array(AttributesSetV40Schema).default([]),
+  variables: z198.array(VariableV19Schema).default([]),
+  widgets: z198.array(WidgetV19Schema).default([]),
+  sheets: z198.array(SheetV9Schema).default([]),
+  dataTables: z198.array(DataTableV4Schema).default([]),
+  randomTables: z198.array(RandomTableV7Schema).default([]),
+  tags: z198.array(TagV3Schema).default([]),
+  tagCategories: z198.array(TagCategoryV2Schema).default([]),
+  scenes: z198.array(SceneV2Schema).default([]),
+  sceneMaps: z198.array(SceneMapV5Schema).default([]),
+  sceneBackgrounds: z198.array(SceneBackgroundV5Schema).default([]),
+  assets: z198.array(AssetV4Schema).default([])
+});
+
+// src/schemas/bypp.v45.schema.ts
+import { z as z199 } from "zod/v3";
+var BeyondPaperV45Schema = z199.object({
+  // Format metadata
+  version: z199.literal(45),
+  format: z199.literal("bypp"),
+  // Bundle metadata
+  name: z199.string(),
+  exportedAt: z199.string(),
+  bundleVersion: z199.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV15Schema.optional(),
+  // Licensing & attribution
+  license: CcLicenseV3Schema,
+  licenseVersion: z199.literal("4.0"),
+  attribution: AttributionV3Schema,
+  parentAttribution: ParentAttributionV4Schema.optional(),
+  creatorLinks: z199.array(z199.string().url()).optional(),
+  // Everyone else who worked on the bundle, in display order. Absent from
+  // every document produced before v29.
+  credits: z199.array(BundleCreditV29Schema).default([]),
+  // Who made its media files, once each (see `artist.v33.schema`); a file
+  // points at one through its `artistCredit`. Absent from every document
+  // produced before v33.
+  artists: z199.array(ArtistV33Schema).default([]),
+  // What the document reads but does not carry — items another bundle, linked
+  // alongside, is expected to provide. Empty for a self-contained document.
+  requires: z199.array(RequirementV1Schema).default([]),
+  // How the document wants its own prose to look. Optional, and absent from
+  // every document produced before v25.
+  theme: ThemeV25Schema.optional(),
+  // Content — every category defaults to `[]`. Producers may omit any
+  // unused category to cut file size; readers always see a concrete array.
+  dialects: z199.array(DialectV3Schema).default([]),
+  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // from every document produced before v30.
+  entitySubtypes: z199.array(EntitySubtypeV43Schema).default([]),
+  entities: z199.array(EntityV16Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  // Absent from every document produced before v28.
+  entitySpawns: z199.array(EntitySpawnV3Schema).default([]),
+  pages: z199.array(PageV1Schema).default([]),
+  chunks: z199.array(ChunkV12Schema).default([]),
+  datasets: z199.array(DatasetV8Schema).default([]),
+  // What it shows in play, apart from its datasets (see
+  // `attributes-set.v40.schema`). Absent from every document before v40.
+  attributesSets: z199.array(AttributesSetV40Schema).default([]),
+  variables: z199.array(VariableV20Schema).default([]),
+  widgets: z199.array(WidgetV19Schema).default([]),
+  sheets: z199.array(SheetV9Schema).default([]),
+  dataTables: z199.array(DataTableV4Schema).default([]),
+  randomTables: z199.array(RandomTableV7Schema).default([]),
+  tags: z199.array(TagV3Schema).default([]),
+  tagCategories: z199.array(TagCategoryV2Schema).default([]),
+  scenes: z199.array(SceneV2Schema).default([]),
+  sceneMaps: z199.array(SceneMapV5Schema).default([]),
+  sceneBackgrounds: z199.array(SceneBackgroundV5Schema).default([]),
+  assets: z199.array(AssetV4Schema).default([])
+});
+
+// src/schemas/bypp.v46.schema.ts
+import { z as z200 } from "zod/v3";
+var BeyondPaperV46Schema = z200.object({
+  // Format metadata
+  version: z200.literal(46),
+  format: z200.literal("bypp"),
+  // Bundle metadata
+  name: z200.string(),
+  exportedAt: z200.string(),
+  bundleVersion: z200.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV15Schema.optional(),
+  // Licensing & attribution
+  license: CcLicenseV3Schema,
+  licenseVersion: z200.literal("4.0"),
+  attribution: AttributionV3Schema,
+  parentAttribution: ParentAttributionV4Schema.optional(),
+  creatorLinks: z200.array(z200.string().url()).optional(),
+  // Everyone else who worked on the bundle, in display order. Absent from
+  // every document produced before v29.
+  credits: z200.array(BundleCreditV29Schema).default([]),
+  // Who made its media files, once each (see `artist.v33.schema`); a file
+  // points at one through its `artistCredit`. Absent from every document
+  // produced before v33.
+  artists: z200.array(ArtistV33Schema).default([]),
+  // What the document reads but does not carry — items another bundle, linked
+  // alongside, is expected to provide. Empty for a self-contained document.
+  requires: z200.array(RequirementV1Schema).default([]),
+  // How the document wants its own prose to look. Optional, and absent from
+  // every document produced before v25.
+  theme: ThemeV25Schema.optional(),
+  // Content — every category defaults to `[]`. Producers may omit any
+  // unused category to cut file size; readers always see a concrete array.
+  dialects: z200.array(DialectV3Schema).default([]),
+  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // from every document produced before v30.
+  entitySubtypes: z200.array(EntitySubtypeV43Schema).default([]),
+  entities: z200.array(EntityV16Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  // Absent from every document produced before v28.
+  entitySpawns: z200.array(EntitySpawnV3Schema).default([]),
+  pages: z200.array(PageV1Schema).default([]),
+  chunks: z200.array(ChunkV46Schema).default([]),
+  datasets: z200.array(DatasetV8Schema).default([]),
+  // What it shows in play, apart from its datasets (see
+  // `attributes-set.v40.schema`). Absent from every document before v40.
+  attributesSets: z200.array(AttributesSetV40Schema).default([]),
+  variables: z200.array(VariableV20Schema).default([]),
+  widgets: z200.array(WidgetV46Schema).default([]),
+  sheets: z200.array(SheetV9Schema).default([]),
+  dataTables: z200.array(DataTableV4Schema).default([]),
+  randomTables: z200.array(RandomTableV7Schema).default([]),
+  tags: z200.array(TagV3Schema).default([]),
+  tagCategories: z200.array(TagCategoryV2Schema).default([]),
+  scenes: z200.array(SceneV2Schema).default([]),
+  sceneMaps: z200.array(SceneMapV5Schema).default([]),
+  sceneBackgrounds: z200.array(SceneBackgroundV5Schema).default([]),
+  assets: z200.array(AssetV4Schema).default([])
+});
+
+// src/schemas/bypp.v47.schema.ts
+import { z as z201 } from "zod/v3";
+var BeyondPaperV47Schema = z201.object({
+  // Format metadata
+  version: z201.literal(47),
+  format: z201.literal("bypp"),
+  // Bundle metadata
+  name: z201.string(),
+  exportedAt: z201.string(),
+  bundleVersion: z201.string(),
+  // The bundle's cover. Optional: a bundle with no cover simply omits it,
+  // and so does every document produced before v14.
+  image: BundleImageV15Schema.optional(),
+  // Licensing & attribution
+  license: CcLicenseV3Schema,
+  licenseVersion: z201.literal("4.0"),
+  attribution: AttributionV3Schema,
+  parentAttribution: ParentAttributionV4Schema.optional(),
+  creatorLinks: z201.array(z201.string().url()).optional(),
+  // Everyone else who worked on the bundle, in display order. Absent from
+  // every document produced before v29.
+  credits: z201.array(BundleCreditV29Schema).default([]),
+  // Who made its media files, once each (see `artist.v33.schema`); a file
+  // points at one through its `artistCredit`. Absent from every document
+  // produced before v33.
+  artists: z201.array(ArtistV33Schema).default([]),
+  // What the document reads but does not carry — items another bundle, linked
+  // alongside, is expected to provide. Empty for a self-contained document.
+  requires: z201.array(RequirementV1Schema).default([]),
+  // How the document wants its own prose to look. Optional, and absent from
+  // every document produced before v25.
+  theme: ThemeV25Schema.optional(),
+  // Content — every category defaults to `[]`. Producers may omit any
+  // unused category to cut file size; readers always see a concrete array.
+  dialects: z201.array(DialectV3Schema).default([]),
+  // Shelves on the entity types (see `entity-subtype.v43.schema`). Absent
+  // from every document produced before v30.
+  entitySubtypes: z201.array(EntitySubtypeV43Schema).default([]),
+  entities: z201.array(EntityV17Schema).default([]),
+  // Copies of entities, each over its model (see `entity-spawn.v3.schema`).
+  // Absent from every document produced before v28.
+  entitySpawns: z201.array(EntitySpawnV3Schema).default([]),
+  pages: z201.array(PageV1Schema).default([]),
+  chunks: z201.array(ChunkV46Schema).default([]),
+  datasets: z201.array(DatasetV8Schema).default([]),
+  // What it shows in play, apart from its datasets (see
+  // `attributes-set.v40.schema`). Absent from every document before v40.
+  attributesSets: z201.array(AttributesSetV40Schema).default([]),
+  variables: z201.array(VariableV20Schema).default([]),
+  widgets: z201.array(WidgetV46Schema).default([]),
+  sheets: z201.array(SheetV9Schema).default([]),
+  dataTables: z201.array(DataTableV4Schema).default([]),
+  randomTables: z201.array(RandomTableV7Schema).default([]),
+  tags: z201.array(TagV3Schema).default([]),
+  tagCategories: z201.array(TagCategoryV2Schema).default([]),
+  scenes: z201.array(SceneV2Schema).default([]),
+  sceneMaps: z201.array(SceneMapV5Schema).default([]),
+  sceneBackgrounds: z201.array(SceneBackgroundV5Schema).default([]),
+  assets: z201.array(AssetV4Schema).default([])
 });
 
 // src/migrations/v1-to-v2.ts
@@ -7248,6 +7414,51 @@ var v47ToV46 = (v47) => ({
   )
 });
 
+// src/migrations/v47-to-v48.ts
+var v47ToV48 = (v47) => ({
+  ...v47,
+  version: 48,
+  datasets: v47.datasets.map((dataset) => ({ ...dataset, variablesOrder: [] }))
+});
+
+// src/migrations/v48-to-v47.ts
+var v48ToV47 = (v48) => ({
+  ...v48,
+  version: 47,
+  variables: v48.variables.map(
+    (variable) => variable.type === "roll" ? withoutTable(variable) : variable
+  ),
+  entities: v48.entities.map((entity) => ({
+    ...entity,
+    actions: entity.actions.map(withoutTable)
+  })),
+  randomTables: v48.randomTables.map((table) => ({
+    ...table,
+    rows: table.rows.map(({ key: _key, ...row }) => row)
+  })),
+  datasets: v48.datasets.map(
+    ({ variablesOrder: _variablesOrder, ...dataset }) => dataset
+  )
+});
+function withoutTable(action) {
+  const { zone, ...rest } = action;
+  const isForTable = zone?.table && !zone.outcomes?.length;
+  return zone && !isForTable ? { ...rest, zone: toZoneV45(zone) } : rest;
+}
+function toZoneV45({
+  table: _table,
+  outcomes,
+  ...zone
+}) {
+  return outcomes ? {
+    ...zone,
+    outcomes: outcomes.map((outcome) => ({
+      ...outcome,
+      zone: toZoneV45(outcome.zone)
+    }))
+  } : zone;
+}
+
 // src/migrations/index.ts
 var MIGRATIONS = {
   1: v1ToV2,
@@ -7295,7 +7506,8 @@ var MIGRATIONS = {
   43: v43ToV44,
   44: v44ToV45,
   45: v45ToV46,
-  46: v46ToV47
+  46: v46ToV47,
+  47: v47ToV48
 };
 var DOWN_MIGRATIONS = {
   2: v2ToV1,
@@ -7343,7 +7555,8 @@ var DOWN_MIGRATIONS = {
   44: v44ToV43,
   45: v45ToV44,
   46: v46ToV45,
-  47: v47ToV46
+  47: v47ToV46,
+  48: v48ToV47
 };
 var SCHEMA_BY_VERSION = {
   1: BeyondPaperV1Schema,
@@ -7392,7 +7605,8 @@ var SCHEMA_BY_VERSION = {
   44: BeyondPaperV44Schema,
   45: BeyondPaperV45Schema,
   46: BeyondPaperV46Schema,
-  47: BeyondPaperV47Schema
+  47: BeyondPaperV47Schema,
+  48: BeyondPaperV48Schema
 };
 var migrate = (raw, targetVersion = BYPP_FORMAT_VERSION) => {
   if (typeof raw !== "object" || raw === null) {
@@ -7460,8 +7674,8 @@ var validateStep = (current, version) => {
 };
 
 // src/models/system-variable.v31.schema.ts
-import { z as z196 } from "zod/v3";
-var SystemVariableUidV31Schema = z196.enum([
+import { z as z202 } from "zod/v3";
+var SystemVariableUidV31Schema = z202.enum([
   "system-name",
   "system-description",
   "system-image",
@@ -7471,20 +7685,21 @@ var SystemVariableUidV31Schema = z196.enum([
 ]);
 
 // src/models/system-variable.v47.schema.ts
-import { z as z197 } from "zod/v3";
-var SystemVariableUidV47Schema = z197.enum([
+import { z as z203 } from "zod/v3";
+var SystemVariableUidV47Schema = z203.enum([
   ...SystemVariableUidV31Schema.options,
   "system-summons",
   "system-price"
 ]);
 export {
-  AbilityEntityV17Schema as AbilityEntitySchema,
+  AbilityEntityV18Schema as AbilityEntitySchema,
   AbilityEntityV10Schema,
   AbilityEntityV11Schema,
   AbilityEntityV13Schema,
   AbilityEntityV15Schema,
   AbilityEntityV16Schema,
   AbilityEntityV17Schema,
+  AbilityEntityV18Schema,
   AbilityEntityV1Schema,
   AbilityEntityV2Schema,
   AbilityEntityV3Schema,
@@ -7500,8 +7715,9 @@ export {
   ActionListLineV42Schema,
   ActionOutcomeKindV45Schema as ActionOutcomeKindSchema,
   ActionOutcomeKindV45Schema,
-  ActionOutcomeV45Schema as ActionOutcomeSchema,
+  ActionOutcomeV48Schema as ActionOutcomeSchema,
   ActionOutcomeV45Schema,
+  ActionOutcomeV48Schema,
   ActionPromptOptionKeyV44Schema,
   ActionPromptOptionV44Schema as ActionPromptOptionSchema,
   ActionPromptOptionV44Schema,
@@ -7513,25 +7729,30 @@ export {
   ActionRequirementV45Schema,
   ActionRollV26Schema as ActionRollSchema,
   ActionRollV26Schema,
-  ActionSectionsV45Schema as ActionSectionsSchema,
+  ActionSectionsV48Schema as ActionSectionsSchema,
   ActionSectionsV26Schema,
   ActionSectionsV42Schema,
   ActionSectionsV44Schema,
   ActionSectionsV45Schema,
+  ActionSectionsV48Schema,
+  ActionTableV48Schema as ActionTableSchema,
+  ActionTableV48Schema,
   IconCompoSlotConfigV1Schema as ActionVisualIconCompoSlotConfigSchema,
   ActionVisualV1Schema as ActionVisualSchema,
   ActionVisualV1Schema,
-  ActionZoneV45Schema as ActionZoneSchema,
+  ActionZoneV48Schema as ActionZoneSchema,
   ActionZoneV45Schema,
+  ActionZoneV48Schema,
   ArtistCreditV1Schema as ArtistCreditSchema,
   ArtistCreditV1Schema,
   ArtistV33Schema as ArtistSchema,
   ArtistV33Schema,
-  AspectEntityV17Schema as AspectEntitySchema,
+  AspectEntityV18Schema as AspectEntitySchema,
   AspectEntityV14Schema,
   AspectEntityV15Schema,
   AspectEntityV16Schema,
   AspectEntityV17Schema,
+  AspectEntityV18Schema,
   AssetBaseV4Schema as AssetBaseSchema,
   AssetBaseV1Schema,
   AssetBaseV2Schema,
@@ -7563,7 +7784,7 @@ export {
   BYPP_FORMAT_VERSION,
   BarOrientationV1Schema as BarOrientationSchema,
   BarOrientationV1Schema,
-  BeyondPaperV47Schema as BeyondPaperSchema,
+  BeyondPaperV48Schema as BeyondPaperSchema,
   BeyondPaperV10Schema,
   BeyondPaperV11Schema,
   BeyondPaperV12Schema,
@@ -7605,6 +7826,7 @@ export {
   BeyondPaperV45Schema,
   BeyondPaperV46Schema,
   BeyondPaperV47Schema,
+  BeyondPaperV48Schema,
   BeyondPaperV4Schema,
   BeyondPaperV5Schema,
   BeyondPaperV6Schema,
@@ -7627,7 +7849,7 @@ export {
   CategoryByDatasetV16Schema,
   CcLicenseV3Schema as CcLicenseSchema,
   CcLicenseV3Schema,
-  CharacterEntityV17Schema as CharacterEntitySchema,
+  CharacterEntityV18Schema as CharacterEntitySchema,
   CharacterEntityV10Schema,
   CharacterEntityV11Schema,
   CharacterEntityV12Schema,
@@ -7635,6 +7857,7 @@ export {
   CharacterEntityV15Schema,
   CharacterEntityV16Schema,
   CharacterEntityV17Schema,
+  CharacterEntityV18Schema,
   CharacterEntityV1Schema,
   CharacterEntityV2Schema,
   CharacterEntityV3Schema,
@@ -7684,7 +7907,7 @@ export {
   ChunkV1Schema,
   ChunkV2Schema,
   ChunkV46Schema,
-  CreatureEntityV17Schema as CreatureEntitySchema,
+  CreatureEntityV18Schema as CreatureEntitySchema,
   CreatureEntityV10Schema,
   CreatureEntityV11Schema,
   CreatureEntityV13Schema,
@@ -7692,6 +7915,7 @@ export {
   CreatureEntityV15Schema,
   CreatureEntityV16Schema,
   CreatureEntityV17Schema,
+  CreatureEntityV18Schema,
   CreatureEntityV1Schema,
   CreatureEntityV2Schema,
   CreatureEntityV3Schema,
@@ -7783,7 +8007,7 @@ export {
   DatasetCategoryV7Schema,
   DatasetConditionV6Schema as DatasetConditionSchema,
   DatasetConditionV6Schema,
-  DatasetV8Schema as DatasetSchema,
+  DatasetV9Schema as DatasetSchema,
   DatasetTargetV2Schema as DatasetTargetSchema,
   DatasetTargetV1Schema,
   DatasetTargetV2Schema,
@@ -7796,6 +8020,7 @@ export {
   DatasetV6Schema,
   DatasetV7Schema,
   DatasetV8Schema,
+  DatasetV9Schema,
   Dd2VttSceneMapV1Schema,
   DialectFontV1Schema,
   DialectFontV2Schema,
@@ -7805,25 +8030,27 @@ export {
   DialectV2Schema,
   DialectV3Schema,
   ENTITY_IMAGE_RENDITIONS,
-  EntityActionV6Schema as EntityActionSchema,
+  EntityActionV7Schema as EntityActionSchema,
   EntityActionV1Schema,
   EntityActionV2Schema,
   EntityActionV3Schema,
   EntityActionV4Schema,
   EntityActionV5Schema,
   EntityActionV6Schema,
+  EntityActionV7Schema,
   EntityAssetV4Schema as EntityAssetSchema,
   EntityAssetV1Schema,
   EntityAssetV2Schema,
   EntityAssetV3Schema,
   EntityAssetV4Schema,
-  EntityBaseV17Schema as EntityBaseSchema,
+  EntityBaseV18Schema as EntityBaseSchema,
   EntityBaseV10Schema,
   EntityBaseV11Schema,
   EntityBaseV13Schema,
   EntityBaseV15Schema,
   EntityBaseV16Schema,
   EntityBaseV17Schema,
+  EntityBaseV18Schema,
   EntityBaseV1Schema,
   EntityBaseV2Schema,
   EntityBaseV3Schema,
@@ -7849,7 +8076,7 @@ export {
   EntityRefVariableV11Schema,
   EntityRefVariableV16Schema,
   EntityRefVariableV9Schema,
-  EntityV17Schema as EntitySchema,
+  EntityV18Schema as EntitySchema,
   EntityShortcutRowV31Schema as EntityShortcutRowSchema,
   EntityShortcutRowV31Schema,
   EntityShortcutV31Schema as EntityShortcutSchema,
@@ -7884,6 +8111,7 @@ export {
   EntityV15Schema,
   EntityV16Schema,
   EntityV17Schema,
+  EntityV18Schema,
   EntityV1Schema,
   EntityV2Schema,
   EntityV3Schema,
@@ -7893,13 +8121,14 @@ export {
   EntityV7Schema,
   EntityV8Schema,
   EntityV9Schema,
-  EventEntityV17Schema as EventEntitySchema,
+  EventEntityV18Schema as EventEntitySchema,
   EventEntityV10Schema,
   EventEntityV11Schema,
   EventEntityV13Schema,
   EventEntityV15Schema,
   EventEntityV16Schema,
   EventEntityV17Schema,
+  EventEntityV18Schema,
   EventEntityV1Schema,
   EventEntityV2Schema,
   EventEntityV3Schema,
@@ -7921,13 +8150,14 @@ export {
   GameDisplayShapeV14Schema,
   GridDataV1Schema as GridDataSchema,
   GridDataV1Schema,
-  GroupEntityV17Schema as GroupEntitySchema,
+  GroupEntityV18Schema as GroupEntitySchema,
   GroupEntityV10Schema,
   GroupEntityV11Schema,
   GroupEntityV13Schema,
   GroupEntityV15Schema,
   GroupEntityV16Schema,
   GroupEntityV17Schema,
+  GroupEntityV18Schema,
   GroupEntityV1Schema,
   GroupEntityV2Schema,
   GroupEntityV3Schema,
@@ -7957,7 +8187,7 @@ export {
   ImageVariableV16Schema,
   ImageVariableV5Schema,
   ImageVariableV8Schema,
-  ItemEntityV17Schema as ItemEntitySchema,
+  ItemEntityV18Schema as ItemEntitySchema,
   ItemEntityV10Schema,
   ItemEntityV11Schema,
   ItemEntityV13Schema,
@@ -7965,6 +8195,7 @@ export {
   ItemEntityV15Schema,
   ItemEntityV16Schema,
   ItemEntityV17Schema,
+  ItemEntityV18Schema,
   ItemEntityV1Schema,
   ItemEntityV2Schema,
   ItemEntityV3Schema,
@@ -7985,13 +8216,14 @@ export {
   MIGRATIONS,
   ModeListUpdateV35Schema as ModeListUpdateSchema,
   ModeListUpdateV35Schema,
-  NoteEntityV17Schema as NoteEntitySchema,
+  NoteEntityV18Schema as NoteEntitySchema,
   NoteEntityV10Schema,
   NoteEntityV11Schema,
   NoteEntityV13Schema,
   NoteEntityV15Schema,
   NoteEntityV16Schema,
   NoteEntityV17Schema,
+  NoteEntityV18Schema,
   NoteEntityV1Schema,
   NoteEntityV2Schema,
   NoteEntityV3Schema,
@@ -8026,13 +8258,14 @@ export {
   ParentAttributionV4Schema,
   PipsLayoutV15Schema as PipsLayoutSchema,
   PipsLayoutV15Schema,
-  PlaceEntityV17Schema as PlaceEntitySchema,
+  PlaceEntityV18Schema as PlaceEntitySchema,
   PlaceEntityV10Schema,
   PlaceEntityV11Schema,
   PlaceEntityV13Schema,
   PlaceEntityV15Schema,
   PlaceEntityV16Schema,
   PlaceEntityV17Schema,
+  PlaceEntityV18Schema,
   PlaceEntityV1Schema,
   PlaceEntityV2Schema,
   PlaceEntityV3Schema,
@@ -8042,21 +8275,23 @@ export {
   PlaceEntityV7Schema,
   PlaceEntityV8Schema,
   PlaceEntityV9Schema,
-  RandomTableRowV7Schema as RandomTableRowSchema,
+  RandomTableRowV48Schema as RandomTableRowSchema,
   RandomTableRowUidSchema,
   RandomTableRowV1Schema,
   RandomTableRowV2Schema,
+  RandomTableRowV48Schema,
   RandomTableRowV7Schema,
-  RandomTableV7Schema as RandomTableSchema,
+  RandomTableV48Schema as RandomTableSchema,
   RandomTableUidSchema,
   RandomTableV1Schema,
   RandomTableV2Schema,
+  RandomTableV48Schema,
   RandomTableV7Schema,
   RequirementV1Schema as RequirementSchema,
   RequirementSourceV1Schema as RequirementSourceSchema,
   RequirementSourceV1Schema,
   RequirementV1Schema,
-  RollVariableV20Schema as RollVariableSchema,
+  RollVariableV21Schema as RollVariableSchema,
   RollVariableV10Schema,
   RollVariableV11Schema,
   RollVariableV16Schema,
@@ -8064,6 +8299,7 @@ export {
   RollVariableV19Schema,
   RollVariableV1Schema,
   RollVariableV20Schema,
+  RollVariableV21Schema,
   RollVariableV8Schema,
   SCHEMA_BY_VERSION,
   SceneBackgroundBaseV2Schema as SceneBackgroundBaseSchema,
@@ -8110,13 +8346,14 @@ export {
   SpawnRefGameDisplayV14Schema,
   StackOrderEntryV31Schema as StackOrderEntrySchema,
   StackOrderEntryV31Schema,
-  StoryEntityV17Schema as StoryEntitySchema,
+  StoryEntityV18Schema as StoryEntitySchema,
   StoryEntityV10Schema,
   StoryEntityV11Schema,
   StoryEntityV13Schema,
   StoryEntityV15Schema,
   StoryEntityV16Schema,
   StoryEntityV17Schema,
+  StoryEntityV18Schema,
   StoryEntityV1Schema,
   StoryEntityV2Schema,
   StoryEntityV3Schema,
@@ -8165,7 +8402,7 @@ export {
   VariableDataValueV1Schema as VariableDataValueSchema,
   VariableDataValueV1Schema,
   VariableLabelV27Schema,
-  VariableV20Schema as VariableSchema,
+  VariableV21Schema as VariableSchema,
   VariableUidSchema,
   VariableUpdateV26Schema as VariableUpdateSchema,
   VariableUpdateV26Schema,
@@ -8181,6 +8418,7 @@ export {
   VariableV19Schema,
   VariableV1Schema,
   VariableV20Schema,
+  VariableV21Schema,
   VariableV2Schema,
   VariableV5Schema,
   VariableV6Schema,
@@ -8189,11 +8427,12 @@ export {
   VariableV9Schema,
   VariablesDataRecordV1Schema as VariablesDataRecordSchema,
   VariablesDataRecordV1Schema,
-  VehicleEntityV17Schema as VehicleEntitySchema,
+  VehicleEntityV18Schema as VehicleEntitySchema,
   VehicleEntityV14Schema,
   VehicleEntityV15Schema,
   VehicleEntityV16Schema,
   VehicleEntityV17Schema,
+  VehicleEntityV18Schema,
   VideoAssetV4Schema as VideoAssetSchema,
   VideoAssetV1Schema,
   VideoAssetV2Schema,
