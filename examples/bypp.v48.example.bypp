@@ -783,41 +783,45 @@
     },
     {
       "uid": "fighterAspect0001",
-      "name": "Fighter",
-      "type": "aspect",
+      "displayName": "Fighter",
       "description": "A master of martial combat.",
       "tagsUid": [],
+      "name": "Fighter",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "displayName": "Fighter"
+      "modes": [],
+      "type": "aspect"
     },
     {
       "uid": "falconVehicle0001",
-      "name": "Millennium Falcon",
-      "type": "vehicle",
-      "unique": true,
+      "displayName": "Millennium Falcon",
       "description": "The fastest hunk of junk in the galaxy.",
       "tagsUid": [],
+      "name": "Millennium Falcon",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
+      "modes": [],
       "scenesUids": [],
-      "displayName": "Millennium Falcon"
+      "type": "vehicle",
+      "unique": true
     },
     {
       "uid": "speederVehicle001",
-      "name": "Speeder",
-      "type": "vehicle",
+      "displayName": "Speeder",
       "description": "A landspeeder, one of many.",
       "tagsUid": [],
+      "name": "Speeder",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "displayName": "Speeder"
+      "modes": [],
+      "scenesUids": [],
+      "type": "vehicle"
     }
   ],
   "entitySpawns": [
@@ -891,7 +895,8 @@
         "zRB2RuTm7a9ZYzdP5GpQ",
         "zo0cRQ3GGh3UIfPRyMJY",
         "V4F5UXeE74hrBsBDiN3o",
-        "spellcasterClasses01"
+        "spellcasterClasses01",
+        "levelsFrom5To10"
       ]
     },
     {
@@ -1049,6 +1054,26 @@
           "columnUid": "zNtt5AMP2Tx6mDbNl9wK",
           "values": [
             true
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "levelsFrom5To10",
+      "name": "Levels 5 to 10",
+      "type": "dataTable",
+      "dataTableUid": "D8PalTFAJFmpi5GYRG6D",
+      "onlyRows": [
+        {
+          "columnUid": "gY1VGpFXelc0qplbTwN4",
+          "values": [
+            "no-row"
+          ]
+        },
+        {
+          "columnUid": "gY1VGpFXelc0qplbTwN4",
+          "values": [
+            "no-row"
           ]
         }
       ]
@@ -2697,12 +2722,12 @@
             },
             "kind": "otherwise",
             "zone": {
-              "log": "<p>Failure</p>",
               "table": {
                 "key": "encounter",
                 "label": "Encounter",
                 "randomTableUid": "JrShABmD4j1zAP0atme6"
               },
+              "log": "<p>Failure</p>",
               "outcomes": [
                 {
                   "label": {

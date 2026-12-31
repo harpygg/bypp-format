@@ -19,8 +19,9 @@ export { E as EntityMode, b as EntityModeSchema, a as EntitySpawn, c as EntitySp
 export { A as AttributesSet, a as AttributesSetLane, b as AttributesSetLaneSchema, c as AttributesSetSchema, d as WidgetActionRoll, f as WidgetEntityGrid, h as WidgetPips, i as WidgetPipsSchema, W as WidgetSlot, j as WidgetSlotSchema } from './widget.v18.schema-B8hJHOw_.cjs';
 export { D as Dataset, a as DatasetSchema } from './dataset.v8.schema-CNhF699K.cjs';
 export { N as NumberVariable, b as NumberVariableSchema } from './variable.v17.schema-ND6suBRj.cjs';
-export { C as Chunk, a as ChunkDataTable, b as ChunkDataTableSchema, c as ChunkSchema, D as DataTableCondition, d as DataTableConditionSchema, W as Widget, e as WidgetBigNumber, f as WidgetBigNumberSchema, g as WidgetSchema } from './chunk.v46.schema-bygRZHYh.cjs';
+export { W as Widget, a as WidgetBigNumber, b as WidgetBigNumberSchema, c as WidgetSchema } from './widget.v46.schema-BsmFLL2z.cjs';
 export { b as ActionOutcome, c as ActionOutcomeSchema, d as ActionRequirement, g as ActionRequirementSchema, h as ActionZone, i as ActionZoneSchema } from './action-outcome.v45.schema-Dxtd7-sQ.cjs';
+export { b as Chunk, C as ChunkDataTable, a as ChunkDataTableSchema, c as ChunkSchema, D as DataTableCondition, d as DataTableConditionSchema } from './chunk.v46.schema-CMcH5kZA.cjs';
 export { A as ActionSections, a as ActionSectionsSchema, E as EntityAction, b as EntityActionSchema, R as RollVariable, c as RollVariableSchema, V as Variable, d as VariableSchema } from './entity-action.v6.schema-CoA0M2Yw.cjs';
 export { b as AspectEntity, c as AspectEntitySchema, C as CharacterEntity, d as CharacterEntitySchema, h as Entity, i as EntitySchema, I as ItemEntity, m as ItemEntitySchema, V as VehicleEntity, q as VehicleEntitySchema } from './entity.v16.schema-CRVrBd-f.cjs';
 export { A as ActionPrompt, a as ActionPromptOption, c as ActionPromptOptionSchema, d as ActionPromptSchema } from './action-prompt.v44.schema-BQS8YZWc.cjs';

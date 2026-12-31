@@ -18,9 +18,10 @@ export { E as EntityMode, b as EntityModeSchema, a as EntitySpawn, c as EntitySp
 export { A as AttributesSet, a as AttributesSetLane, b as AttributesSetLaneSchema, c as AttributesSetSchema, d as WidgetActionRoll, f as WidgetEntityGrid, h as WidgetPips, i as WidgetPipsSchema, W as WidgetSlot, j as WidgetSlotSchema } from './widget.v18.schema-DA1D_9xO.js';
 export { D as Dataset, a as DatasetSchema } from './dataset.v8.schema-CZuzaJs3.js';
 export { N as NumberVariable, b as NumberVariableSchema } from './variable.v17.schema-DRlL-SeD.js';
-export { C as Chunk, a as ChunkDataTable, b as ChunkDataTableSchema, c as ChunkSchema, D as DataTableCondition, d as DataTableConditionSchema, W as Widget, e as WidgetBigNumber, f as WidgetBigNumberSchema, g as WidgetSchema } from './chunk.v46.schema-CdaZz4y-.js';
+export { W as Widget, a as WidgetBigNumber, b as WidgetBigNumberSchema, c as WidgetSchema } from './widget.v46.schema-D8qdBkWo.js';
 export { b as ActionOutcome, c as ActionOutcomeSchema, d as ActionRequirement, g as ActionRequirementSchema, h as ActionZone, i as ActionZoneSchema } from './action-outcome.v45.schema-dx-sDPYD.js';
 export { C as Currency, a as CurrencySchema, I as ItemKind, b as ItemKindSchema, S as SystemVariableUid, c as SystemVariableUidSchema } from './system-variable.v47.schema-C3nd-CP7.js';
+export { b as Chunk, C as ChunkDataTable, a as ChunkDataTableSchema, c as ChunkSchema, D as DataTableCondition, d as DataTableConditionSchema } from './chunk.v46.schema-Dx7C_EY3.js';
 export { A as ActionSections, a as ActionSectionsSchema, E as EntityAction, b as EntityActionSchema, R as RollVariable, c as RollVariableSchema, V as Variable, d as VariableSchema } from './entity-action.v6.schema-_tGp2bSl.js';
 export { A as ActionPrompt, a as ActionPromptOption, c as ActionPromptOptionSchema, d as ActionPromptSchema } from './action-prompt.v44.schema-BQS8YZWc.js';
 export { E as EntitySubtype, c as EntitySubtypeSchema, d as EntityType, e as EntityTypeSchema } from './entity-subtype.v43.schema-B4C7UArm.js';

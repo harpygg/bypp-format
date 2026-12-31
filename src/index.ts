@@ -210,6 +210,10 @@ export {
   BeyondPaperV48Schema,
   type BeyondPaperV48,
 } from "./schemas/bypp.v48.schema";
+export {
+  BeyondPaperV49Schema,
+  type BeyondPaperV49,
+} from "./schemas/bypp.v49.schema";
 
 // v18: what a document reads but does not carry.
 export {
@@ -1453,6 +1457,20 @@ export {
   type EventEntityV17,
 } from "./models/entity.v17.schema";
 
+// v49: a page's data table filters its rows on a number.
+export {
+  ChunkV49Schema,
+  ChunkDataTableV49Schema,
+  DataTableConditionV49Schema,
+  DataTableNumberConditionV49Schema,
+  DataTableComparatorV49Schema,
+  type ChunkV49,
+  type ChunkDataTableV49,
+  type DataTableConditionV49,
+  type DataTableNumberConditionV49,
+  type DataTableComparatorV49,
+} from "./models/chunk.v49.schema";
+
 // v46: a data table shown in a page.
 export {
   ChunkV46Schema,
@@ -1783,13 +1801,17 @@ export {
 } from "./models/asset.v4.schema";
 
 export {
-  ChunkV46Schema as ChunkSchema,
-  ChunkDataTableV46Schema as ChunkDataTableSchema,
-  DataTableConditionV46Schema as DataTableConditionSchema,
-  type ChunkV46 as Chunk,
-  type ChunkDataTableV46 as ChunkDataTable,
-  type DataTableConditionV46 as DataTableCondition,
-} from "./models/chunk.v46.schema";
+  ChunkV49Schema as ChunkSchema,
+  ChunkDataTableV49Schema as ChunkDataTableSchema,
+  DataTableConditionV49Schema as DataTableConditionSchema,
+  DataTableNumberConditionV49Schema as DataTableNumberConditionSchema,
+  DataTableComparatorV49Schema as DataTableComparatorSchema,
+  type ChunkV49 as Chunk,
+  type ChunkDataTableV49 as ChunkDataTable,
+  type DataTableConditionV49 as DataTableCondition,
+  type DataTableNumberConditionV49 as DataTableNumberCondition,
+  type DataTableComparatorV49 as DataTableComparator,
+} from "./models/chunk.v49.schema";
 export {
   ChunkMarkdownV12Schema as ChunkMarkdownSchema,
   type ChunkMarkdownV12 as ChunkMarkdown,
@@ -2365,9 +2387,11 @@ export type { GroupRankCharacterV1 as ByppGroupRankCharacter } from "./models/en
 export type { PageV1 as ByppPage } from "./models/page.v1.schema";
 export type { PageStandardV1 as ByppPageStandard } from "./models/page.v1.schema";
 export type { PageEntityV1 as ByppPageEntity } from "./models/page.v1.schema";
-export type { ChunkV46 as ByppChunk } from "./models/chunk.v46.schema";
-export type { ChunkDataTableV46 as ByppChunkDataTable } from "./models/chunk.v46.schema";
-export type { DataTableConditionV46 as ByppDataTableCondition } from "./models/chunk.v46.schema";
+export type { ChunkV49 as ByppChunk } from "./models/chunk.v49.schema";
+export type { ChunkDataTableV49 as ByppChunkDataTable } from "./models/chunk.v49.schema";
+export type { DataTableConditionV49 as ByppDataTableCondition } from "./models/chunk.v49.schema";
+export type { DataTableNumberConditionV49 as ByppDataTableNumberCondition } from "./models/chunk.v49.schema";
+export type { DataTableComparatorV49 as ByppDataTableComparator } from "./models/chunk.v49.schema";
 export type { ChunkMarkdownV12 as ByppChunkMarkdown } from "./models/chunk.v12.schema";
 export type { ChunkBaseV2 as ByppChunkBase } from "./models/chunk.v2.schema";
 export type { ChunkTextV11 as ByppChunkText } from "./models/chunk.v11.schema";
