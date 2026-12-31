@@ -471,5 +471,6 @@
     "vitest": "^1.4.0",
     "zod": "3.25.76"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "packageManager": "pnpm@10.34.10"
 }

@@ -1,0 +1,2 @@
+# 3 days, in minutes. Mirrors `minimumReleaseAge` in renovate.json, and also covers transitive dependencies.
+minimumReleaseAge: 4320
