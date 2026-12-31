@@ -1,5 +1,5 @@
 {
-  "version": 48,
+  "version": 51,
   "format": "bypp",
   "name": "Shattered Reach [D&D 2024]",
   "exportedAt": "2026-07-22T10:43:17.949Z",
@@ -244,6 +244,32 @@
               "label": "Shout it",
               "kind": "boolean",
               "defaultBoolean": false
+            }
+          ]
+        },
+        {
+          "uid": "act0-get-paid-0001",
+          "label": {
+            "en": "Get paid",
+            "fr": "Toucher sa paie"
+          },
+          "type": "roll",
+          "prompts": [
+            {
+              "key": "gold",
+              "label": "Gold pieces",
+              "kind": "number",
+              "defaultNumber": 10
+            }
+          ],
+          "entityLists": [
+            {
+              "kind": "add",
+              "variableUid": "system-inventory",
+              "entityUids": [
+                "goldPieceItem00001"
+              ],
+              "quantity": "<p><span data-variable=\"system-action-prompt-gold\">$?Gold pieces</span></p>"
             }
           ]
         }
@@ -783,45 +809,41 @@
     },
     {
       "uid": "fighterAspect0001",
-      "displayName": "Fighter",
+      "name": "Fighter",
+      "type": "aspect",
       "description": "A master of martial combat.",
       "tagsUid": [],
-      "name": "Fighter",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "modes": [],
-      "type": "aspect"
+      "displayName": "Fighter"
     },
     {
       "uid": "falconVehicle0001",
-      "displayName": "Millennium Falcon",
+      "name": "Millennium Falcon",
+      "type": "vehicle",
+      "unique": true,
       "description": "The fastest hunk of junk in the galaxy.",
       "tagsUid": [],
-      "name": "Millennium Falcon",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "modes": [],
       "scenesUids": [],
-      "type": "vehicle",
-      "unique": true
+      "displayName": "Millennium Falcon"
     },
     {
       "uid": "speederVehicle001",
-      "displayName": "Speeder",
+      "name": "Speeder",
+      "type": "vehicle",
       "description": "A landspeeder, one of many.",
       "tagsUid": [],
-      "name": "Speeder",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "modes": [],
-      "scenesUids": [],
-      "type": "vehicle"
+      "displayName": "Speeder"
     }
   ],
   "entitySpawns": [
@@ -1066,15 +1088,13 @@
       "onlyRows": [
         {
           "columnUid": "gY1VGpFXelc0qplbTwN4",
-          "values": [
-            "no-row"
-          ]
+          "comparator": "ge",
+          "value": 5
         },
         {
           "columnUid": "gY1VGpFXelc0qplbTwN4",
-          "values": [
-            "no-row"
-          ]
+          "comparator": "le",
+          "value": 10
         }
       ]
     }
@@ -2722,12 +2742,12 @@
             },
             "kind": "otherwise",
             "zone": {
+              "log": "<p>Failure</p>",
               "table": {
                 "key": "encounter",
                 "label": "Encounter",
                 "randomTableUid": "JrShABmD4j1zAP0atme6"
               },
-              "log": "<p>Failure</p>",
               "outcomes": [
                 {
                   "label": {
@@ -3037,6 +3057,7 @@
       ],
       "isMandatory": false,
       "isHiddenFromSheet": false,
+      "isHiddenFromAbilities": true,
       "label": {
         "en": "Hit dice (spent)"
       },

@@ -1,5 +1,5 @@
 export { l as Attribution, u as CcLicense, O as EntityImageFormat, U as EntityImageObjectFit, a3 as GridData, a5 as ObjectFit, q as Page, a8 as PageSchema, ab as ParentAttribution, an as SceneSchema } from './scene.v2.schema-CNpyUn91.js';
-export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v48.schema-BKnS_cEv.js';
+export { B as BeyondPaper, a as BeyondPaperSchema } from './bypp.v48.schema-B1KGXYhd.js';
 export { B as ByppFileUrlSchema, R as Requirement, b as RequirementSchema, a as RequirementSource, c as RequirementSourceSchema } from './requirement.v1.schema-DvNha3ez.js';
 export { S as Sides, a as SidesSchema, b as Style, c as StyleSchema } from './with-style.v6.schema-BXp0EmHw.js';
 export { C as Credit, a as CreditSchema } from './with-credit.v1.schema-D1l0L-xc.js';
@@ -17,7 +17,8 @@ export { E as EntityMode, b as EntityModeSchema, a as EntitySpawn, c as EntitySp
 export { A as AttributesSet, a as AttributesSetLane, b as AttributesSetLaneSchema, c as AttributesSetSchema, d as WidgetActionRoll, f as WidgetEntityGrid, h as WidgetPips, i as WidgetPipsSchema, W as WidgetSlot, j as WidgetSlotSchema } from './widget.v18.schema-DA1D_9xO.js';
 export { N as NumberVariable, b as NumberVariableSchema } from './variable.v17.schema-DRlL-SeD.js';
 export { W as Widget, a as WidgetBigNumber, b as WidgetBigNumberSchema, c as WidgetSchema } from './widget.v46.schema-D8qdBkWo.js';
-export { b as ActionOutcome, c as ActionOutcomeSchema, d as ActionSections, e as ActionSectionsSchema, f as ActionTable, g as ActionTableSchema, h as ActionZone, i as ActionZoneSchema, j as AspectEntity, k as AspectEntitySchema, C as CharacterEntity, n as CharacterEntitySchema, D as Dataset, q as DatasetSchema, E as Entity, l as EntityAction, r as EntityActionSchema, u as EntitySchema, I as ItemEntity, y as ItemEntitySchema, R as RandomTable, m as RandomTableRow, F as RandomTableRowSchema, H as RandomTableSchema, J as RollVariable, K as RollVariableSchema, V as Variable, M as VariableSchema, O as VehicleEntity, Q as VehicleEntitySchema } from './dataset.v9.schema-C74PAiO2.js';
+export { A as ActionOutcome, a as ActionOutcomeSchema, b as ActionTable, c as ActionTableSchema, d as ActionZone, e as ActionZoneSchema, D as Dataset, g as DatasetSchema, R as RandomTable, f as RandomTableRow, h as RandomTableRowSchema, i as RandomTableSchema } from './dataset.v9.schema-CIPrSg3r.js';
+export { b as ActionSections, c as ActionSectionsSchema, d as AspectEntity, e as AspectEntitySchema, C as CharacterEntity, f as CharacterEntitySchema, l as Entity, E as EntityAction, i as EntityActionSchema, m as EntitySchema, I as ItemEntity, q as ItemEntitySchema, R as RollVariable, t as RollVariableSchema, V as Variable, v as VariableSchema, w as VehicleEntity, x as VehicleEntitySchema } from './entity.v18.schema-BJmf2QQr.js';
 export { C as Currency, a as CurrencySchema, I as ItemKind, b as ItemKindSchema, S as SystemVariableUid, c as SystemVariableUidSchema } from './system-variable.v47.schema-C3nd-CP7.js';
 export { d as ActionRequirement, g as ActionRequirementSchema } from './action-outcome.v45.schema-dx-sDPYD.js';
 export { b as Chunk, C as ChunkDataTable, a as ChunkDataTableSchema, c as ChunkSchema, D as DataTableCondition, d as DataTableConditionSchema } from './chunk.v46.schema-Dx7C_EY3.js';

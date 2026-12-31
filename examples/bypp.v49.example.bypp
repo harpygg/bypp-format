@@ -246,6 +246,31 @@
               "defaultBoolean": false
             }
           ]
+        },
+        {
+          "uid": "act0-get-paid-0001",
+          "label": {
+            "en": "Get paid",
+            "fr": "Toucher sa paie"
+          },
+          "type": "roll",
+          "entityLists": [
+            {
+              "kind": "add",
+              "variableUid": "system-inventory",
+              "entityUids": [
+                "goldPieceItem00001"
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "key": "gold",
+              "label": "Gold pieces",
+              "kind": "number",
+              "defaultNumber": 10
+            }
+          ]
         }
       ],
       "modes": [

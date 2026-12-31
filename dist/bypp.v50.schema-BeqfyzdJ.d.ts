@@ -1,9 +1,9 @@
 import { aF as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a0 as EntitySubtypeUid, V as VariableUid, b as VariableChoiceUid, P as PageUid, a as DatasetUid, S as SheetUid, _ as EntitySpawnUid, Y as EntityModeUid, j as DataTableRowUid, aE as EntityActionUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, h as DataTableUid, i as DataTableColumnUid, W as WidgetUid, aG as DatasetCategoryUid, aH as AttributesSetUid, aI as AttributesSetLaneUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-CNpyUn91.js';
 import { z } from 'zod/v3';
-import { h as ActionZoneV48 } from './dataset.v9.schema-C74PAiO2.js';
+import { d as ActionZoneV48 } from './dataset.v9.schema-CIPrSg3r.js';
 
-declare const BeyondPaperV49Schema: z.ZodObject<{
-    version: z.ZodLiteral<49>;
+declare const BeyondPaperV50Schema: z.ZodObject<{
+    version: z.ZodLiteral<50>;
     format: z.ZodLiteral<"bypp">;
     name: z.ZodString;
     exportedAt: z.ZodString;
@@ -13475,7 +13475,9 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         refresh: z.ZodOptional<z.ZodString>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
-    }, "gameDisplay">, "strip", z.ZodTypeAny, {
+    }, "gameDisplay"> & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
+    }, "strip", z.ZodTypeAny, {
         type: "number";
         name: string;
         uid: string & {
@@ -13492,6 +13494,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         step?: number | undefined;
         refresh?: string | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "number";
         name: string;
@@ -13509,6 +13512,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         step?: number | undefined;
         refresh?: string | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -13523,6 +13527,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "text";
         name: string;
@@ -13536,6 +13542,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         defaultValue?: string | undefined;
         maxChars?: number | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "text";
         name: string;
@@ -13549,6 +13556,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         defaultValue?: string | undefined;
         maxChars?: number | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -13562,6 +13570,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "boolean";
         name: string;
@@ -13574,6 +13584,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         isHiddenFromSheet?: boolean | undefined;
         defaultValue?: boolean | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "boolean";
         name: string;
@@ -13586,6 +13597,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         isHiddenFromSheet?: boolean | undefined;
         defaultValue?: boolean | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -13623,6 +13635,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         }>, "many">>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "choice";
         name: string;
@@ -13646,6 +13660,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         hasIcon?: boolean | undefined;
         defaultOptionUids?: VariableChoiceUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "choice";
         name: string;
@@ -13669,6 +13684,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         hasIcon?: boolean | undefined;
         defaultOptionUids?: VariableChoiceUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -13761,7 +13777,9 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         }>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
-    }, "gameDisplay">, "strip", z.ZodTypeAny, {
+    }, "gameDisplay"> & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
+    }, "strip", z.ZodTypeAny, {
         type: "formula";
         name: string;
         uid: string & {
@@ -13774,6 +13792,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         formula?: string | undefined;
         depsVariablesUid?: VariableUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "formula";
         name: string;
@@ -13787,6 +13806,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         formula?: string | undefined;
         depsVariablesUid?: VariableUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<{
         type: z.ZodLiteral<"roll">;
         name: z.ZodString;
@@ -13983,6 +14003,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         }>]>, "many">>;
     } & {
         zone: z.ZodOptional<z.ZodType<ActionZoneV48, z.ZodTypeDef, ActionZoneV48>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "roll";
         name: string;
@@ -14060,6 +14082,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
             key: string;
             kind: "choice";
         })[] | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "roll";
         name: string;
@@ -14137,6 +14160,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
             key: string;
             kind: "choice";
         })[] | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -14155,6 +14179,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "dataTableRef";
         name: string;
@@ -14172,6 +14198,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         iconColumnUid?: DataTableColumnUid | undefined;
         defaultRowUids?: DataTableRowUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "dataTableRef";
         name: string;
@@ -14189,6 +14216,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         iconColumnUid?: DataTableColumnUid | undefined;
         defaultRowUids?: DataTableRowUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -14207,6 +14235,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "dataTableLookup";
         name: string;
@@ -14224,6 +14254,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         multiSeparator?: string | undefined;
         sourceVariableUid?: VariableUid | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "dataTableLookup";
         name: string;
@@ -14241,6 +14272,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         multiSeparator?: string | undefined;
         sourceVariableUid?: VariableUid | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -14253,6 +14285,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "image";
         name: string;
@@ -14264,6 +14298,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         isMandatory?: boolean | undefined;
         isHiddenFromSheet?: boolean | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "image";
         name: string;
@@ -14275,6 +14310,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         isMandatory?: boolean | undefined;
         isHiddenFromSheet?: boolean | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -14293,6 +14329,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "dataTableDirectLookup";
         name: string;
@@ -14310,6 +14348,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         multiSeparator?: string | undefined;
         rowUids?: DataTableRowUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "dataTableDirectLookup";
         name: string;
@@ -14327,6 +14366,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         multiSeparator?: string | undefined;
         rowUids?: DataTableRowUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -14345,6 +14385,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "entityRef";
         name: string;
@@ -14362,6 +14404,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         targetsTypes?: string[] | undefined;
         targetsTags?: TagUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "entityRef";
         name: string;
@@ -14379,6 +14422,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         targetsTypes?: string[] | undefined;
         targetsTags?: TagUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -14396,6 +14440,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         label: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "entityLookup";
         name: string;
@@ -14412,6 +14458,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         keyVariableUid?: VariableUid | undefined;
         labelVariableUid?: VariableUid | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "entityLookup";
         name: string;
@@ -14428,6 +14475,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         keyVariableUid?: VariableUid | undefined;
         labelVariableUid?: VariableUid | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>, z.ZodObject<Omit<{
         uid: z.ZodType<VariableUid, z.ZodTypeDef, VariableUid>;
         name: z.ZodString;
@@ -14477,6 +14525,8 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         }>>;
     }, "icon"> & {
         categoryByDataset: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<DatasetCategoryUid, z.ZodTypeDef, DatasetCategoryUid>>>;
+    } & {
+        isHiddenFromAbilities: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         type: "entitySpawnRef";
         name: string;
@@ -14502,6 +14552,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
             } | undefined;
         } | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }, {
         type: "entitySpawnRef";
         name: string;
@@ -14527,6 +14578,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
             } | undefined;
         } | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     }>]>, "many">>;
     widgets: z.ZodDefault<z.ZodArray<z.ZodDiscriminatedUnion<"type", [z.ZodObject<Omit<Omit<{
         uid: z.ZodType<WidgetUid, z.ZodTypeDef, WidgetUid>;
@@ -20507,7 +20559,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
 }, "strip", z.ZodTypeAny, {
     name: string;
     license: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR";
-    version: 49;
+    version: 50;
     format: "bypp";
     exportedAt: string;
     bundleVersion: string;
@@ -22704,6 +22756,24 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         }[] | undefined;
     }[];
     variables: ({
+        type: "number";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        min?: number | undefined;
+        max?: number | undefined;
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        defaultValue?: number | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        step?: number | undefined;
+        refresh?: string | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
         type: "text";
         name: string;
         uid: string & {
@@ -22716,6 +22786,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         defaultValue?: string | undefined;
         maxChars?: number | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     } | {
         type: "boolean";
         name: string;
@@ -22728,6 +22799,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         isHiddenFromSheet?: boolean | undefined;
         defaultValue?: boolean | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     } | {
         type: "choice";
         name: string;
@@ -22751,143 +22823,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         hasIcon?: boolean | undefined;
         defaultOptionUids?: VariableChoiceUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "dataTableRef";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        isMultiple?: boolean | undefined;
-        dataTableUid?: DataTableUid | undefined;
-        labelColumnUid?: DataTableColumnUid | undefined;
-        valueColumnUid?: DataTableColumnUid | undefined;
-        iconColumnUid?: DataTableColumnUid | undefined;
-        defaultRowUids?: DataTableRowUid[] | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "dataTableLookup";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        dataTableUid?: DataTableUid | undefined;
-        columnUid?: DataTableColumnUid | undefined;
-        chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
-        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
-        multiSeparator?: string | undefined;
-        sourceVariableUid?: VariableUid | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "image";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "dataTableDirectLookup";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        dataTableUid?: DataTableUid | undefined;
-        columnUid?: DataTableColumnUid | undefined;
-        chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
-        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
-        multiSeparator?: string | undefined;
-        rowUids?: DataTableRowUid[] | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "entityRef";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        max?: number | undefined;
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        targetTagsGroup?: "every" | "some" | undefined;
-        sourceVariableUid?: VariableUid | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        targetsTypes?: string[] | undefined;
-        targetsTags?: TagUid[] | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "entityLookup";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
-        multiSeparator?: string | undefined;
-        sourceVariableUid?: VariableUid | undefined;
-        keyVariableUid?: VariableUid | undefined;
-        labelVariableUid?: VariableUid | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "entitySpawnRef";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        max?: number | undefined;
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        targetTagsGroup?: "every" | "some" | undefined;
-        sourceVariableUid?: VariableUid | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        targetsTypes?: string[] | undefined;
-        targetsTags?: TagUid[] | undefined;
-        gameDisplay?: {
-            audience?: string | undefined;
-            places?: {
-                strip?: string | undefined;
-                token?: string | undefined;
-                portrait?: boolean | undefined;
-            } | undefined;
-        } | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "number";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        min?: number | undefined;
-        max?: number | undefined;
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        defaultValue?: number | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        step?: number | undefined;
-        refresh?: string | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     } | {
         type: "formula";
         name: string;
@@ -22901,6 +22837,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         formula?: string | undefined;
         depsVariablesUid?: VariableUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     } | {
         type: "roll";
         name: string;
@@ -22978,6 +22915,134 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
             key: string;
             kind: "choice";
         })[] | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "dataTableRef";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        isMultiple?: boolean | undefined;
+        dataTableUid?: DataTableUid | undefined;
+        labelColumnUid?: DataTableColumnUid | undefined;
+        valueColumnUid?: DataTableColumnUid | undefined;
+        iconColumnUid?: DataTableColumnUid | undefined;
+        defaultRowUids?: DataTableRowUid[] | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "dataTableLookup";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        dataTableUid?: DataTableUid | undefined;
+        columnUid?: DataTableColumnUid | undefined;
+        chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
+        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+        multiSeparator?: string | undefined;
+        sourceVariableUid?: VariableUid | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "image";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "dataTableDirectLookup";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        dataTableUid?: DataTableUid | undefined;
+        columnUid?: DataTableColumnUid | undefined;
+        chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
+        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+        multiSeparator?: string | undefined;
+        rowUids?: DataTableRowUid[] | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "entityRef";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        max?: number | undefined;
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        targetTagsGroup?: "every" | "some" | undefined;
+        sourceVariableUid?: VariableUid | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        targetsTypes?: string[] | undefined;
+        targetsTags?: TagUid[] | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "entityLookup";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+        multiSeparator?: string | undefined;
+        sourceVariableUid?: VariableUid | undefined;
+        keyVariableUid?: VariableUid | undefined;
+        labelVariableUid?: VariableUid | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "entitySpawnRef";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        max?: number | undefined;
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        targetTagsGroup?: "every" | "some" | undefined;
+        sourceVariableUid?: VariableUid | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        targetsTypes?: string[] | undefined;
+        targetsTags?: TagUid[] | undefined;
+        gameDisplay?: {
+            audience?: string | undefined;
+            places?: {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            } | undefined;
+        } | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     })[];
     widgets: ({
         type: "pips";
@@ -24387,7 +24452,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
 }, {
     name: string;
     license: "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "CC-BY-NC-SA" | "CC-BY-ND" | "CC-BY-NC-ND" | "ARR";
-    version: 49;
+    version: 50;
     format: "bypp";
     exportedAt: string;
     bundleVersion: string;
@@ -26607,6 +26672,24 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         variablesOrder?: VariableUid[] | undefined;
     }[] | undefined;
     variables?: ({
+        type: "number";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        min?: number | undefined;
+        max?: number | undefined;
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        defaultValue?: number | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        step?: number | undefined;
+        refresh?: string | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
         type: "text";
         name: string;
         uid: string & {
@@ -26619,6 +26702,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         defaultValue?: string | undefined;
         maxChars?: number | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     } | {
         type: "boolean";
         name: string;
@@ -26631,6 +26715,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         isHiddenFromSheet?: boolean | undefined;
         defaultValue?: boolean | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     } | {
         type: "choice";
         name: string;
@@ -26654,143 +26739,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         hasIcon?: boolean | undefined;
         defaultOptionUids?: VariableChoiceUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "dataTableRef";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        isMultiple?: boolean | undefined;
-        dataTableUid?: DataTableUid | undefined;
-        labelColumnUid?: DataTableColumnUid | undefined;
-        valueColumnUid?: DataTableColumnUid | undefined;
-        iconColumnUid?: DataTableColumnUid | undefined;
-        defaultRowUids?: DataTableRowUid[] | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "dataTableLookup";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        dataTableUid?: DataTableUid | undefined;
-        columnUid?: DataTableColumnUid | undefined;
-        chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
-        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
-        multiSeparator?: string | undefined;
-        sourceVariableUid?: VariableUid | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "image";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "dataTableDirectLookup";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        dataTableUid?: DataTableUid | undefined;
-        columnUid?: DataTableColumnUid | undefined;
-        chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
-        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
-        multiSeparator?: string | undefined;
-        rowUids?: DataTableRowUid[] | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "entityRef";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        max?: number | undefined;
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        targetTagsGroup?: "every" | "some" | undefined;
-        sourceVariableUid?: VariableUid | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        targetsTypes?: string[] | undefined;
-        targetsTags?: TagUid[] | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "entityLookup";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
-        multiSeparator?: string | undefined;
-        sourceVariableUid?: VariableUid | undefined;
-        keyVariableUid?: VariableUid | undefined;
-        labelVariableUid?: VariableUid | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "entitySpawnRef";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        max?: number | undefined;
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        targetTagsGroup?: "every" | "some" | undefined;
-        sourceVariableUid?: VariableUid | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        targetsTypes?: string[] | undefined;
-        targetsTags?: TagUid[] | undefined;
-        gameDisplay?: {
-            audience?: string | undefined;
-            places?: {
-                strip?: string | undefined;
-                token?: string | undefined;
-                portrait?: boolean | undefined;
-            } | undefined;
-        } | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
-    } | {
-        type: "number";
-        name: string;
-        uid: string & {
-            readonly __bypp_flavor?: "VariableUid" | undefined;
-        };
-        datasetsUids: DatasetUid[];
-        min?: number | undefined;
-        max?: number | undefined;
-        label?: Record<string, string> | undefined;
-        isMandatory?: boolean | undefined;
-        isHiddenFromSheet?: boolean | undefined;
-        defaultValue?: number | undefined;
-        maxVariable?: VariableUid | null | undefined;
-        step?: number | undefined;
-        refresh?: string | undefined;
-        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     } | {
         type: "formula";
         name: string;
@@ -26804,6 +26753,7 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         formula?: string | undefined;
         depsVariablesUid?: VariableUid[] | undefined;
         categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     } | {
         type: "roll";
         name: string;
@@ -26881,6 +26831,134 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
             key: string;
             kind: "choice";
         })[] | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "dataTableRef";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        isMultiple?: boolean | undefined;
+        dataTableUid?: DataTableUid | undefined;
+        labelColumnUid?: DataTableColumnUid | undefined;
+        valueColumnUid?: DataTableColumnUid | undefined;
+        iconColumnUid?: DataTableColumnUid | undefined;
+        defaultRowUids?: DataTableRowUid[] | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "dataTableLookup";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        dataTableUid?: DataTableUid | undefined;
+        columnUid?: DataTableColumnUid | undefined;
+        chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
+        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+        multiSeparator?: string | undefined;
+        sourceVariableUid?: VariableUid | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "image";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "dataTableDirectLookup";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        dataTableUid?: DataTableUid | undefined;
+        columnUid?: DataTableColumnUid | undefined;
+        chainedLabelColumnUids?: DataTableColumnUid[] | undefined;
+        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+        multiSeparator?: string | undefined;
+        rowUids?: DataTableRowUid[] | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "entityRef";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        max?: number | undefined;
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        targetTagsGroup?: "every" | "some" | undefined;
+        sourceVariableUid?: VariableUid | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        targetsTypes?: string[] | undefined;
+        targetsTags?: TagUid[] | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "entityLookup";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        multiAggregator?: "concat" | "min" | "max" | "sum" | "avg" | undefined;
+        multiSeparator?: string | undefined;
+        sourceVariableUid?: VariableUid | undefined;
+        keyVariableUid?: VariableUid | undefined;
+        labelVariableUid?: VariableUid | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
+    } | {
+        type: "entitySpawnRef";
+        name: string;
+        uid: string & {
+            readonly __bypp_flavor?: "VariableUid" | undefined;
+        };
+        datasetsUids: DatasetUid[];
+        max?: number | undefined;
+        label?: Record<string, string> | undefined;
+        isMandatory?: boolean | undefined;
+        isHiddenFromSheet?: boolean | undefined;
+        targetTagsGroup?: "every" | "some" | undefined;
+        sourceVariableUid?: VariableUid | undefined;
+        maxVariable?: VariableUid | null | undefined;
+        targetsTypes?: string[] | undefined;
+        targetsTags?: TagUid[] | undefined;
+        gameDisplay?: {
+            audience?: string | undefined;
+            places?: {
+                strip?: string | undefined;
+                token?: string | undefined;
+                portrait?: boolean | undefined;
+            } | undefined;
+        } | undefined;
+        categoryByDataset?: Record<string, DatasetCategoryUid> | undefined;
+        isHiddenFromAbilities?: boolean | undefined;
     })[] | undefined;
     widgets?: ({
         type: "pips";
@@ -28265,6 +28343,6 @@ declare const BeyondPaperV49Schema: z.ZodObject<{
         }[] | undefined;
     }[] | undefined;
 }>;
-type BeyondPaperV49 = z.infer<typeof BeyondPaperV49Schema>;
+type BeyondPaperV50 = z.infer<typeof BeyondPaperV50Schema>;
 
-export { type BeyondPaperV49 as B, BeyondPaperV49Schema as a };
+export { type BeyondPaperV50 as B, BeyondPaperV50Schema as a };

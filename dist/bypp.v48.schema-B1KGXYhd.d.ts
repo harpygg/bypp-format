@@ -1,6 +1,6 @@
 import { aF as ArtistUid, A as AssetUid, T as TagUid, D as DialectUid, E as EntityUid, a0 as EntitySubtypeUid, V as VariableUid, b as VariableChoiceUid, P as PageUid, a as DatasetUid, S as SheetUid, _ as EntitySpawnUid, Y as EntityModeUid, j as DataTableRowUid, aE as EntityActionUid, c as SceneUid, C as ChunkUid, R as RandomTableUid, h as DataTableUid, i as DataTableColumnUid, W as WidgetUid, aG as DatasetCategoryUid, aH as AttributesSetUid, aI as AttributesSetLaneUid, d as RandomTableRowUid, e as TagCategoryUid, f as SceneMapUid, g as SceneBackgroundUid } from './scene.v2.schema-CNpyUn91.js';
 import { z } from 'zod/v3';
-import { h as ActionZoneV48 } from './dataset.v9.schema-C74PAiO2.js';
+import { d as ActionZoneV48 } from './dataset.v9.schema-CIPrSg3r.js';
 
 declare const BeyondPaperV48Schema: z.ZodObject<{
     version: z.ZodLiteral<48>;

@@ -9,6 +9,37 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v51 — 2026-12
+
+### Added
+
+- **An action gives or takes several of an item at once.** A line of
+  `entityLists` (`src/models/action-outcome.v51.schema.ts`, carried by
+  `src/models/variable.v23.schema.ts` and
+  `src/models/entity-action.v8.schema.ts`) gains an optional `quantity`, at the
+  top of an action and in any outcome's zone. "Starting equipment" gives 20
+  Arrows:
+  `{ "kind": "add", "variableUid": "system-inventory", "entityUids": ["arrow"], "quantity": "20" }`.
+  - It is a formula, HTML with the same spans as an update's: `20`, `$Level`,
+    or `$?Quantity`, what a "Purchase" asks. It reads what the formula of an
+    update reads, prompts, rolls and tables included.
+  - It speaks of `system-inventory` alone, where items are given and taken one
+    at a time: it says how many times, for each entity of the line. A countable
+    item has its `system-quantity` moved by that many. Any other has that many
+    spawns made, or taken back.
+  - Absent or blank: 1.
+  - A decimal result is rounded down. 0 or less does nothing.
+  - Taking back 5 when 2 are left takes those 2, and the action goes on.
+  - On any other attribute it is ignored: there an entity is given once, never
+    twice, and taken back whole.
+
+### Migrations
+
+- **v50 → v51** infers nothing: a v50 line says no quantity, which reads as 1.
+- **v51 → v50** is lossy: `quantity` is removed from every line, at any depth of
+  the outcomes. The line stays, and **gives or takes 1**. A prompt that only fed
+  a quantity is still asked, and changes nothing.
+
 ## Format v50 — 2026-12
 
 ### Added

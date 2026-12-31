@@ -246,6 +246,31 @@
               "defaultBoolean": false
             }
           ]
+        },
+        {
+          "uid": "act0-get-paid-0001",
+          "label": {
+            "en": "Get paid",
+            "fr": "Toucher sa paie"
+          },
+          "type": "roll",
+          "entityLists": [
+            {
+              "kind": "add",
+              "variableUid": "system-inventory",
+              "entityUids": [
+                "goldPieceItem00001"
+              ]
+            }
+          ],
+          "prompts": [
+            {
+              "key": "gold",
+              "label": "Gold pieces",
+              "kind": "number",
+              "defaultNumber": 10
+            }
+          ]
         }
       ],
       "modes": [
@@ -783,41 +808,45 @@
     },
     {
       "uid": "fighterAspect0001",
-      "name": "Fighter",
-      "type": "aspect",
+      "displayName": "Fighter",
       "description": "A master of martial combat.",
       "tagsUid": [],
+      "name": "Fighter",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "displayName": "Fighter"
+      "modes": [],
+      "type": "aspect"
     },
     {
       "uid": "falconVehicle0001",
-      "name": "Millennium Falcon",
-      "type": "vehicle",
-      "unique": true,
+      "displayName": "Millennium Falcon",
       "description": "The fastest hunk of junk in the galaxy.",
       "tagsUid": [],
+      "name": "Millennium Falcon",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
+      "modes": [],
       "scenesUids": [],
-      "displayName": "Millennium Falcon"
+      "type": "vehicle",
+      "unique": true
     },
     {
       "uid": "speederVehicle001",
-      "name": "Speeder",
-      "type": "vehicle",
+      "displayName": "Speeder",
       "description": "A landspeeder, one of many.",
       "tagsUid": [],
+      "name": "Speeder",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "displayName": "Speeder"
+      "modes": [],
+      "scenesUids": [],
+      "type": "vehicle"
     }
   ],
   "entitySpawns": [
@@ -2716,12 +2745,12 @@
             },
             "kind": "otherwise",
             "zone": {
-              "log": "<p>Failure</p>",
               "table": {
                 "key": "encounter",
                 "label": "Encounter",
                 "randomTableUid": "JrShABmD4j1zAP0atme6"
               },
+              "log": "<p>Failure</p>",
               "outcomes": [
                 {
                   "label": {
@@ -3031,12 +3060,12 @@
       ],
       "isMandatory": false,
       "isHiddenFromSheet": false,
-      "isHiddenFromAbilities": true,
       "label": {
         "en": "Hit dice (spent)"
       },
       "type": "number",
-      "defaultValue": 0
+      "defaultValue": 0,
+      "isHiddenFromAbilities": true
     },
     {
       "uid": "HDjIU7LnIo9yFbMnE3La",
