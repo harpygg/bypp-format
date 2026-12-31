@@ -9,6 +9,31 @@ adjacent versions live in `src/migrations/`.
 When you add a new version, append a new section at the top of this file
 following the structure below.
 
+## Format v50 — 2026-12
+
+### Added
+
+- **A variable may be left out of an entity's abilities.** Every variant
+  (`src/models/variable.v22.schema.ts`) gains an optional
+  `isHiddenFromAbilities`. The abilities are the list of what an entity can do
+  and use in play, its own and that of the spawns it holds. A Fighter carries a
+  "Class level" that only formulas need: with
+  `"isHiddenFromAbilities": true`, the line no longer shows on its card.
+  - On an `entitySpawnRef`, "Feats", the spawns it holds are left out with it.
+  - Absent or `false`: listed, as before.
+  - It hides a line, not a value: formulas still read it, and the sheet and the
+    full list of the entity's variables still show it.
+  - It is apart from `isHiddenFromSheet`, which speaks of the visual sheet
+    alone. Neither implies the other.
+  - It keeps no secret: the format does not say who may read the value.
+
+### Migrations
+
+- **v49 → v50** infers nothing: no variable is hidden, not even one whose
+  `isHiddenFromSheet` is `true`.
+- **v50 → v49** is lossy: the field is dropped, so **what was left out shows
+  again**. No value is lost.
+
 ## Format v49 — 2026-12
 
 ### Added

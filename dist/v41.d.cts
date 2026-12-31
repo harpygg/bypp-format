@@ -26,7 +26,7 @@ export { N as NumberVariable, b as NumberVariableSchema, V as Variable, c as Var
 export { b as Widget, W as WidgetBigNumber, a as WidgetBigNumberSchema, c as WidgetSchema } from './widget.v19.schema-CxySlq1S.cjs';
 export { S as SpawnRefGameDisplay, k as SpawnRefGameDisplaySchema } from './variable.v14.schema-CYiCDWNi.cjs';
 export { D as DatasetCondition, a as DatasetConditionSchema } from './dataset.v6.schema-Citf9nWu.cjs';
-export { C as CategoryByDataset, d as CategoryByDatasetSchema, e as ChoiceVariable, f as ChoiceVariableSchema, c as DatasetCategory, k as DatasetCategorySchema, n as EntityLookupVariable, p as EntityRefVariable, E as EntitySpawnRefVariable, r as EntitySpawnRefVariableSchema, R as RollVariable, v as RollVariableSchema } from './variable.v16.schema-Ccs3a2pN.cjs';
+export { C as CategoryByDataset, b as CategoryByDatasetSchema, c as ChoiceVariable, d as ChoiceVariableSchema, D as DatasetCategory, k as DatasetCategorySchema, E as EntityLookupVariable, o as EntityRefVariable, q as EntitySpawnRefVariable, r as EntitySpawnRefVariableSchema, R as RollVariable, v as RollVariableSchema } from './variable.v16.schema-C0Kq-M_p.cjs';
 export { T as Theme, a as ThemeSchema, b as ThemeStyle, c as ThemeStyleSchema, d as ThemeTagStyle, e as ThemeTagStyleSchema } from './theme.v25.schema-CvUpPi3K.cjs';
 import 'zod/v3';
 
