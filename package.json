@@ -467,7 +467,7 @@
   },
   "devDependencies": {
     "tsup": "^8.5.1",
-    "typescript": "^5.5.0",
+    "typescript": "^7.0.0",
     "vitest": "^1.4.0",
     "zod": "3.25.76"
   },
