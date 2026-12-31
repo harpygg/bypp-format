@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigestsToSemver"
   ],
   "timezone": "Europe/Paris",
   "schedule": ["before 9am on monday"],
@@ -24,8 +24,8 @@
   },
   "packageRules": [
     {
-      "description": "Small updates merge themselves once the checks are green. Majors stay a PR to review.",
-      "matchUpdateTypes": ["patch", "minor", "pin", "digest"],
+      "description": "Small updates merge themselves once the checks are green. Majors stay a PR to review, and so does a digest: the same version now pointing at another commit.",
+      "matchUpdateTypes": ["patch", "minor", "pin"],
       "automerge": true
     },
     {
