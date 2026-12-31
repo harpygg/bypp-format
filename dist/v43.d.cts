@@ -25,7 +25,7 @@ export { A as AspectEntity, a as AspectEntitySchema, f as Entity, g as EntitySch
 export { C as CharacterEntity, a as CharacterEntitySchema, E as EntityAction, d as EntityActionSchema } from './entity.v13.schema-C46zxTNe.cjs';
 export { S as SpawnRefGameDisplay, k as SpawnRefGameDisplaySchema } from './variable.v14.schema-CYiCDWNi.cjs';
 export { D as DatasetCondition, a as DatasetConditionSchema } from './dataset.v6.schema-Citf9nWu.cjs';
-export { C as CategoryByDataset, d as CategoryByDatasetSchema, e as ChoiceVariable, f as ChoiceVariableSchema, c as DatasetCategory, k as DatasetCategorySchema, n as EntityLookupVariable, p as EntityRefVariable, E as EntitySpawnRefVariable, r as EntitySpawnRefVariableSchema } from './variable.v16.schema-Ccs3a2pN.cjs';
+export { C as CategoryByDataset, b as CategoryByDatasetSchema, c as ChoiceVariable, d as ChoiceVariableSchema, D as DatasetCategory, k as DatasetCategorySchema, E as EntityLookupVariable, o as EntityRefVariable, q as EntitySpawnRefVariable, r as EntitySpawnRefVariableSchema } from './variable.v16.schema-C0Kq-M_p.cjs';
 export { T as Theme, a as ThemeSchema, b as ThemeStyle, c as ThemeStyleSchema, d as ThemeTagStyle, e as ThemeTagStyleSchema } from './theme.v25.schema-CvUpPi3K.cjs';
 import 'zod/v3';
 

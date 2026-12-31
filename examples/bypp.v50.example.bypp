@@ -1,5 +1,5 @@
 {
-  "version": 47,
+  "version": 50,
   "format": "bypp",
   "name": "Shattered Reach [D&D 2024]",
   "exportedAt": "2026-07-22T10:43:17.949Z",
@@ -783,45 +783,41 @@
     },
     {
       "uid": "fighterAspect0001",
-      "displayName": "Fighter",
+      "name": "Fighter",
+      "type": "aspect",
       "description": "A master of martial combat.",
       "tagsUid": [],
-      "name": "Fighter",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "modes": [],
-      "type": "aspect"
+      "displayName": "Fighter"
     },
     {
       "uid": "falconVehicle0001",
-      "displayName": "Millennium Falcon",
+      "name": "Millennium Falcon",
+      "type": "vehicle",
+      "unique": true,
       "description": "The fastest hunk of junk in the galaxy.",
       "tagsUid": [],
-      "name": "Millennium Falcon",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "modes": [],
       "scenesUids": [],
-      "type": "vehicle",
-      "unique": true
+      "displayName": "Millennium Falcon"
     },
     {
       "uid": "speederVehicle001",
-      "displayName": "Speeder",
+      "name": "Speeder",
+      "type": "vehicle",
       "description": "A landspeeder, one of many.",
       "tagsUid": [],
-      "name": "Speeder",
       "isArchived": false,
       "pagesOrder": [],
       "data": {},
       "actions": [],
-      "modes": [],
-      "scenesUids": [],
-      "type": "vehicle"
+      "displayName": "Speeder"
     }
   ],
   "entitySpawns": [
@@ -1066,15 +1062,13 @@
       "onlyRows": [
         {
           "columnUid": "gY1VGpFXelc0qplbTwN4",
-          "values": [
-            "no-row"
-          ]
+          "comparator": "ge",
+          "value": 5
         },
         {
           "columnUid": "gY1VGpFXelc0qplbTwN4",
-          "values": [
-            "no-row"
-          ]
+          "comparator": "le",
+          "value": 10
         }
       ]
     }
@@ -1111,6 +1105,20 @@
           "name": "Saving throws",
           "icon": "shield"
         }
+      ],
+      "variablesOrder": [
+        "HEj3wLXAKIvCrzXXdBcv",
+        "nl12DLRs3aJ1lB6Y2yv1",
+        "lHs4FFsJDnc4ypyjWjkQ",
+        "TETqbvnEjoQVh2NxJovc",
+        "04vuxqyy2bG4udQVwRAw",
+        "zBaq6x6llDj1YUsFuMlG",
+        "7IjyUtsxZXHw057PzZt4",
+        "rt8bWdTD1TEbEI6XEKb7",
+        "d3LbutLlKNdWwHiwHvbp",
+        "Jw8Ce60bZXoNpwkk9mxl",
+        "JsB1yhc1xVrj4UIYRcOC",
+        "UmaCa6NwJ67xZaGnR048"
       ]
     },
     {
@@ -1130,7 +1138,8 @@
             "j7EkURaH5HkI6OE684XD"
           ]
         }
-      ]
+      ],
+      "variablesOrder": []
     }
   ],
   "attributesSets": [
@@ -2708,6 +2717,11 @@
             "kind": "otherwise",
             "zone": {
               "log": "<p>Failure</p>",
+              "table": {
+                "key": "encounter",
+                "label": "Encounter",
+                "randomTableUid": "JrShABmD4j1zAP0atme6"
+              },
               "outcomes": [
                 {
                   "label": {
@@ -3017,6 +3031,7 @@
       ],
       "isMandatory": false,
       "isHiddenFromSheet": false,
+      "isHiddenFromAbilities": true,
       "label": {
         "en": "Hit dice (spent)"
       },
@@ -5451,12 +5466,14 @@
         {
           "uid": "3x2DENRgYJuASjuS5EQ6",
           "range": 0,
-          "content": "<span id=\"aB3x\" class=\"mceNonEditable\" data-roll=\"1d4\"> 1d4 </span> Gleamfang Panthers stalking through the canopy, eyes reflecting like coins in the undergrowth. They circle but do not attack unless cornered."
+          "content": "<span id=\"aB3x\" class=\"mceNonEditable\" data-roll=\"1d4\"> 1d4 </span> Gleamfang Panthers stalking through the canopy, eyes reflecting like coins in the undergrowth. They circle but do not attack unless cornered.",
+          "key": "panthers"
         },
         {
           "uid": "s3Rc4owe4qDFEoZ3lqXd",
           "range": 0,
-          "content": "A lone Marsh Drake basking on a sun-warmed rock, its bioluminescent scales pulsing lazily. It hisses if approached but will trade passage for a fresh fish."
+          "content": "A lone Marsh Drake basking on a sun-warmed rock, its bioluminescent scales pulsing lazily. It hisses if approached but will trade passage for a fresh fish.",
+          "key": "marsh-drake"
         },
         {
           "uid": "fw94Qhj3YMtJGQ2X4wj5",

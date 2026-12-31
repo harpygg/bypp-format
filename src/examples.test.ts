@@ -146,6 +146,7 @@ describe("versioned examples", () => {
     { field: "currency", since: 47 },
     { field: "table", since: 48 },
     { field: "variablesOrder", since: 48 },
+    { field: "isHiddenFromAbilities", since: 50, on: "variables" },
   ];
 
   it.each(DERIVED)("v%i carries no field newer than itself", (version) => {
